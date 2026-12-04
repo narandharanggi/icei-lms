@@ -240,7 +240,7 @@ Kardus dimasukkan ke anorganik mengikuti ikon "KERTAS" pada gambar tong biru. Tu
 3. **Latar & lantai**: `LatarTaman` (gambar `latar_langit.png`; nama objek tetap agar sama dengan Modul 3–5) di `BackgroundLayer` (0, 0, 1280 × 720) lalu kunci lapisan; `LantaiTanah` (*Tiled Sprite*) di (0, 620), 1280 × 100, Z 10.
 4. **Objek arena**: `TongOrganik` (200, 388), `TongAnorganik` (920, 388), 160 × 252, Z 20, animasi `Idle` (1 gambar) dan `Terbuka` (2 gambar `buka_1` → `buka_2`, *Loop* mati), area sentuh dirapikan ke badan tong; `ItemSampah` (590, 120), Z 30, animasi wajib `Apel`/`Daun`/`BotolPlastik` (+7 opsional); `EfekBenar` (lingkaran kuning, *Tank* 30, *Flow* -1, ± 0.7 detik) di mulut `TongOrganik` (280, 420), Z 40.
 5. **Papan skor** (`UILayer`): `PanelHUD` (30, 20), 520 × 70, margin 16, Z 100; `TextScore` (50, 38), `TextLife` (210, 38), `TextWaktu` (370, 38) ukuran 24 tebal, Z 110; `TextPetunjuk` (580, 38) ukuran 20, Z 110.
-6. **`MenuScene`**: `TextJudul` "EcoSort: Petualangan Pilah Sampah" (ukuran 40); `BtnMulai` (*Panel Sprite*, 240 × 72, di 520, 400) + `TextMulai` "Mulai" (ukuran 28, Z lebih besar). `GameOverScene` dibiarkan kosong.
+6. **`MenuScene`**: `TextJudul` "EcoSort: Game Pilah Sampah" (ukuran 40); `BtnMulai` (*Panel Sprite*, 240 × 72, di 520, 400) + `TextMulai` "Mulai" (ukuran 28, Z lebih besar). `GameOverScene` dibiarkan kosong.
 7. ***Preview* & simpan** (Ctrl+S); jangan memindahkan folder `assets/`.
 
 ### D.3 Tabel Master `GameplayScene` (11 objek)

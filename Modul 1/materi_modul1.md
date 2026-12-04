@@ -312,7 +312,7 @@ Bagian ini mendokumentasikan bagaimana guru mengetahui bahwa siswa benar-benar b
 
 ---
 
-## Bagian D: Penerapan Studi Kasus Modul 1 — *"EcoSort: Petualangan Pilah Sampah"*
+## Bagian D: Penerapan Studi Kasus Modul 1 — *"EcoSort: Game Pilah Sampah"*
 
 *Catatan: Proyek "EcoSort" adalah contoh berkesinambungan untuk Modul 1–5 yang diselesaikan peserta selama 1 siklus penuh sebagai latihan sebelum merancang proyek akhir mandiri. Rancangan konseptual dan pedagogis lengkap berikut disintesis berdasarkan kerangka Game-Based Learning, MDA, DPE, serta metodologi Game Design Document (GDD).*
 
@@ -323,7 +323,7 @@ Bagian ini mendokumentasikan bagaimana guru mengetahui bahwa siswa benar-benar b
 
 ```text
 ================================================================================
-                           ECOSORT 2D: PETUALANGAN PILAH SAMPAH
+                              ECOSORT 2D: GAME PILAH SAMPAH
                               (Concept Overview / One-Sheet)
 ================================================================================
 Platform Sasaran : Web Browser (HTML5) & Perangkat Bergerak Android
@@ -437,10 +437,10 @@ Berikut adalah panduan tata letak (*layout*) dan naskah interaksi untuk 4 layar 
 #### Layar 1: Layar Judul (*Title / Splash Screen*)
 * **Visual**:
   * Latar belakang: Ilustrasi taman kota kartun yang cerah dengan pepohonan rindang dan langit biru bersih.
-  * Tengah: Logo utama *"EcoSort: Petualangan Pilah Sampah"* berhuruf kayu ceria dengan maskot "Kiko" (anak laki-laki/perempuan dengan topi rimba) melambaikan tangan di samping dua tong sampah mini.
-  * Bawah: Tombol besar bertuliskan **"MULAI PETUALANGAN"** (warna oranye terang) dan tombol kecil ikon roda gigi **"PENGATURAN"** serta ikon buku **"CARA BERMAIN"**.
+  * Tengah: Logo utama *"EcoSort: Game Pilah Sampah"* berhuruf kayu ceria dengan maskot "Kiko" (anak laki-laki/perempuan dengan topi rimba) melambaikan tangan di samping dua tong sampah mini.
+  * Bawah: Tombol besar bertuliskan **"MULAI BERMAIN"** (warna oranye terang) dan tombol kecil ikon roda gigi **"PENGATURAN"** serta ikon buku **"CARA BERMAIN"**.
 * **Audio**: Musik akustik riang bertempo sedang (*cheerful acoustic guitar*).
-* **Aksi Siswa**: Menyentuh tombol "MULAI PETUALANGAN" untuk langsung masuk ke layar pengenalan.
+* **Aksi Siswa**: Menyentuh tombol "MULAI BERMAIN" untuk langsung masuk ke layar pengenalan.
 
 #### Layar 2: Layar Tutorial & Pengenalan (*Context & Scaffolding Screen*)
 * **Visual**:
@@ -616,7 +616,7 @@ Bagaimana memperbaiki siklus umpan balik tersebut agar memenuhi prinsip *Gracefu
 1. **Pilih Topik Pembelajaran & Identifikasi Masalah Kognitif**:
    * Tentukan 1 mata pelajaran, jenjang kelas/usia siswa, dan 1 Capaian Pembelajaran / Kompetensi Dasar yang selama ini sulit dipahami siswa (sering memicu miskonsepsi).
 2. **Pelajari Studi Kasus Acuan (*Benchmarking EcoSort*)**:
-   * Jadikan rancangan *EcoSort: Petualangan Pilah Sampah* sebagai standar acuan: perhatikan bagaimana konsep klasifikasi sampah organik/anorganik diwujudkan menjadi aksi seret-lepas (*drag-and-drop*) langsung ke tong sampah, bukan kuis pilihan ganda teks.
+   * Jadikan rancangan *EcoSort: Game Pilah Sampah* sebagai standar acuan: perhatikan bagaimana konsep klasifikasi sampah organik/anorganik diwujudkan menjadi aksi seret-lepas (*drag-and-drop*) langsung ke tong sampah, bukan kuis pilihan ganda teks.
 3. **Rumuskan Konsep One-Sheet (Scott Rogers)**:
    * Rumuskan judul, target audiens, formula *elevator pitch* ("X bertemu Y"), 5 keunggulan unik (USP) edukatif, serta 2 game pembanding (*comps*).
 4. **Petakan Siklus Inti Belajar-Bermain (*Core Gameplay Loop*)**:

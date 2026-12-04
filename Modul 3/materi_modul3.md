@@ -15,7 +15,7 @@ Sasaran audiens materi: Guru, dosen, pengembang instruksional, dan mahasiswa tin
   3. **Struktur Alur Bertingkat**: Percabangan logika dengan ***Sub-events***, penggunaan kejadian tanpa kondisi (***unconditioned events***) untuk instruksi kontinu, serta perulangan aksi menggunakan blok ***For each object*** dan ***Repeat***.
   4. **Sistem Gerak & Fisika Terapan**: Penerapan gaya dorong instan (***instant force***) maupun permanen (***permanent force***) pada sumbu koordinat `X/Y` serta berbasis sudut (*angle*), penghentian gaya, dan pengendalian rotasi sudut objek.
   5. **Manajemen & Modularitas Logika**: Merapikan lembar kerja menggunakan ***Event Groups***, mendokumentasikan niat pedagogis dengan ***Comments***, serta memanfaatkan ***External Events*** (via blok *Link*) agar logika inti dapat dipakai ulang di berbagai *scene*.
-  6. **Penerapan Studi Kasus Berkesinambungan Modul 3**: Membangun *Event Sheet* modular untuk menghidupkan proyek **"EcoSort: Petualangan Pilah Sampah"** (melanjutkan `GameplayScene` dari Modul 2).
+  6. **Penerapan Studi Kasus Berkesinambungan Modul 3**: Membangun *Event Sheet* modular untuk menghidupkan proyek **"EcoSort: Game Pilah Sampah"** (melanjutkan `GameplayScene` dari Modul 2).
 * **Keterkaitan dengan Tugas 2 (Modul 2 & 3)**: Pada silabus 5 modul, **Tugas 2** adalah *Pembuatan prototipe mekanika interaksi dasar (arena level 2D, sprite beranimasi, dan logika event sheet modular)*. Jika Modul 2 menyelesaikan **Tahap 1** (panggung visual, *layers*, objek 2D, dan UI), maka Modul 3 menyelesaikan **Tahap 2 sekaligus menuntaskan Tugas 2 secara utuh**: panggung visual yang Anda susun kini bergerak, merespons input pemain, mendeteksi interaksi/tabrakan, dan tertata secara modular.
 
 ---
@@ -331,7 +331,7 @@ Ketika game edukatif Anda mulai memiliki puluhan hingga ratusan baris event, *Ev
 
 Mari kita lihat bagaimana seluruh konsep fondasi di atas bekerja pada dua skenario nyata: proyek berkesinambungan kita (**EcoSort**) dan satu contoh lintas mata pelajaran (**Matematika SD**).
 
-#### 9.1 Penerapan Awal pada Proyek *"EcoSort: Petualangan Pilah Sampah"*
+#### 9.1 Penerapan Awal pada Proyek *"EcoSort: Game Pilah Sampah"*
 **Skenario Logika:**
 1. Saat adegan pertama kali dimulai, atur teks awal `TextScore`/`TextLife` dan sembunyikan objek efek awal jika belum dibutuhkan.
 2. Buat `ItemSampah` meluncur jatuh secara alami menuju `LantaiTanah` menggunakan *Instant Force*.
@@ -671,7 +671,7 @@ VISUALISASI EVENT SHEET (COLLISION & INVERT COLLISION UNTUK ANIMASI RESPONSIF):
 
 ### 5. Studi Kasus Penerapan Konkret (Bagian B)
 
-#### 5.1 Penerapan pada Proyek *"EcoSort: Petualangan Pilah Sampah"*
+#### 5.1 Penerapan pada Proyek *"EcoSort: Game Pilah Sampah"*
 Pada `GameplayScene` (`1280 × 720`, 3 layer: `BackgroundLayer`, `BaseLayer`, `UILayer`), kita menggabungkan pemicu adegan, kendali kamera, input lintas perangkat (*Keyboard* + *Mouse/Touch*), dan *Collision*:
 
 * **Skenario**:
@@ -1015,7 +1015,7 @@ Klik tombol **`+` / panah kecil** (*Add another type of event*, pintasan `Shift 
 
 ### 6. Studi Kasus Penerapan Terpadu (Bagian C)
 
-#### 6.1 Proyek Utama: *"EcoSort: Petualangan Pilah Sampah"*
+#### 6.1 Proyek Utama: *"EcoSort: Game Pilah Sampah"*
 Membangun pohon keputusan 3 tingkat saat siswa melepaskan `ItemSampah` di atas `TongOrganik`, lengkap dengan umpan balik *positive reinforcement* dan *graceful failure*:
 
 ```text
@@ -1379,7 +1379,7 @@ Mengapa objek Anda berputar secara aneh saat aksi rotasi dipanggil?
 
 ### 4. Studi Kasus Penerapan Terpadu (Bagian D)
 
-#### 4.1 Proyek Utama: *"EcoSort: Petualangan Pilah Sampah"*
+#### 4.1 Proyek Utama: *"EcoSort: Game Pilah Sampah"*
 Membangun perilaku kinematika sampah secara komprehensif:
 1. Saat adegan dimulai, sampah meluncur jatuh secara alami menggunakan gaya permanen (`Angle: 90°`, `Speed: 100 px/s`). *(Alternatif setara pada Bagian F: menggunakan Instant Force di event tanpa kondisi agar mudah dijeda sewaktu-waktu.)*
 2. Selama melayang di udara, sampah berotasi santai (`40 deg/s`) agar terasa dinamis.
@@ -1696,7 +1696,7 @@ VISUALISASI DI DALAM LogikaGlobalPilahSampah (External Events):
 
 ### 4. Studi Kasus Penerapan Terpadu (Bagian E)
 
-#### 4.1 Proyek Utama: *"EcoSort: Petualangan Pilah Sampah"* (Skala Multi-Level)
+#### 4.1 Proyek Utama: *"EcoSort: Game Pilah Sampah"* (Skala Multi-Level)
 Membangun arsitektur proyek modular untuk *EcoSort* yang disiapkan berkembang menjadi 3 panggung level berbeda:
 * Adegan 1: `GameplayScene` (Taman Kota — Level 1).
 * Adegan 2: `LevelKantin` (Kantin Sekolah — Level 2).
@@ -1811,7 +1811,7 @@ Seluruh logika bersama (evaluasi tabrakan sampah, efek partikel, dan tombol jeda
 
 ---
 
-## Bagian F: Penerapan Studi Kasus Modul 3 — *"EcoSort: Petualangan Pilah Sampah"*
+## Bagian F: Penerapan Studi Kasus Modul 3 — *"EcoSort: Game Pilah Sampah"*
 
 *Catatan: Bagian ini melanjutkan langsung proyek `EcoSort2D` (`GameplayScene`, 3 layer, dan seluruh objek visual) yang telah Anda bangun pada Modul 2. Isinya disamakan dengan halaman Unit 3.4 (`materi_modul3_sub4_ecosort.html`, revisi 2026-12-03). Nama berkas suara pada contoh Bagian A–E (misal `sfx_benar.wav`, `bgm_taman.mp3`) hanyalah ilustrasi; praktikum ini hanya memakai berkas yang ada di paket aset Modul 2.*
 

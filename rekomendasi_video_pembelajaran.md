@@ -94,7 +94,7 @@ Pendamping:
 - [How to Write a Single Game Design Document](https://www.youtube.com/watch?v=9pJUWW1raWI) [EN]
 - [Writing Game Design Docs You'll ACTUALLY Use](https://www.youtube.com/watch?v=e43A3ooI6cI) [EN]: sejalan dengan gagasan dokumen hidup yang ringkas.
 
-### 1.5 Studi Kasus EcoSort: Petualangan Pilah Sampah
+### 1.5 Studi Kasus EcoSort: Game Pilah Sampah
 `materi_modul1_sub5_ecosort.html` · **Prioritas 1**
 
 **Video inti (konsep, 4–5 menit): "Membedah rancangan EcoSort"**

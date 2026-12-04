@@ -43,7 +43,7 @@
 - Akun gratis sudah cukup untuk publikasi dan Proyek Akhir.
 
 ### 2. Empat Pengaturan Identitas Game (`Project Manager → Game settings → Properties`)
-1. **Game name** dan **Author name**: misalnya `EcoSort: Pilah Sampah` dan nama guru/sekolah.
+1. **Game name** dan **Author name**: misalnya `EcoSort: Game Pilah Sampah` dan nama guru/sekolah.
 2. **Device orientation**: **Landscape** (sesuai 1280 × 720).
 3. **Game resolution resize mode**: biarkan pada pilihan yang tidak mengubah ukuran game (tertulis seperti *No changes to the game size*); pinggiran hitam di ponsel itu normal. *(Nama pilihan persis belum dikonfirmasi di wiki.)*
 4. **Ikon**: `Project Manager → Icons and thumbnail → Generate Icons from a file` → pilih gambar persegi **PNG** (misalnya 512 × 512 px) → **Apply**.

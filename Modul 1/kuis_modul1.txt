@@ -166,7 +166,7 @@
 ( ) menambahkan waktu hukuman menunggu selama 5 menit sebelum boleh mencoba lagi
 ( ) mengurangi jumlah variasi larutan menjadi satu jenis saja
 
->>25. Dalam rancangan studi kasus EcoSort (Petualangan Pilah Sampah), Level 1 menyajikan apel dan botol plastik dengan petunjuk kedip warna tong yang aktif, sedangkan Level 2 mulai memasukkan kertas, kardus, dan stik kayu sembari menarik petunjuk warna secara bertahap. Strategi perancangan pada Level 2 tersebut menggabungkan dua prinsip penting, yaitu ....<<
+>>25. Dalam rancangan studi kasus EcoSort (Game Pilah Sampah), Level 1 menyajikan apel dan botol plastik dengan petunjuk kedip warna tong yang aktif, sedangkan Level 2 mulai memasukkan kertas, kardus, dan stik kayu sembari menarik petunjuk warna secara bertahap. Strategi perancangan pada Level 2 tersebut menggabungkan dua prinsip penting, yaitu ....<<
 
 ( ) gamifikasi eksogen dan peningkatan hukuman skor
 (x) pengujian miskonsepsi spesifik siswa (sering mengira kertas sebagai anorganik) dan pemudaran bantuan bertahap (fading)
