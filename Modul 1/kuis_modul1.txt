@@ -82,19 +82,19 @@
 ( ) membuat tingkat kesulitan yang sama rata dari awal hingga akhir level tanpa umpan balik penjelasan
 ( ) mengurangi waktu bermain secara drastis setiap kali siswa melakukan kesalahan pada percobaan pertama
 
->>13. Seorang guru Biologi merancang game simulasi ekosistem dengan aturan interaksi antarspesies yang sangat presisi dan berharap seluruh siswa merasakan kepuasan intelektual yang seragam. Namun saat dimainkan di kelas, sekelompok siswa justru merasa cemas karena gaya bermain mereka yang impulsif. Berdasarkan relasi Designer - Design - Play - Experience dalam kerangka DPE, mengapa fenomena ini terjadi?<<
+>>13. Seorang guru Biologi merancang game simulasi ekosistem dengan aturan interaksi antarspesies yang sangat presisi dan berharap seluruh siswa merasakan kepuasan intelektual yang seragam. Namun saat dimainkan di kelas, sekelompok siswa justru merasa cemas karena gaya bermain mereka yang impulsif. Kejadian ini merupakan contoh prinsip DPE yang mana?<<
 
-( ) Guru melakukan kesalahan teknis dalam menyusun media sehingga aturan gagal dijalankan
-(x) Guru hanya memiliki kendali langsung atas lapisan Design, sedangkan Play merupakan pengalaman yang dimediasi karakteristik individual siswa sehingga memunculkan Experience yang beragam
-( ) Guru mengabaikan lapisan Technology sehingga perangkat sekolah membatasi terciptanya emosi positif siswa
-( ) Guru gagal merancang narasi, padahal narasi adalah satu-satunya lapisan yang menentukan emosi pemain
+( ) Prinsip bahwa kesalahan teknis media selalu membuat aturan gagal dijalankan
+(x) Keterbatasan kendali perancang: guru hanya mengendalikan lapisan Design, sedangkan Play dan Experience dipengaruhi karakteristik masing-masing siswa sehingga hasilnya beragam
+( ) Prinsip bahwa lapisan Technology menentukan seluruh emosi siswa
+( ) Prinsip bahwa narasi adalah satu-satunya lapisan yang menentukan emosi pemain
 
->>14. Tim pengembang game sejarah mendapati benturan desain: mekanisme pertempuran cepat (Gameplay Layer) yang sangat seru menuntut siswa menang dalam 3 menit, tetapi memotong fakta historis penting tentang perundingan diplomasi yang wajib dipelajari sesuai kurikulum (Learning Layer). Sesuai pedoman resolusi konflik antarlapisan DPE, langkah keputusan apa yang wajib diambil?<<
+>>14. Tim pengembang game sejarah mendapati benturan desain: mekanisme pertempuran cepat (Gameplay Layer) yang sangat seru menuntut siswa menang dalam 3 menit, tetapi memotong fakta historis penting tentang perundingan diplomasi yang wajib dipelajari sesuai kurikulum (Learning Layer). Menurut pedoman resolusi konflik antarlapisan DPE, lapisan manakah yang harus dipertahankan dalam kasus tersebut?<<
 
-( ) Mengorbankan tujuan pembelajaran sejarah demi mempertahankan keseruan mekanisme bermain
-( ) Mengubah narasi cerita agar sejarah tampak fiktif sehingga siswa tidak bingung
-(x) Menyesuaikan mekanisme gameplay agar tunduk pada capaian belajar, karena Learning Layer adalah lapisan teratas yang paling tidak boleh mengalah (least malleable)
-( ) Mengganti perangkat teknologi agar pertempuran dan perundingan berjalan bersamaan
+( ) Gameplay Layer, karena keseruan bermain adalah tujuan utama game edukatif
+( ) Storytelling Layer, karena cerita dapat dibuat fiktif agar siswa tidak bingung
+(x) Learning Layer, karena capaian belajar adalah lapisan yang paling tidak boleh mengalah (least malleable) sehingga mekanisme gameplay yang perlu disesuaikan
+( ) Technology Layer, karena perangkat menentukan apakah pertempuran dan perundingan bisa berjalan bersamaan
 
 >>15. Dalam menyusun rancangan game edukasi Matematika, seorang perancang menuliskan bahwa "Aesthetics" permainannya adalah grafis tiga dimensi yang indah dan musik megah. Evaluator mengoreksi pemahaman tersebut menggunakan kerangka DPE. Mengapa kerangka DPE secara eksplisit mengganti istilah "Aesthetics" dari MDA menjadi "Affect" pada lapisan Gameplay Layer?<<
 
@@ -103,12 +103,12 @@
 ( ) Agar istilah tersebut dapat diselaraskan dengan fungsi pengaturan variabel pada perangkat lunak
 (x) Untuk menegaskan bahwa esensinya adalah respons emosional dan psikologis siswa (seperti rasa penasaran, tertantang, atau puas) akibat aturan main, bukan sekadar keindahan grafis
 
->>16. Seorang desainer game komersial diminta membantu sekolah merancang game pembelajaran sains dan bersikeras hanya menggunakan kerangka MDA murni tanpa kerangka DPE karena menganggap keduanya identik. Kelemahan mendasar yang berisiko muncul jika hanya mengandalkan MDA murni adalah ....<<
+>>16. Seorang desainer game komersial menganggap kerangka MDA dan DPE identik sehingga cukup memakai MDA saja untuk merancang game pembelajaran sains. Pernyataan yang paling tepat menjelaskan perbedaan kedua kerangka tersebut adalah ....<<
 
-(x) MDA berfokus pada optimalisasi kesenangan game hiburan dan tidak memiliki kosakata terpadu untuk mengintegrasikan capaian pedagogis, narasi edukatif, dan antarmuka pembelajaran
-( ) MDA tidak dapat diterapkan pada pembuatan game digital modern
-( ) MDA melarang penggunaan sistem skor dan pencatatan nyawa bagi pemain
-( ) MDA hanya dapat diterapkan pada permainan papan fisik (board game)
+(x) MDA berfokus pada kesenangan game hiburan, sedangkan DPE menambahkan lapisan Learning, Storytelling, dan User Experience sehingga memiliki kosakata untuk tujuan pedagogis, narasi edukatif, dan antarmuka pembelajaran
+( ) MDA hanya berlaku untuk game digital, sedangkan DPE hanya berlaku untuk permainan papan fisik
+( ) MDA melarang sistem skor dan nyawa, sedangkan DPE mewajibkan keduanya
+( ) MDA dan DPE memang identik; DPE hanya nama lain dari MDA dalam bahasa pendidikan
 
 >>17. Sebuah game edukasi Fisika memiliki materi yang akurat dan mekanika teka-teki yang baik, tetapi saat dimainkan siswa kebingungan karena tombol terlalu kecil, petunjuk rumus tertutup animasi, dan tidak ada tombol kembali sehingga siswa menyerah sebelum mencapai materi inti. Berdasarkan kerangka DPE, kegagalan ini berakar pada ketidakmampuan perancang menyelaraskan ....<<
 
@@ -124,12 +124,12 @@
 (x) Kertas dan papan berfungsi sebagai Technology Layer untuk memvalidasi Learning Layer dan Gameplay secara cepat, meskipun antarmukanya berbeda saat dipindahkan ke media digital
 ( ) Media fisik membuat lapisan Storytelling tidak dapat diuji secara valid
 
->>19. Sebelum produksi game edukasi dimulai, seorang perancang menghabiskan 4 bulan menyusun dokumen rancangan setebal 350 halaman yang mendikte setiap detail dialog dan animasi. Saat diuji coba, siswa merasa mekanika utamanya membosankan, tetapi perancang menolak mengubahnya karena sudah tertulis resmi di dokumen. Kesalahan utama perancang tersebut adalah ....<<
+>>19. Sebelum produksi game edukasi dimulai, seorang perancang menghabiskan 4 bulan menyusun dokumen rancangan setebal 350 halaman yang mendikte setiap detail dialog dan animasi. Saat diuji coba, siswa merasa mekanika utamanya membosankan, tetapi perancang menolak mengubahnya karena sudah tertulis resmi di dokumen. Sikap perancang tersebut merupakan contoh ....<<
 
-( ) menggunakan format berkas digital alih-alih mencetaknya menjadi buku panduan
-( ) tidak menyertakan rumus algoritma teknis pada setiap bab dokumen
-( ) menyusun dokumen terlalu singkat sehingga tim produksi kekurangan data
-(x) terjebak dalam Doorstop Syndrome dan melupakan hakikat GDD sebagai living document yang cair dan wajib beradaptasi terhadap hasil uji main (playtesting)
+( ) prinsip living document, yaitu dokumen yang selalu disesuaikan dengan hasil uji main
+( ) One-Sheet Proposal, yaitu ringkasan satu halaman untuk meyakinkan pihak sekolah
+( ) Ten-Page Design Document, yaitu dokumen sepuluh halaman yang mudah disesuaikan
+(x) Doorstop Syndrome, yaitu memperlakukan GDD sebagai dokumen tebal yang kaku dan tidak mau beradaptasi terhadap hasil uji main (playtesting)
 
 >>20. Seorang guru mempresentasikan proposal game membaca kepada kepala sekolah: "Game kami adalah media edukasi digital berbasis gamifikasi abad 21 yang memanfaatkan teknologi interaktif untuk meningkatkan literasi secara komprehensif." Kepala sekolah kesulitan membayangkan cara mainnya. Perbaikan elevator pitch yang paling tepat untuk One-Sheet Proposal adalah ....<<
 
@@ -145,19 +145,19 @@
 ( ) mengubah Power-ups menjadi senjata peluru dan Enemies menjadi monster luar angkasa
 ( ) mengganti kedua bagian tersebut dengan daftar nilai ulangan harian siswa
 
->>22. Sebuah game matematika dirancang dengan alur berikut: pemain mengendarai mobil balap di lintasan, lalu setiap 30 detik mobil berhenti mendadak dan muncul jendela kuis pilihan ganda teks tentang pecahan; jika benar, mobil kembali melaju. Mengapa rancangan ini dikritik mengalami sindrom "Chocolate-Coated Cabbage"?<<
+>>22. Sebuah game matematika dirancang dengan alur berikut: pemain mengendarai mobil balap di lintasan, lalu setiap 30 detik mobil berhenti mendadak dan muncul jendela kuis pilihan ganda teks tentang pecahan; jika benar, mobil kembali melaju. Rancangan ini merupakan contoh ....<<
 
-( ) Karena tema mobil balap tidak cocok untuk semua jenjang usia siswa
-( ) Karena jeda waktu 30 detik terlalu singkat untuk membaca soal pecahan
-(x) Karena mekanika bermainnya bersifat eksogen; aksi mengemudi mobil tidak memiliki keterkaitan intrinsik dengan pemahaman konsep pecahan
-( ) Karena game tersebut belum dilengkapi papan peringkat antarsiswa
+( ) integrasi endogen, karena materi pecahan muncul berkali-kali selama permainan
+( ) graceful failure, karena mobil berhenti dengan lembut ketika kuis muncul
+(x) sindrom "Chocolate-Coated Cabbage", karena mekanikanya eksogen: aksi mengemudi tidak berkaitan dengan pemahaman konsep pecahan dan kuis hanya ditempelkan
+( ) scaffolding, karena kuis memberi bantuan bertahap kepada siswa
 
->>23. Seorang guru Sejarah merumuskan tujuan belajar: "Siswa mampu mengevaluasi (C5) keabsahan sumber sejarah primer dan sekunder." Di dalam game, guru menetapkan mekanika utama berupa menembak balon bertuliskan tahun peristiwa sejarah secepat mungkin. Kelemahan paling mendasar dari rancangan tersebut adalah ....<<
+>>23. Seorang guru IPA kelas 4 merumuskan tujuan belajar: "Siswa mampu menggolongkan (C2) hewan berdasarkan jenis makanannya (herbivora, karnivora, omnivora)." Dengan mengikuti pola pemetaan Learning Mechanics ke Game Mechanics (LM-GM) pada EcoSort, mekanika utama yang paling tepat adalah ....<<
 
-( ) game sejarah seharusnya selalu berbentuk permainan kartu fisik
-( ) siswa tidak diberikan batasan jumlah percobaan saat menembak balon
-( ) balon bukan representasi visual yang menarik untuk pelajaran sejarah
-(x) mekanika menembak balon hanya melatih refleks motorik dan hafalan (C1), sehingga terjadi ketidakselarasan antara Learning Mechanics dengan target kognitif evaluasi (C5)
+( ) menembak balon bertuliskan nama hewan secepat mungkin untuk mengumpulkan poin
+( ) membaca teks penjelasan tentang hewan lalu menekan tombol lanjut di akhir halaman
+( ) mengendarai mobil balap dan menjawab kuis teks tentang hewan setiap 30 detik
+(x) menyeret kartu gambar hewan ke kandang herbivora, karnivora, atau omnivora dengan umpan balik penjelasan saat keliru, sehingga aksi bermain sama dengan aksi menggolongkan
 
 >>24. Pada game pemilahan zat kimia, ketika siswa keliru memasukkan larutan ke wadah yang salah, sistem membunyikan sirine keras, menampilkan layar merah "KAMU GAGAL TOTAL! NILAI 0!", dan memaksa siswa mengulang dari awal babak 1 sehingga siswa enggan mencoba lagi. Perbaikan umpan balik yang sesuai dengan prinsip Graceful Failure adalah ....<<
 

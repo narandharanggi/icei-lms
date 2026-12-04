@@ -2,7 +2,7 @@
 
 **Microcredential:** Pengembangan Game Edukatif Berbasis GDevelop  
 **Versi Kurikulum:** 5 Modul Ramah Non-IT (Studi Kasus Berkesinambungan: *EcoSort 2D*)  
-**Asesmen Berbobot Modul 5:** **Proyek Akhir (Capstone Tunggal)** berupa pengunggahan **1 tautan game siap main di gd.games** (Jalur Adaptasi *EcoSort* atau Jalur Mandiri) disertai **1 lembar evaluasi kelas singkat**.
+**Asesmen Berbobot Modul 5:** **Proyek Akhir (Capstone Tunggal)** berupa pengunggahan **1 tautan game siap main di gd.games** (Jalur Adaptasi *EcoSort* atau Jalur Mandiri) disertai **GDD final (revisi Tugas 1)** dan **1 lembar evaluasi kelas singkat**.
 
 *(Revisi 4 Desember 2026: Unit 5.3 lama "Analitik Game Dashboard & Evaluasi" dihapus karena analitik rinci GDevelop memerlukan langganan berbayar; panduan lembar evaluasi dipindah ke Proyek Akhir; praktikum EcoSort menjadi Unit 5.3; label publikasi disamakan dengan wiki GDevelop.)*
 
@@ -86,12 +86,13 @@ Nama objek tidak perlu diganti (siswa tidak melihatnya), sehingga semua aturan l
 ## Bagian D: Panduan & Rubrik Proyek Akhir (Capstone Tunggal)
 
 ### Dua Pilihan Jalur Produk (Pilih Salah Satu)
-1. **Jalur Adaptasi *EcoSort* (Rekomendasi Utama Peserta Non-IT):** memodifikasi proyek *EcoSort 2D* dari Modul 2–4 dengan mengganti tema, gambar, kategori, umpan balik, dan kuis refleksi sesuai mata pelajaran (contoh: kalimat aktif/pasif, bilangan prima/komposit, benda padat/cair, herbivora/karnivora).
+1. **Jalur Adaptasi *EcoSort* (Rekomendasi Utama Peserta Non-IT):** memodifikasi proyek *EcoSort 2D* dari Modul 2–4 dengan mengganti tema, gambar, kategori, umpan balik, dan kuis refleksi sesuai mata pelajaran (contoh: kalimat aktif/pasif, bilangan prima/komposit, benda padat/cair, herbivora/karnivora). **Wajib** menambahkan minimal satu keputusan desain baru (bukan sekadar ganti gambar/soal) yang dijelaskan alasannya di GDD final.
 2. **Jalur Karya Mandiri (Opsional):** menerbitkan game edukatif baru sesuai GDD Tugas 1 dengan mekanik pilihan sendiri dan alur 3 layar lengkap.
 
-### Berkas yang Dikumpulkan (Hanya 2 Item)
+### Berkas yang Dikumpulkan (3 Item)
 1. **1 Tautan Game Aktif di gd.games** (dapat dibuka dan dimainkan tanpa login).
 2. **1 Lembar Evaluasi & Refleksi Kelas (1 halaman PDF/DOCX).**
+3. **1 GDD Final Ringkas (1–2 halaman PDF/DOCX):** revisi draf Tugas 1 dengan templat yang sama, sesuai game yang terbit, ditambah kotak "Catatan Revisi" (apa yang diubah dan mengapa, berdasarkan analisis LM–GM Unit 4.4 bagian 08 atau hasil uji main).
 
 ### Cara Menyusun Lembar Evaluasi Kelas (1 Halaman)
 Skor tinggi di dalam game belum tentu berarti siswa paham. Lembar ini membandingkan jawaban siswa sebelum dan sesudah bermain:
@@ -108,7 +109,7 @@ Skor tinggi di dalam game belum tentu berarti siswa paham. Lembar ini membanding
 ### Rubrik Penilaian Proyek Akhir (Skala 100)
 | Kriteria | Bobot | Indikator Sangat Baik (86–100) |
 | :--- | :---: | :--- |
-| 1. Keselarasan Pedagogi & Ketepatan Materi | **25%** | Tujuan belajar selaras dengan aksi bermain; materi akurat; tersedia umpan balik *graceful failure* yang mendidik. |
+| 1. Keselarasan Pedagogi, Ketepatan Materi, & GDD Final | **25%** | Tujuan belajar selaras dengan aksi bermain; materi akurat; tersedia umpan balik *graceful failure* yang mendidik; GDD final sesuai game yang terbit dan menjelaskan minimal satu keputusan desain yang direvisi beserta alasannya. |
 | 2. Kualitas Visual, UI, & Kemudahan Main | **25%** | Tampilan rapi, teks kontras mudah dibaca di laptop/HP, alur 3 layar (`Menu` → `Gameplay` → `GameOver`) jelas tanpa bingung. |
 | 3. Fungsionalitas Mekanika, Skor, Nyawa, & Kuis | **30%** | Tautan gd.games langsung bisa dimainkan tanpa bug macet; interaksi (*Draggable*/tombol), skor, nyawa/waktu, audio, dan tombol *Main Lagi* berjalan lancar. |
 | 4. Lembar Evaluasi Kelas & Catatan *Playtest* | **20%** | Tersedia 3–5 soal *pre/post-test* relevan, pertanyaan refleksi siswa, serta bukti catatan perbaikan dari uji main. |

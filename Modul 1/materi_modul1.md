@@ -14,7 +14,8 @@ Sasaran audiens materi: Guru, dosen, pengembang instruksional, dan mahasiswa tin
   2. **Kerangka Kerja MDA & DPE (*Design, Play, Experience*)**: Dekonstruksi game menjadi aturan (*Mechanics*), dinamika (*Dynamics*), dan respons emosional (*Aesthetics/Affect*) serta perluasannya menjadi 4 lapisan inti *serious games* + fondasi teknologi.
   3. **Metodologi Perancangan Alur Permainan Edukatif**: Analisis pemain & tujuan belajar, *Core Gameplay Loop* (mikro/makro & integrasi endogen), pemetaan *Learning Mechanics* ke *Game Mechanics* (LM–GM), serta perancangan progresi kesulitan, *Flow*, *scaffolding*, *graceful failure*, dan skema kontrol.
   4. **Penyusunan *Game Design Document* (GDD)**: Prinsip *living document*, *One-Sheet Game Proposal*, *Ten-Page Design Document* adaptasi edukatif, dan komponen wajib GDD game edukasi.
-* **Tugas 1 (Modul 1)**: Penyusunan draf *Game Design Document* (GDD) ringkas berbasis kerangka MDA dan DPE.
+* **Tugas 1 (Modul 1)**: Draf awal *Game Design Document* (GDD) ringkas: menerapkan templat dengan meniru pola *EcoSort* (C3). Draf dianalisis di Modul 4 (Unit 4.4 bagian 08) dan direvisi menjadi GDD final pada Proyek Akhir Modul 5.
+* **Capaian Modul 1 (revisi progresi Bloom, 4 Desember 2026)**: (1) menjelaskan beda game edukatif, GBL, dan gamifikasi (C2); (2) mengidentifikasi unsur MDA dan DPE pada contoh game (C2); (3) menjelaskan prinsip alur dan pengalaman belajar (C2); (4) menerapkan templat GDD ringkas (C3).
 
 ---
 
@@ -610,19 +611,19 @@ Bagaimana memperbaiki siklus umpan balik tersebut agar memenuhi prinsip *Gracefu
 
 ---
 
-### 2. Panduan & Rubrik Tugas 1 (Modul 1): Penyusunan Draf GDD Ringkas Berbasis Kerangka MDA & DPE
+### 2. Panduan & Rubrik Tugas 1 (Modul 1): Draf Awal GDD Ringkas (Menerapkan Templat dengan Acuan EcoSort)
 
 #### A. Petunjuk Pengerjaan Langkah demi Langkah (Bagi Peserta Pelatihan)
 1. **Pilih Topik Pembelajaran & Identifikasi Masalah Kognitif**:
    * Tentukan 1 mata pelajaran, jenjang kelas/usia siswa, dan 1 Capaian Pembelajaran / Kompetensi Dasar yang selama ini sulit dipahami siswa (sering memicu miskonsepsi).
 2. **Pelajari Studi Kasus Acuan (*Benchmarking EcoSort*)**:
    * Jadikan rancangan *EcoSort: Game Pilah Sampah* sebagai standar acuan: perhatikan bagaimana konsep klasifikasi sampah organik/anorganik diwujudkan menjadi aksi seret-lepas (*drag-and-drop*) langsung ke tong sampah, bukan kuis pilihan ganda teks.
-3. **Rumuskan Konsep One-Sheet (Scott Rogers)**:
-   * Rumuskan judul, target audiens, formula *elevator pitch* ("X bertemu Y"), 5 keunggulan unik (USP) edukatif, serta 2 game pembanding (*comps*).
-4. **Petakan Siklus Inti Belajar-Bermain (*Core Gameplay Loop*)**:
-   * Tentukan siklus *Tantangan (Challenge) → Respon Interaktif (Response) → Umpan Balik (Feedback)*. Pastikan aksi bermain merefleksikan proses kognitif secara endogen.
-5. **Bedah Matriks MDA & 4 Lapisan DPE**:
-   * Petakan elemen rancangan Anda ke dalam 4 lapisan: *Learning*, *Storytelling*, *Gameplay*, dan *User Experience Layer*, lengkap dengan rancangan penanganan kegagalan yang ramah siswa (*graceful failure*).
+3. **Isi Konsep One-Sheet (Scott Rogers) mengikuti contoh EcoSort**:
+   * Tuliskan judul, target audiens, formula *elevator pitch* ("X bertemu Y"), 5 keunggulan unik (USP) edukatif, serta 2 game pembanding (*comps*).
+4. **Isi Siklus Inti Belajar-Bermain (*Core Gameplay Loop*)**:
+   * Tuliskan dengan pola yang sama seperti EcoSort siklus *Tantangan (Challenge) → Respon Interaktif (Response) → Umpan Balik (Feedback)*. Pastikan aksi bermain merefleksikan proses kognitif secara endogen.
+5. **Isi Matriks MDA & 4 Lapisan DPE**:
+   * Tempatkan elemen rancangan Anda ke dalam 4 lapisan: *Learning*, *Storytelling*, *Gameplay*, dan *User Experience Layer*, lengkap dengan rancangan penanganan kegagalan yang ramah siswa (*graceful failure*).
 6. **Format Pengumpulan**:
    * Isi templat ringkas di bawah ini (maksimal 2 halaman dokumen teks/PDF) dan unggah ke portal pelatihan sebelum batas waktu yang ditentukan.
 
@@ -700,20 +701,22 @@ BAGIAN 3: MATRIKS DEKONSTRUKSI MDA & 4 LAPISAN DPE
 
 | Kriteria Penilaian | Bobot | Sangat Baik (86–100) | Baik (71–85) | Cukup (56–70) | Perlu Perbaikan (≤ 55) |
 | :--- | :---: | :--- | :--- | :--- | :--- |
-| **1. Integrasi Tujuan Belajar & Mekanika (*Learning Mechanics*)** | **30%** | Tujuan belajar terukur (Bloom). Mekanika game bersifat **endogen murni** (aksi bermain secara inheren adalah materi pelajaran, bebas dari sindrom *chocolate-coated cabbage*). | Tujuan belajar jelas. Mekanika bermain terkait erat dengan materi, namun masih ada elemen kuis teks terpisah yang agak memotong alur bermain. | Tujuan belajar terlalu umum/luas. Mekanika bermain sebagian besar bersifat eksogen (kuis tempelan di sela game acak). | Tidak ada integrasi antara materi belajar dengan mekanika game (materi hanya teks bacaan pasif). |
-| **2. Kelengkapan & Ketajaman *One-Sheet Proposal*** | **20%** | Memuat 8 komponen lengkap. *Elevator pitch* sangat tajam dengan formula **"X meets Y"** yang memikat. 5 USP sangat inovatif dan edukatif. | Memuat seluruh komponen wajib. *Elevator pitch* jelas namun formula komparasi kurang tajam. USP deskriptif dan logis. | 1–2 komponen minor terlewatkan. *Elevator pitch* berupa paragraf umum tanpa analogi mekanika yang jelas. | Komponen tidak lengkap. Proposal tidak mampu menggambarkan bentuk dan genre permainan. |
-| **3. Ketuntasan Alur Siklus Bermain (*Core Loop & Flow*)** | **20%** | Siklus mikro (*Challenge–Response–Feedback*) dan makro dirumuskan sangat jelas, logis, dan menjamin kondisi *Flow*. Skema progresi berjenjang. | Siklus bermain jelas antara aksi dan umpan balik, namun alur makro (progresi jangka panjang) belum terurai mendalam. | Siklus bermain terlalu linier, monoton, atau umpan balik sistem belum dijelaskan secara konkret. | Tidak tampak adanya siklus bermain yang berulang; alur membingungkan atau jalan buntu (*deadlock*). |
-| **4. Keselarasan Matriks DPE & *Graceful Failure*** | **20%** | Seluruh 4 lapisan DPE selaras sempurna. Penanganan kegagalan (*graceful failure*) mendidik: memberi petunjuk (*hint*), menjaga motivasi, dan bebas dari hukuman fatal. | Memetakan 4 lapisan DPE dengan baik. Rancangan saat siswa salah sudah memuat umpan balik korektif, meski kesempatan mencoba kembali masih agak terbatas. | Pemetaan 4 lapisan masih tumpang tindih antara *Story* dan *Learning*. Saat siswa gagal, konsekuensi masih cenderung menghukum (*game over* instan). | Matriks DPE tidak dipahami; memperlakukan game edukasi sama persis dengan game komersial biasa tanpa pedagogi. |
+| **1. Ketepatan Menerapkan Tujuan Belajar ke Mekanika (*Learning Mechanics*)** | **30%** | Tujuan ditulis dengan kata kerja terukur (Bloom); aksi bermain meniru pola *EcoSort* sehingga langsung melatih konsep materi, bukan kuis tempelan. | Tujuan belajar jelas. Mekanika bermain terkait erat dengan materi, namun masih ada elemen kuis teks terpisah yang agak memotong alur bermain. | Tujuan belajar terlalu umum/luas. Mekanika bermain sebagian besar bersifat eksogen (kuis tempelan di sela game acak). | Tidak ada integrasi antara materi belajar dengan mekanika game (materi hanya teks bacaan pasif). |
+| **2. Kelengkapan *One-Sheet Proposal* sesuai Templat** | **20%** | 8 komponen terisi lengkap dan tepat; *elevator pitch* memakai pola **"X meets Y"**; 5 USP relevan dengan materi. | Memuat seluruh komponen wajib. *Elevator pitch* jelas namun formula komparasi kurang tajam. USP deskriptif dan logis. | 1–2 komponen minor terlewatkan. *Elevator pitch* berupa paragraf umum tanpa analogi mekanika yang jelas. | Komponen tidak lengkap. Proposal tidak mampu menggambarkan bentuk dan genre permainan. |
+| **3. Ketepatan Mengisi Siklus Bermain (*Core Loop*)** | **20%** | Siklus mikro (*Challenge–Response–Feedback*) dan makro terisi lengkap, runtut, dan konsisten dengan pola contoh *EcoSort*. | Siklus bermain jelas antara aksi dan umpan balik, namun alur makro (progresi jangka panjang) belum terurai mendalam. | Siklus bermain terlalu linier, monoton, atau umpan balik sistem belum dijelaskan secara konkret. | Tidak tampak adanya siklus bermain yang berulang; alur membingungkan atau jalan buntu (*deadlock*). |
+| **4. Ketepatan Mengisi Lapisan DPE & *Graceful Failure*** | **20%** | Keempat lapisan DPE terisi pada tempat yang benar (tidak tertukar); tersedia contoh umpan balik mendidik dan kesempatan mencoba ulang saat siswa salah. | Memetakan 4 lapisan DPE dengan baik. Rancangan saat siswa salah sudah memuat umpan balik korektif, meski kesempatan mencoba kembali masih agak terbatas. | Pemetaan 4 lapisan masih tumpang tindih antara *Story* dan *Learning*. Saat siswa gagal, konsekuensi masih cenderung menghukum (*game over* instan). | Matriks DPE tidak dipahami; memperlakukan game edukasi sama persis dengan game komersial biasa tanpa pedagogi. |
 | **5. Format, Keterbacaan, & Kelayakan Teknis** | **10%** | Dokumen memenuhi format hidup (*simple, clear, descriptive*). Skema kontrol ramah kognitif siswa dan sangat realistis diterapkan di sekolah. | Dokumen rapi dan terstruktur baik. Skema kontrol jelas dan layak diterapkan pada sarana sekolah target. | Dokumen agak bertele-tele (*doorstop tendency*) atau skema kontrol membutuhkan perangkat yang terlalu tinggi bagi siswa. | Dokumen sangat kaku, sulit dipahami, atau menuntut teknologi yang mustahil diakses sekolah target. |
 
 #### D. Panduan Konversi Skor Akhir
 > **Nilai Akhir** = `(Skor K1 × 0,30) + (Skor K2 × 0,20) + (Skor K3 × 0,20) + (Skor K4 × 0,20) + (Skor K5 × 0,10)`
 
 * **Rentang Predikat**:
-  * **90 – 100**: *Istimewa (Cetak Biru Siap Masuk Tahap Produksi Mesin Game)*
+  * **90 – 100**: *Istimewa (Draf Siap Menjadi Pegangan Praktik Modul 2–4)*
   * **80 – 89**: *Sangat Baik (Perlu Penyesuaian Minor pada Parameter Umpan Balik)*
-  * **70 – 79**: *Cukup (Perlu Penajaman Mekanika Endogen agar Tidak Menjadi Kuis Teks)*
-  * **< 70**: *Remediasi Desain (Konsultasi Ulang Konsep Desain Instruksional)*
+  * **70 – 79**: *Cukup (Lengkapi Bagian yang Belum Mengikuti Pola Contoh)*
+  * **< 70**: *Perbaiki Draf Bersama Umpan Balik Pengampu*
+
+> **Catatan progresi Bloom:** Tugas 1 menilai ketepatan *menerapkan* templat (C3). Kualitas rancangan akhir (C6) dinilai pada Proyek Akhir Modul 5 melalui GDD final.
 
 ---
 

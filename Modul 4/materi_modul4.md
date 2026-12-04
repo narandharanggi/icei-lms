@@ -2,13 +2,14 @@
 
 **Microcredential:** Pengembangan Game Edukatif Berbasis GDevelop  
 **Versi Kurikulum:** 5 Modul Ramah Non-IT (Studi Kasus Berkesinambungan: *EcoSort 2D*)  
-**Asesmen Berbobot Modul 4:** Kuis Pilihan Ganda (20 soal, *auto-graded* di Open edX); praktikum *EcoSort 2D* bersifat verifikasi mandiri (*self-check*) dan dilanjutkan ke Proyek Akhir (Modul 5).
+**Asesmen Berbobot Modul 4:** Kuis Pilihan Ganda (23 soal, *auto-graded* di Open edX; soal 21–23 berlevel C4 untuk CP 4.5); praktikum *EcoSort 2D* bersifat verifikasi mandiri (*self-check*) dan dilanjutkan ke Proyek Akhir (Modul 5).
 
 ---
 
 ## Ringkasan Modul 4
 
 - **Tujuan Modul:** Peserta mampu mengelola data permainan menggunakan **3 cakupan variabel inti** (*Scene*, *Global*, *Object*), memasang **Behaviors siap pakai** (*Draggable*, *Tween*, *Health/Platformer*) serta *Object Group*, menambahkan **audio umpan balik & batas waktu (*Timer*)**, dan merakit **mekanika kuis edukatif, sistem nyawa, serta transisi *Game Over*** pada proyek *EcoSort 2D* tanpa rekayasa ekstensi pemrograman tingkat lanjut.
+- **Progresi Bloom (revisi 4 Desember 2026):** CP 4.1–4.4 berlevel C3; ditambah **CP 4.5 (C4): Menganalisis keselarasan mekanika & tujuan belajar** dengan MDA, DPE, dan LM–GM pada *EcoSort 2D* dan draf GDD Tugas 1 (tabel LM–GM 4 kolom + 3 pertanyaan + catatan minimal satu keputusan desain untuk direvisi di Proyek Akhir), di `materi_modul4_sub4_ecosort.html` bagian 08 (*self-check*, tidak diunggah).
 - **Struktur 4 Unit Ramah Non-IT:**
   1. **Unit 4.1:** Arsitektur Variabel Praktis (3 Cakupan Inti) & Layar HUD Dinamis
   2. **Unit 4.2:** *Behaviors* Siap Pakai, *Object Group*, Audio Umpan Balik, & *Timer*

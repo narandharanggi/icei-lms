@@ -749,6 +749,72 @@ MAKA : 1. Y position of ItemSampah = 120
       </div>
     </section>
 
+    <!-- 06. LATIHAN DIAGNOSIS -->
+    <section class="m3-sec">
+      <div class="m3-sec-h">
+        <span class="m3-num">06</span>
+        <h2>Latihan Diagnosis: Mengapa Aturan Ini Tidak Berjalan?</h2>
+      </div>
+      <p class="m3-p">
+        Daftar kendala di atas memberi jawabannya langsung. Di dunia nyata,
+        game Anda akan menunjukkan gejala yang belum pernah tercantum di daftar
+        mana pun. Biasakan memeriksa dengan <b>urutan tetap</b> berikut setiap
+        kali ada aturan yang tidak berjalan:
+      </p>
+      <ol class="m3-list">
+        <li>
+          <b>Apakah kondisinya terpenuhi?</b> Matikan sementara kondisi lain
+          (klik kanan &rarr; <i>Disable</i>) untuk melihat kondisi mana yang
+          menghalangi.
+        </li>
+        <li>
+          <b>Objek mana yang terpilih?</b> Aksi hanya mengenai objek yang lolos
+          kondisi di atasnya (<i>Object Picking</i>, Unit 3.1).
+        </li>
+        <li>
+          <b>Bagaimana urutannya?</b> Aturan dibaca dari atas ke bawah; aksi di
+          atas bisa membatalkan aksi di bawah.
+        </li>
+        <li>
+          <b>Berapa kali aturan itu terjadi?</b> Sesuatu yang berkedip atau
+          berulang biasanya kurang <code>Trigger once while true</code>.
+        </li>
+        <li>
+          <b>Apakah ejaannya persis?</b> Nama objek, animasi, dan
+          <i>scene</i> dibaca huruf demi huruf.
+        </li>
+      </ol>
+      <p class="m3-p">
+        <b>Coba diagnosis tiga gejala berikut</b> sebelum membuka kunci
+        jawaban. Tuliskan langkah urutan ke berapa yang menemukan penyebabnya.
+      </p>
+      <ul class="m3-list">
+        <li>
+          <b>Gejala A:</b> semua sampah di layar ikut hilang saat satu apel
+          masuk tong hijau.
+        </li>
+        <li>
+          <b>Gejala B:</b> botol masuk tong hijau, tetapi petunjuk koreksi tidak
+          muncul; anehnya, petunjuk &ldquo;Coba Tong Biru!&rdquo; justru tampil
+          saat apel yang benar masuk tong hijau.
+        </li>
+        <li>
+          <b>Gejala C:</b> kilau tidak muncul di tong (paling-paling sekilas
+          terlihat di pojok kiri atas layar).
+        </li>
+      </ul>
+      <div class="m3-callout">
+        <b>Kunci jawaban:</b> (A) Langkah 2: aksi <b>Delete</b> ada di event
+        tanpa kondisi tabrakan, sehingga mengenai semua
+        <code>ItemSampah</code>. (B) Langkah 1: sub-event keliru belum memakai
+        <i>Invert</i> pada kondisi nama animasi, sehingga kondisinya terbalik:
+        terpenuhi oleh apel, bukan oleh botol. (C) Langkah 3: <b>Create</b> dijalankan setelah sampah
+        dihapus, sehingga posisi sampah tidak lagi tersedia dan dianggap 0
+        (pojok kiri atas); letakkan
+        <b>Create</b> di atas <b>Delete</b>.
+      </div>
+    </section>
+
     <div class="m3-foot">
       <span>Microcredential &middot; Pengembangan Game Edukatif</span>
       <span>Modul 3 &middot; Unit 3.4 (Praktikum EcoSort)</span>

@@ -9,6 +9,7 @@ Sasaran audiens materi: Guru, dosen, pengembang instruksional, dan mahasiswa tin
 ## Ringkasan Modul 3
 
 * **Tujuan Modul**: Mengimplementasikan dinamika dan interaktivitas permainan melalui pemrograman visual berbasis kejadian (*events*) tanpa menuliskan teks kode pemrograman.
+* **Progresi Bloom (revisi 4 Desember 2026)**: Capaian 01–04 berlevel C3 (menerapkan); ditambah **Capaian 05 (C4): Mendiagnosis aturan yang tidak berjalan** melalui urutan periksa 5 langkah (kondisi, objek terpilih, urutan, pengulangan, ejaan) dan 3 gejala latihan pada `materi_modul3_sub4_ecosort.html` bagian 06.
 * **Pokok Bahasan**:
   1. **Prinsip Dasar *Event System***: Pola sebab-akibat *Conditions* (*If*) dan *Actions* (*Then*), siklus eksekusi *engine* dari atas ke bawah (*top-to-bottom*) setiap *frame* (60 FPS), konjungsi logika multi-kondisi, mekanisme seleksi instans (*Object Picking*), serta proteksi anti-duplikasi **`Trigger once while true`**.
   2. **Pemicu & Aksi Adegan (*Scene Triggers & Input*)**: Inisialisasi saat awal adegan (*At the beginning of the scene*), pengendalian kamera (*camera position* & *camera zoom*), pemicu input *keyboard* serta kursor/layar sentuh (*Mouse and touch*), dan deteksi tabrakan (*Collision*).

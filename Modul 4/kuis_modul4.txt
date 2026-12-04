@@ -29,9 +29,9 @@
 >>5. Manakah pasangan tipe data variabel dan contoh penggunaannya yang paling tepat dalam game edukatif GDevelop 5?<<
 
 ( ) Number untuk nama siswa, String untuk nilai skor, Boolean untuk warna latar
-(x) Number untuk skor dan sisa nyawa, String untuk label kategori atau jawaban teks, Boolean untuk saklar status benar atau salah seperti SedangMain
-( ) Boolean untuk menghitung sisa waktu 60 detik, Number untuk menyimpan kalimat petunjuk
 ( ) String untuk semua data karena GDevelop tidak mengenal tipe angka
+( ) Boolean untuk menghitung sisa waktu 60 detik, Number untuk menyimpan kalimat petunjuk
+(x) Number untuk skor dan sisa nyawa, String untuk label kategori atau jawaban teks, Boolean untuk saklar status benar atau salah seperti SedangMain
 
 >>6. Seorang guru menamai variabel skor di GDevelop 5 dengan nama "Skor Siswa 1!" dan menemukan galat saat menuliskannya di ekspresi teks HUD. Kaidah penamaan variabel yang paling aman dan dianjurkan adalah ....<<
 
@@ -56,10 +56,10 @@
 
 >>9. Pada proyek EcoSort 2D, guru ingin agar siswa di laptop (mouse) maupun ponsel (layar sentuh) dapat langsung menyeret objek ItemSampah ke tong yang tepat tanpa harus menyusun banyak event pelacakan kursor secara manual. Behavior bawaan GDevelop 5 manakah yang paling tepat dipasang pada ItemSampah?<<
 
-(x) Draggable, karena langsung mengaktifkan interaksi seret-lepas dengan mouse maupun sentuhan jari
+( ) Light Obstacle, karena menghalangi cahaya 2D di layar
 ( ) Platformer Character, karena membuat objek hanya bisa melompat di atas lantai
 ( ) Anchor, karena mengunci objek agar tidak bisa digerakkan ke mana pun
-( ) Light Obstacle, karena menghalangi cahaya 2D di layar
+(x) Draggable, karena langsung mengaktifkan interaksi seret-lepas dengan mouse maupun sentuhan jari
 
 >>10. Setelah memasang Behavior Draggable pada ItemSampah, guru mendapati sampah tetap tertarik jatuh ke bawah meskipun sedang dipegang oleh kursor siswa. Cara paling rapi untuk menghentikan gerak jatuh sementara selama sampah sedang diseret adalah ....<<
 
@@ -85,9 +85,9 @@
 >>13. Dalam pengelolaan audio untuk game edukatif yang akan dimainkan siswa di ruang kelas, pengaturan yang paling nyaman dan bebas gangguan teknis adalah ....<<
 
 ( ) memutar musik latar (BGM) di event tanpa kondisi dengan volume 100
-(x) memutar musik latar (BGM) sekali di At the beginning of the scene dengan loop aktif dan volume pelan (sekitar 25 hingga 35), serta memutar efek suara (SFX) singkat dengan penjaga Trigger once while true
-( ) memutar efek suara benar dan salah dengan loop aktif terus-menerus
 ( ) mematikan seluruh suara agar GDevelop tidak mengalami galat 60 FPS
+( ) memutar efek suara benar dan salah dengan loop aktif terus-menerus
+(x) memutar musik latar (BGM) sekali di At the beginning of the scene dengan loop aktif dan volume pelan (sekitar 25 hingga 35), serta memutar efek suara (SFX) singkat dengan penjaga Trigger once while true
 
 >>14. Untuk membuat hitung mundur waktu bermain (SisaWaktu berkurang 1 setiap satu detik) menggunakan Scene Timer bernama "DetikMain", pasangan aksi yang wajib dilakukan setelah syarat "Timer DetikMain lebih besar dari 1 detik" terpenuhi adalah ....<<
 
@@ -137,3 +137,24 @@
 (x) MenuScene (judul dan tombol mulai) menuju GameplayScene (bermain pilah sampah dengan skor, nyawa, dan waktu) menuju GameOverScene (skor akhir, kuis refleksi, dan tombol main lagi)
 ( ) GameplayScene saja tanpa layar pembuka maupun layar hasil
 ( ) MenuScene menuju layar kosong tanpa variabel skor maupun nyawa
+
+>>21. Saat menganalisis EcoSort 2D dengan tabel LM-GM, seorang guru menemukan bahwa siswa bisa meraih skor tinggi hanya dengan mengingat "benda berwarna merah masuk Tong Hijau", tanpa memahami bahwa sampah organik adalah sampah yang mudah terurai. Bagian rancangan manakah yang paling mungkin menjadi sumber celah tersebut?<<
+
+( ) Musik latar BGM yang terlalu keras sehingga siswa kurang fokus
+( ) GlobalHighScore yang disimpan sebagai Global Variable, bukan Scene Variable
+( ) Tombol Main Lagi yang langsung memulai babak baru tanpa jeda
+(x) Variasi ItemSampah terlalu sedikit dan mudah ditebak dari ciri visualnya, sehingga aksi memilah tidak menuntut siswa memikirkan konsep mudah-tidaknya sampah terurai
+
+>>22. Pada tabel analisis LM-GM EcoSort 2D, tujuan belajar "siswa menjelaskan alasan sebuah sampah tergolong anorganik" hanya terhubung dengan satu soal kuis refleksi di GameOverScene, sedangkan selama bermain siswa hanya menyeret sampah ke tong. Simpulan analisis yang paling tepat adalah ....<<
+
+( ) Tujuan tersebut sudah tercapai sepenuhnya karena skor akhir siswa dapat dihitung otomatis
+( ) Masalahnya terletak pada Timer, sehingga cukup menambah SisaWaktu menjadi 120 detik
+( ) Tujuan menjelaskan alasan memang tidak mungkin dilatih melalui game apa pun
+(x) Aksi seret-lepas melatih penggolongan, bukan penjelasan alasan; tujuan tersebut baru dilatih di luar gameplay sehingga perlu umpan balik berisi alasan saat bermain atau mekanika tambahan
+
+>>23. Di EcoSort 2D, batas waktu 60 detik dan sampah yang terus bermunculan (Mechanics) menimbulkan tekanan waktu (Dynamics). Saat diuji pada siswa kelas 1, banyak siswa menjadi cemas dan asal menyeret sampah ke tong mana saja. Analisis yang paling tepat berdasarkan kerangka MDA dan DPE adalah ....<<
+
+( ) Kecemasan muncul karena variabel Score disimpan sebagai Scene Variable sehingga skor terhapus
+( ) Kecemasan muncul karena warna Tong Hijau dan Tong Biru kurang kontras di layar
+(x) Dinamika tekanan waktu memunculkan Affect cemas yang menggeser fokus siswa dari memikirkan jenis sampah ke sekadar bereaksi cepat, sehingga Gameplay Layer belum selaras dengan Learning Layer untuk sasaran usia tersebut
+( ) Kecemasan selalu baik dalam game edukatif karena menandakan tantangan yang optimal

@@ -26,12 +26,12 @@
 ( ) Collision between TextScore and PanelHUD agar skor otomatis menjadi nol
 (x) At the beginning of the scene, karena kondisi ini hanya bernilai benar tepat satu kali saat adegan pertama kali dibuka
 
->>5. Seorang peserta menguji game kuisnya pada jendela Preview. Ketika karakter menyentuh kotak jawaban benar, efek suara "ting" justru berbunyi berdengung keras berulang-ulang tanpa henti selama kedua objek masih bersentuhan. Solusi paling tepat untuk mencegah eksekusi berulang 60 kali per detik tersebut adalah ....<<
+>>5. Seorang peserta menguji game kuisnya pada jendela Preview. Ketika karakter menyentuh kotak jawaban benar, efek suara "ting" berbunyi berdengung berulang-ulang tanpa henti selama kedua objek masih bersentuhan, lalu berhenti begitu karakter menjauh. Penyebab paling mungkin dari gejala tersebut adalah ....<<
 
-( ) menurunkan volume suara latar hingga angka 0 pada pengaturan komputer
-(x) menambahkan kondisi penjaga Trigger once while true pada blok aturan tabrakan tersebut
-( ) menghapus seluruh berkas audio dari folder assets proyek
-( ) memindahkan kotak jawaban benar ke lapisan BackgroundLayer yang terkunci
+( ) volume suara latar di komputer terlalu tinggi sehingga suara "ting" terdengar menggema
+(x) aturan tabrakan belum diberi kondisi Trigger once while true, sehingga aksi putar suara dijalankan ulang di setiap frame (60 kali per detik) selama tabrakan berlangsung
+( ) berkas audio "ting" rusak sehingga diputar berulang secara otomatis
+( ) kotak jawaban benar berada di lapisan BackgroundLayer yang terkunci
 
 >>6. Dalam game edukasi gerak karakter di laptop, guru ingin karakter melangkah terus-menerus ke kanan selama siswa menahan tombol panah kanan, sedangkan suara lompat atau perpindahan pilihan kuis hanya aktif sekali saat tombol selesai ditekan. Pasangan kondisi Keyboard yang paling sesuai untuk kedua kebutuhan tersebut secara berurutan adalah ....<<
 
@@ -103,12 +103,12 @@
 (x) Instant Force ibarat mendorong troli sambil berjalan (hanya bergerak selama syarat aktif), sedangkan Permanent Force ibarat mendorong bola di lantai licin (cukup dipicu satu kali lalu melaju hingga dihentikan dengan Stop the object)
 ( ) Keduanya memiliki perilaku identik dan hanya berbeda warna ikon di layar
 
->>16. Saat menguji mekanika jatuh pada proyek game, peserta melihat objek soal mula-mula jatuh pelan, lalu makin lama melesat sangat kencang hingga tidak sempat diklik siswa. Setelah diperiksa, peserta ternyata memasang aksi Permanent Force pada event tanpa kondisi. Langkah perbaikan yang paling tepat adalah ....<<
+>>16. Saat menguji mekanika jatuh pada proyek game, peserta melihat objek soal mula-mula jatuh pelan, lalu makin lama melesat makin kencang hingga tidak sempat diklik siswa. Aturan gerak jatuh dipasang pada event tanpa kondisi. Penyebab paling mungkin dari gejala tersebut adalah ....<<
 
-( ) memperbesar ukuran layar game menjadi dua kali lipat agar objek butuh waktu lebih lama untuk jatuh
-( ) menambahkan aksi Rotate dengan kecepatan 360 derajat per detik untuk menahan laju jatuh
-( ) mengubah nilai Y menjadi bilangan negatif agar objek terbang ke atas layar
-(x) mengganti aksi tersebut menjadi Instant Force agar kecepatan jatuh tetap stabil pada nilai piksel per detik yang ditentukan
+( ) ukuran layar game terlalu kecil sehingga objek tampak lebih cepat
+( ) objek juga diberi aksi Rotate sehingga putarannya menambah laju jatuh
+( ) nilai Y pada gaya dorong bernilai negatif sehingga objek terus dipercepat
+(x) aksi yang dipakai adalah Permanent Force, sehingga gaya baru terus ditambahkan setiap frame dan kecepatannya menumpuk; seharusnya memakai Instant Force agar kecepatan tetap stabil
 
 >>17. Pada sistem koordinat dan konvensi sudut GDevelop 5, apabila guru ingin mendorong objek lurus ke bawah layar dan menambahkan rotasi lembut yang seimbang tepat di tengah gambar objek, kaidah teknis yang benar adalah ....<<
 

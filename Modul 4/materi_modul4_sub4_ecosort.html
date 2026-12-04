@@ -761,6 +761,84 @@ Mouse button released (Left)              |</pre
       </div>
     </section>
 
+    <section class="m4-sec">
+      <div class="m4-sec-h">
+        <span class="m4-num">08</span>
+        <h2>
+          Analisis Rancangan: Apakah Mekanika <i>EcoSort</i> Benar-Benar Melatih
+          Tujuan Belajar?
+        </h2>
+      </div>
+      <p class="m4-p">
+        Kini Anda memegang game yang benar-benar bisa dimainkan. Saatnya
+        memakai kembali kacamata MDA, DPE, dan LM&ndash;GM dari Modul 1, kali
+        ini untuk <b>menganalisis</b> game buatan sendiri. Mainkan
+        <code>EcoSort2D</code> satu putaran, lalu cocokkan setiap tujuan belajar
+        dengan aksi bermain dan bukti di layar.
+      </p>
+      <div class="m4-tbl-wrap">
+        <table class="m4-tbl">
+          <thead>
+            <tr>
+              <th>Tujuan Belajar (LM)</th>
+              <th>Aksi Bermain (GM)</th>
+              <th>Bukti di Game</th>
+              <th>Celah yang Ditemukan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Siswa menggolongkan sampah ke organik atau anorganik</td>
+              <td>Menyeret sampah ke Tong Hijau atau Tong Biru</td>
+              <td>Skor +10 bila tepat; nyawa &minus;1 dan pesan koreksi bila keliru</td>
+              <td>Hanya 2 jenis sampah, sehingga siswa bisa menebak dari warna</td>
+            </tr>
+            <tr>
+              <td>Siswa menjelaskan alasan penggolongan</td>
+              <td>Menjawab kuis refleksi di <code>GameOverScene</code></td>
+              <td><code>TextUmpanBalik</code> memberi penjelasan konsep</td>
+              <td>Hanya 1 soal; alasan tidak muncul saat bermain</td>
+            </tr>
+            <tr>
+              <td>Siswa memilah dengan cepat dan tepat</td>
+              <td>Batas waktu 60 detik dan sampah muncul terus</td>
+              <td><code>SisaWaktu</code> dan skor akhir</td>
+              <td>Kecepatan belum naik bertahap (belum ada progresi)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="m4-p">
+        <b>Giliran Anda (<i>self-check</i>, tidak diunggah):</b> buat tabel yang
+        sama untuk draf GDD Tugas 1 Anda. Untuk setiap baris, jawab tiga
+        pertanyaan berikut.
+      </p>
+      <ul class="m4-list">
+        <li>
+          <b>Mekanika &rarr; Dinamika:</b> perilaku apa yang muncul saat siswa
+          bermain? Apakah siswa berpikir tentang materi, atau sekadar menebak
+          dan bereaksi cepat?
+        </li>
+        <li>
+          <b>Lapisan DPE:</b> apakah <i>Learning Layer</i> terwujud di
+          <i>Gameplay Layer</i>, atau materi hanya menempel sebagai kuis di
+          akhir?
+        </li>
+        <li>
+          <b>Celah &amp; rencana revisi:</b> catat minimal <b>satu keputusan
+          desain</b> yang akan Anda ubah. Catatan ini menjadi bahan GDD final
+          dan wajib dijelaskan pada Proyek Akhir Modul 5.
+        </li>
+      </ul>
+      <div class="m4-callout">
+        <b>Mengapa baru sekarang?</b> Di Modul 1 Anda cukup
+        <i>mengenali</i> unsur MDA dan DPE pada contoh. Menganalisis jauh lebih
+        bermakna setelah Anda merakit sendiri setiap aturan, karena Anda tahu
+        persis bagian mana yang melatih materi dan bagian mana yang hanya
+        hiasan.
+      </div>
+    </section>
+
     <div class="m4-foot">
       <span>Microcredential &middot; Pengembangan Game Edukatif</span>
       <span>Modul 4 &middot; Unit 4.4: Praktikum EcoSort 2D</span>
