@@ -1,0 +1,167 @@
+<!-- ============================================================= -->
+<!-- MODUL 5 - BAGIAN 1/3: PENGANTAR MODUL                         -->
+<!-- Desain Minimalis & Lucu selaras Modul 1-4 (TinyHandsPlay).    -->
+<!-- Font px !important, murni ASCII + entitas HTML, tanpa script. -->
+<!-- ============================================================= -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  .m5-doc{
+    --bg-a:#E5DCFF; --bg-b:#D2EDF4; --bg-c:#FFE4D4; --bg-d:#D4F3E2;
+    --surface:rgba(255,255,255,0.95); --tile:#F6F2FD;
+    --tip-bg:#FFF6E5; --tip-bd:#FFE2AE;
+    --ink:#3D3D3D; --ink-head:#4B3F9E; --purple-soft:#EEE8FA;
+    --hero-1:#D96B27; --hero-2:#B85318; --green-chk:#2E9A5A;
+    --font-disp:'Fredoka','Nunito','Segoe UI',system-ui,sans-serif;
+    --font-body:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Consolas,monospace;
+    background:linear-gradient(135deg,var(--bg-a) 0%,var(--bg-b) 35%,var(--bg-c) 70%,var(--bg-d) 100%) !important;
+    color:var(--ink) !important; font-family:var(--font-body) !important;
+    font-size:16px !important; line-height:1.72 !important; font-weight:600 !important;
+    font-style:normal !important; text-transform:none !important; text-align:left !important;
+    padding:32px 20px 48px !important; margin:0 auto !important; border-radius:24px !important;
+    box-sizing:border-box !important; word-wrap:break-word; overflow-wrap:break-word;
+  }
+  .m5-doc *{ box-sizing:border-box !important; }
+  .m5-doc .m5-wrap{ max-width:780px !important; margin:0 auto !important; }
+  .m5-doc p,.m5-doc h1,.m5-doc h2,.m5-doc h3{ margin:0 !important; padding:0 !important; font-style:normal !important; text-transform:none !important; }
+  .m5-doc b,.m5-doc strong{ font-weight:800 !important; color:#2D2D2D !important; font-size:inherit !important; }
+  .m5-doc i,.m5-doc em{ font-style:italic !important; font-weight:inherit !important; font-size:inherit !important; }
+  .m5-doc code{ font-family:var(--font-mono) !important; font-size:13px !important; background:var(--purple-soft) !important; border:1px solid #D8CEF0 !important; border-radius:7px !important; padding:1px 6px !important; color:var(--ink-head) !important; font-weight:700 !important; }
+
+  .m5-doc .m5-strip{ display:flex !important; flex-wrap:wrap !important; justify-content:center !important; gap:10px 22px !important; background:var(--surface) !important; border-radius:999px !important; padding:10px 20px !important; margin:0 0 20px !important; box-shadow:0 4px 16px rgba(90,70,140,0.08) !important; list-style:none !important; }
+  .m5-doc .m5-strip li{ display:inline-flex !important; align-items:center !important; gap:7px !important; font-size:13.5px !important; font-weight:800 !important; color:var(--ink-head) !important; list-style:none !important; }
+  .m5-doc .m5-chk{ width:18px !important; height:18px !important; border-radius:999px !important; background:var(--green-chk) !important; display:inline-flex !important; align-items:center !important; justify-content:center !important; flex:none !important; }
+
+  .m5-doc .m5-hero{ display:flex !important; align-items:center !important; gap:26px !important; background:linear-gradient(135deg,var(--hero-1),var(--hero-2)) !important; color:#FFFFFF !important; border-radius:28px !important; padding:30px 34px !important; box-shadow:0 10px 28px rgba(184,83,24,0.26) !important; }
+  .m5-doc .m5-hero-art{ flex:none !important; width:132px !important; display:flex !important; align-items:center !important; justify-content:center !important; }
+  .m5-doc .m5-hero-body{ flex:1 !important; min-width:0 !important; }
+  .m5-doc .m5-pill-top{ display:inline-block !important; background:rgba(255,255,255,0.94) !important; color:var(--hero-2) !important; font-size:13px !important; font-weight:900 !important; padding:4px 14px !important; border-radius:999px !important; margin-bottom:12px !important; }
+  .m5-doc .m5-hero h1{ font-family:var(--font-disp) !important; font-size:30px !important; line-height:1.18 !important; font-weight:700 !important; color:#FFFFFF !important; }
+  .m5-doc .m5-hero-sub{ font-size:15.5px !important; line-height:1.6 !important; font-weight:700 !important; color:rgba(255,255,255,0.94) !important; margin-top:10px !important; }
+  .m5-doc .m5-hero b{ color:#FFE8B8 !important; }
+  .m5-doc .m5-badges{ display:flex !important; flex-wrap:wrap !important; gap:8px !important; margin-top:16px !important; }
+  .m5-doc .m5-badge{ display:inline-block !important; background:rgba(0,0,0,0.16) !important; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,0.38) !important; color:#FFFFFF !important; font-size:12.5px !important; font-weight:800 !important; padding:4px 12px !important; border-radius:999px !important; }
+
+  .m5-doc .m5-card{ margin-top:22px !important; background:var(--surface) !important; border-radius:28px !important; padding:30px 32px !important; box-shadow:0 6px 24px rgba(90,70,140,0.08) !important; }
+  .m5-doc .m5-card h2{ font-family:var(--font-disp) !important; font-size:23px !important; font-weight:700 !important; color:var(--ink-head) !important; margin-bottom:14px !important; }
+  .m5-doc .m5-p{ font-size:15.5px !important; line-height:1.76 !important; color:var(--ink) !important; }
+  .m5-doc .m5-p + .m5-p{ margin-top:14px !important; }
+
+  .m5-doc .m5-grid{ display:grid !important; grid-template-columns:1fr 1fr !important; gap:14px !important; margin-top:22px !important; }
+  .m5-doc .m5-tile{ background:var(--tile) !important; border-radius:20px !important; padding:18px 20px !important; }
+  .m5-doc .m5-tile h3{ font-family:var(--font-disp) !important; font-size:16.5px !important; font-weight:700 !important; color:var(--ink-head) !important; margin-bottom:6px !important; }
+  .m5-doc .m5-tile p{ font-size:14.5px !important; line-height:1.65 !important; color:#4B485A !important; }
+
+  .m5-doc .m5-tip{ margin-top:20px !important; background:var(--tip-bg) !important; box-shadow:inset 0 0 0 1.5px var(--tip-bd) !important; border-radius:20px !important; padding:18px 22px !important; color:#5C4626 !important; }
+  .m5-doc .m5-tip h3{ font-family:var(--font-disp) !important; font-size:17px !important; font-weight:700 !important; color:#5C3500 !important; margin-bottom:6px !important; }
+  .m5-doc .m5-tip p{ font-size:14.5px !important; line-height:1.7 !important; color:#5C4626 !important; }
+  .m5-doc .m5-tip b{ color:#5C3500 !important; }
+
+  .m5-doc .m5-foot{ margin-top:24px !important; padding-top:16px !important; border-top:1.5px dashed rgba(90,70,140,0.18) !important; display:flex !important; flex-wrap:wrap !important; justify-content:space-between !important; align-items:center !important; gap:8px !important; font-size:13px !important; font-weight:800 !important; color:#716A84 !important; }
+  .m5-doc .m5-foot-tag{ background:var(--purple-soft) !important; color:var(--ink-head) !important; padding:4px 12px !important; border-radius:999px !important; }
+
+  @media (max-width:720px){
+    .m5-doc{ padding:20px 14px 36px !important; border-radius:18px !important; }
+    .m5-doc .m5-hero{ flex-direction:column !important; text-align:center !important; padding:26px 20px !important; gap:16px !important; }
+    .m5-doc .m5-badges{ justify-content:center !important; }
+    .m5-doc .m5-card{ padding:24px 20px !important; border-radius:22px !important; }
+    .m5-doc .m5-grid{ grid-template-columns:1fr !important; }
+    .m5-doc .m5-strip{ border-radius:20px !important; }
+  }
+</style>
+
+<div class="m5-doc">
+  <div class="m5-wrap">
+    <ul class="m5-strip">
+      <li><span class="m5-chk" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span><i>Playtesting</i> Ringan</li>
+      <li><span class="m5-chk" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Publikasi 1 Klik GD.games</li>
+      <li><span class="m5-chk" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Proyek Akhir (Capstone)</li>
+    </ul>
+
+    <div class="m5-hero">
+      <div class="m5-hero-art" aria-hidden="true">
+        <svg width="122" height="116" viewBox="0 0 122 116" fill="none">
+          <circle cx="22" cy="24" r="4.5" fill="#FFE07D"/>
+          <circle cx="100" cy="26" r="4" fill="#9EE6FF"/>
+          <!-- Rocket -->
+          <path d="M61 16C74 28 80 46 80 68H42C42 46 48 28 61 16Z" fill="#FFFFFF"/>
+          <circle cx="61" cy="46" r="10" fill="#2678B8"/>
+          <circle cx="61" cy="46" r="5" fill="#9EE6FF"/>
+          <path d="M42 56L28 70V80L42 74V56Z" fill="#FFE07D"/>
+          <path d="M80 56L94 70V80L80 74V56Z" fill="#FFE07D"/>
+          <path d="M51 74H71L61 98L51 74Z" fill="#FFB938"/>
+        </svg>
+      </div>
+      <div class="m5-hero-body">
+        <span class="m5-pill-top">Modul 5 &middot; Pengantar</span>
+        <h1><i>Playtesting</i>, Publikasi Web Instan, &amp; Evaluasi Hasil Belajar</h1>
+        <p class="m5-hero-sub">
+          Tahap akhir meluncurkan karya game edukatif Anda ke dunia nyata:
+          menguji kenyamanan main, menerbitkannya <b>1 klik ke GD.games</b>
+          agar langsung bisa dimainkan siswa di HP maupun laptop, serta
+          menuntaskan <b>Proyek Akhir</b>.
+        </p>
+        <div class="m5-badges">
+          <span class="m5-badge">3 Unit Praktis</span>
+          <span class="m5-badge">Proyek Akhir Tunggal</span>
+          <span class="m5-badge">Tanpa Instalasi Siswa</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="m5-card">
+      <h2>Selamat Datang di Modul Terakhir!</h2>
+      <p class="m5-p">
+        Selamat! Dari cetak biru GDD di Modul 1, panggung 2D di Modul 2, aturan
+        <i>Event System</i> di Modul 3, hingga variabel skor, nyawa,
+        <i>Draggable</i>, audio, dan kuis refleksi di Modul 4, kini proyek
+        <code>EcoSort2D</code> Anda sudah dapat dimainkan dari awal sampai
+        akhir.
+      </p>
+      <p class="m5-p">
+        Di <b>Modul 5</b>, kita berfokus membawa karya tersebut keluar dari
+        laptop pembuat agar siap dipakai mengajar di ruang kelas. Anda akan
+        melakukan uji main (<i>playtesting</i>) ringan, menerbitkan game ke
+        <b>gd.games</b> dengan akun GDevelop gratis, lalu menyiapkan lembar
+        evaluasi belajar satu halaman untuk Proyek Akhir.
+      </p>
+
+      <div class="m5-grid">
+        <div class="m5-tile">
+          <h3>Publikasi Web 1 Klik</h3>
+          <p>
+            Siswa cukup mengetuk 1 tautan <b>GD.games</b> di ponsel atau laptop
+            tanpa perlu mengunduh atau memasang aplikasi rumit. Ekspor ke
+            folder dan Android hanya diperkenalkan sebagai pengayaan.
+          </p>
+        </div>
+        <div class="m5-tile">
+          <h3>Proyek Akhir Ramah Non-IT</h3>
+          <p>
+            Anda cukup mengumpulkan <b>1 tautan GD.games</b> + <b>1 lembar
+            evaluasi kelas</b>&mdash;boleh melalui <b>Jalur Adaptasi
+            EcoSort</b> ke mata pelajaran Anda sendiri atau <b>Jalur Mandiri</b>.
+          </p>
+        </div>
+      </div>
+
+      <div class="m5-tip">
+        <h3>Dari Latihan <i>EcoSort</i> Menjadi Karya Kelas Anda</h3>
+        <p>
+          Anda tidak harus membangun game kedua dari nol! Pada Proyek Akhir,
+          Anda bebas langsung <b>mengadaptasi proyek berjalan
+          <code>EcoSort2D</code></b> dengan mengganti tema, gambar objek, dan
+          soal sesuai mata pelajaran yang Anda ampu&mdash;atau membuat game baru
+          bila ingin bereksplorasi lebih jauh.
+        </p>
+      </div>
+
+      <div class="m5-foot">
+        <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+        <span class="m5-foot-tag">Modul 5 &middot; 1/3 Pengantar</span>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .m5-doc ============ -->

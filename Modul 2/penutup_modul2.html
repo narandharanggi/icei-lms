@@ -1,0 +1,443 @@
+<!-- ============================================================= -->
+<!-- PENUTUP, RANGKUMAN, & LIST KESIAPAN MENUJU MODUL 3 - MODUL 2  -->
+<!-- Berdasarkan materi_modul2.md (Ringkasan & Bagian D.5).        -->
+<!-- Tema Minimalis & Lucu selaras Modul 1 (TinyHandsPlay),        -->
+<!-- font px !important, murni ASCII + entitas HTML, tanpa script. -->
+<!-- ============================================================= -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  .m2-doc{
+    --bg-a:#E5DCFF;
+    --bg-b:#D2EDF4;
+    --bg-c:#FFE4D4;
+    --bg-d:#D4F3E2;
+    --surface:rgba(255,255,255,0.95);
+    --surface-soft:#F6F2FD;
+    --ink:#3D3D3D;
+    --ink-head:#4B3F9E;
+    --ink-soft:#4B485A;
+    --ink-muted:#716A84;
+    --accent:#7C6BBF;
+    --accent-dark:#5A4FA3;
+    --accent-soft:#EEE8FA;
+    --hero-1:#1E8A7A;
+    --hero-2:#166C60;
+    --green-chk:#2E9A5A;
+    --tip-bg:#FFF6E5;
+    --tip-bd:#FFE2AE;
+    --border:#E9E3F8;
+    --border-strong:#D8CEF0;
+    --font-disp:'Fredoka','Nunito','Segoe UI',system-ui,sans-serif;
+    --font-body:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Consolas,monospace;
+    background:linear-gradient(135deg,var(--bg-a) 0%,var(--bg-b) 35%,var(--bg-c) 70%,var(--bg-d) 100%) !important;
+    color:var(--ink) !important;
+    font-family:var(--font-body) !important;
+    font-size:16px !important;
+    line-height:1.74 !important;
+    font-weight:600 !important;
+    font-style:normal !important;
+    text-transform:none !important;
+    text-align:left !important;
+    letter-spacing:normal !important;
+    padding:34px 20px 52px !important;
+    margin:0 auto !important;
+    border-radius:24px !important;
+    box-sizing:border-box !important;
+    -webkit-font-smoothing:antialiased;
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+  }
+  .m2-doc *{ box-sizing:border-box !important; }
+  .m2-doc .m2-wrap{ max-width:780px !important; margin:0 auto !important; }
+  .m2-doc p,.m2-doc h1,.m2-doc h2,.m2-doc h3,.m2-doc h4{ margin:0 !important; padding:0 !important; text-transform:none !important; font-style:normal !important; }
+  .m2-doc b,.m2-doc strong{ font-weight:800 !important; color:#2D2D2D !important; font-size:inherit !important; }
+  .m2-doc i,.m2-doc em{ font-style:italic !important; font-weight:inherit !important; font-size:inherit !important; }
+  .m2-doc code{ font-family:var(--font-mono) !important; font-size:13px !important; background:var(--accent-soft) !important; border:1px solid var(--border-strong) !important; border-radius:7px !important; padding:1px 6px !important; color:var(--ink-head) !important; font-weight:700 !important; }
+
+  .m2-doc .m2-head{
+    display:flex !important;
+    align-items:center !important;
+    gap:26px !important;
+    background:linear-gradient(135deg,var(--hero-1),var(--hero-2)) !important;
+    color:#FFFFFF !important;
+    border:none !important;
+    border-radius:28px !important;
+    padding:30px 34px !important;
+    box-shadow:0 10px 28px rgba(22,108,96,0.24) !important;
+  }
+  .m2-doc .m2-head-art{ flex:none !important; width:128px !important; display:flex !important; align-items:center !important; justify-content:center !important; }
+  .m2-doc .m2-head-body{ flex:1 !important; min-width:0 !important; }
+  .m2-doc .m2-kicker{
+    display:inline-block !important;
+    background:rgba(255,255,255,0.94) !important;
+    color:var(--hero-2) !important;
+    font-family:var(--font-body) !important;
+    font-size:13px !important;
+    font-weight:900 !important;
+    padding:4px 14px !important;
+    border-radius:999px !important;
+    margin-bottom:12px !important;
+  }
+  .m2-doc .m2-head h1{ font-family:var(--font-disp) !important; font-size:30px !important; line-height:1.18 !important; font-weight:700 !important; color:#FFFFFF !important; text-shadow:0 1px 2px rgba(0,0,0,0.12) !important; }
+  .m2-doc .m2-sub{ font-family:var(--font-body) !important; font-size:15.5px !important; line-height:1.62 !important; font-weight:700 !important; color:rgba(255,255,255,0.94) !important; margin-top:10px !important; }
+  .m2-doc .m2-head b{ color:#FFE8B8 !important; }
+
+  .m2-doc .m2-sec{
+    margin-top:24px !important;
+    background:var(--surface) !important;
+    border:none !important;
+    border-radius:28px !important;
+    padding:30px 32px !important;
+    box-shadow:0 6px 24px rgba(90,70,140,0.08) !important;
+  }
+  .m2-doc .m2-sec-h{
+    display:flex !important;
+    align-items:center !important;
+    gap:12px !important;
+    padding-bottom:14px !important;
+    border-bottom:1.5px dashed rgba(90,70,140,0.18) !important;
+    margin-bottom:20px !important;
+  }
+  .m2-doc .m2-num{
+    font-family:var(--font-body) !important;
+    font-size:12.5px !important;
+    font-weight:900 !important;
+    color:var(--accent-dark) !important;
+    background:var(--accent-soft) !important;
+    padding:4px 12px !important;
+    border-radius:999px !important;
+    flex:none !important;
+  }
+  .m2-doc .m2-sec-h h2{ font-family:var(--font-disp) !important; font-size:22px !important; line-height:1.28 !important; font-weight:700 !important; color:var(--ink-head) !important; }
+  .m2-doc .m2-p{ font-size:16px !important; line-height:1.75 !important; color:var(--ink) !important; }
+  .m2-doc .m2-p + .m2-p{ margin-top:16px !important; }
+
+  .m2-doc .m2-grid-2{ display:grid !important; grid-template-columns:1fr 1fr !important; gap:14px !important; }
+  .m2-doc .m2-card{ background:var(--surface-soft) !important; border:none !important; border-radius:20px !important; padding:18px 20px !important; }
+  .m2-doc .m2-card-k{ display:inline-block !important; font-family:var(--font-body) !important; font-size:11.5px !important; font-weight:900 !important; color:var(--accent-dark) !important; background:var(--accent-soft) !important; padding:3px 10px !important; border-radius:999px !important; margin-bottom:8px !important; }
+  .m2-doc .m2-card h3{ font-family:var(--font-disp) !important; font-size:16.5px !important; line-height:1.35 !important; font-weight:700 !important; color:var(--ink-head) !important; margin-bottom:8px !important; }
+  .m2-doc .m2-card p{ font-size:14.5px !important; line-height:1.68 !important; color:var(--ink-soft) !important; }
+
+  /* List Kesiapan (Self-Check Tiles) */
+  .m2-doc ul.m2-checks{
+    margin:18px 0 0 !important;
+    padding:0 !important;
+    list-style:none !important;
+    display:flex !important;
+    flex-direction:column !important;
+    gap:11px !important;
+  }
+  .m2-doc ul.m2-checks li{
+    display:flex !important;
+    align-items:flex-start !important;
+    gap:13px !important;
+    background:var(--surface-soft) !important;
+    border-radius:18px !important;
+    padding:14px 18px !important;
+    list-style:none !important;
+  }
+  .m2-doc .m2-chk-ico{
+    width:24px !important;
+    height:24px !important;
+    border-radius:999px !important;
+    background:var(--green-chk) !important;
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    flex:none !important;
+    margin-top:2px !important;
+  }
+  .m2-doc .m2-chk-body{
+    flex:1 !important;
+    min-width:0 !important;
+    font-size:15px !important;
+    line-height:1.66 !important;
+    color:var(--ink) !important;
+  }
+  .m2-doc .m2-chk-body b{
+    color:var(--ink-head) !important;
+  }
+
+  .m2-doc ul.m2-list{ margin:14px 0 0 !important; padding:0 0 0 22px !important; list-style:disc !important; }
+  .m2-doc ul.m2-list li{ font-size:15.5px !important; line-height:1.74 !important; color:var(--ink) !important; margin:12px 0 !important; padding-left:4px !important; list-style:disc !important; }
+
+  .m2-doc .m2-callout{
+    margin-top:20px !important;
+    padding:18px 22px !important;
+    background:var(--tip-bg) !important;
+    border:none !important;
+    box-shadow:inset 0 0 0 1.5px var(--tip-bd) !important;
+    border-radius:20px !important;
+    font-size:15px !important;
+    line-height:1.72 !important;
+    color:#5C4626 !important;
+  }
+  .m2-doc .m2-callout b{ color:#5C3500 !important; }
+
+  .m2-doc .m2-foot{
+    margin-top:26px !important;
+    padding:16px 22px !important;
+    background:var(--surface) !important;
+    border-top:none !important;
+    border-radius:999px !important;
+    box-shadow:0 4px 14px rgba(90,70,140,0.06) !important;
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:8px 16px !important;
+    font-size:13px !important;
+    font-weight:800 !important;
+    color:var(--ink-muted) !important;
+  }
+
+  @media (max-width:720px){
+    .m2-doc{ padding:20px 14px 36px !important; border-radius:18px !important; }
+    .m2-doc .m2-head{ flex-direction:column !important; text-align:center !important; padding:26px 20px !important; gap:16px !important; }
+    .m2-doc .m2-sec{ padding:24px 20px !important; border-radius:22px !important; }
+    .m2-doc .m2-head h1{ font-size:25px !important; }
+    .m2-doc .m2-grid-2{ grid-template-columns:1fr !important; }
+    .m2-doc .m2-foot{ border-radius:20px !important; justify-content:center !important; text-align:center !important; }
+  }
+  @media print{
+    .m2-doc{ background:#FFFFFF !important; padding:0 !important; }
+    .m2-doc .m2-head,.m2-doc .m2-sec,.m2-doc .m2-card,.m2-doc ul.m2-checks li{ break-inside:avoid; }
+  }
+</style>
+
+<div class="m2-doc">
+  <div class="m2-wrap">
+    <!-- HEADER -->
+    <div class="m2-head">
+      <div class="m2-head-art" aria-hidden="true">
+        <svg width="122" height="114" viewBox="0 0 122 114" fill="none">
+          <circle cx="20" cy="24" r="4.5" fill="#FFE07D"/>
+          <circle cx="102" cy="22" r="4" fill="#9EE6FF"/>
+          <circle cx="24" cy="76" r="3.5" fill="#7DE89D"/>
+          <!-- Pedestal -->
+          <rect x="36" y="88" width="50" height="14" rx="7" fill="#52D17A"/>
+          <rect x="46" y="79" width="30" height="12" rx="5" fill="#7DE89D"/>
+          <!-- Cute Smiling Golden Star Trophy -->
+          <path d="M61 16L71 36L93 39L77 54L81 76L61 65L41 76L45 54L29 39L51 36L61 16Z" fill="#FFD152"/>
+          <circle cx="53" cy="48" r="2.8" fill="#5C3B00"/>
+          <circle cx="69" cy="48" r="2.8" fill="#5C3B00"/>
+          <path d="M55 56C58 59.5 64 59.5 67 56" stroke="#5C3B00" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="m2-head-body">
+        <span class="m2-kicker">Modul 2 &middot; Penutup</span>
+        <h1>Rangkuman Modul 2 &amp; Daftar Kesiapan Menuju Modul 3</h1>
+        <p class="m2-sub">
+          Intisari ruang kerja GDevelop 5, objek arena, papan skor dan tombol,
+          serta daftar periksa kesiapan proyek
+          <i>EcoSort 2D</i> sebelum memasuki pemrograman visual <i>Event System</i>
+          pada Modul 3.
+        </p>
+      </div>
+    </div>
+
+    <!-- 1. EMPAT PILAR MODUL 2 -->
+    <section class="m2-sec">
+      <div class="m2-sec-h">
+        <span class="m2-num">01</span>
+        <h2>Empat Pilar Utama Modul 2</h2>
+      </div>
+
+      <div class="m2-grid-2">
+        <div class="m2-card">
+          <span class="m2-card-k">Pilar 1 &middot; Ruang Kerja &amp; Proyek</span>
+          <h3>Proyek, <i>Scene</i>, &amp; Tiga Lapisan</h3>
+          <p>
+            Resolusi 1280 &times; 720 dengan mode <i>No changes to the game
+            size</i> menjaga proporsi gambar. Tiga <i>scene</i> menyiapkan
+            alur Menu &rarr; Main &rarr; Hasil. Lapisan lebih kuat daripada
+            <i>Z-Order</i>, dan <code>BackgroundLayer</code> dikunci agar latar
+            tidak tergeser.
+          </p>
+        </div>
+
+        <div class="m2-card">
+          <span class="m2-card-k">Pilar 2 &middot; Objek Arena</span>
+          <h3><i>Sprite</i>, <i>Tiled Sprite</i>, &amp; Efek Kilau</h3>
+          <p>
+            <i>Sprite</i> dengan nama animasi yang persis dan area sentuh yang
+            rapi untuk tong dan sampah, <i>Tiled Sprite</i> untuk lantai yang
+            tajam, serta <i>Particle Emitter</i> (<i>Tank</i> 30,
+            <i>Flow</i> -1) sebagai letusan kilau umpan balik.
+          </p>
+        </div>
+
+        <div class="m2-card">
+          <span class="m2-card-k">Pilar 3 &middot; Papan Skor &amp; Tombol</span>
+          <h3><i>Text</i> &amp; <i>Panel Sprite</i> di <code>UILayer</code></h3>
+          <p>
+            Objek <i>Text</i> untuk skor, nyawa, waktu, dan petunjuk;
+            <i>Panel Sprite</i> bermargin 16 untuk papan skor; serta tombol
+            &ldquo;papan + label&rdquo; minimal 48 &times; 48 px. Semuanya
+            terbaca jelas karena berukuran cukup, kontras, dan berjarak dari
+            tepi layar.
+          </p>
+        </div>
+
+        <div class="m2-card">
+          <span class="m2-card-k">Pilar 4 &middot; Praktikum EcoSort</span>
+          <h3>Arsitektur Panggung Siap Produksi</h3>
+          <p>
+            Proyek <code>EcoSort2D</code> dengan 3 <i>scene</i>, 3 lapisan,
+            11 objek <code>GameplayScene</code>, serta judul dan tombol Mulai
+            di <code>MenuScene</code> menjadi fondasi proyek berjalan yang siap
+            dihidupkan logikanya di Modul 3.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LIST KESIAPAN PROYEK MENUJU MODUL 3 -->
+    <section class="m2-sec">
+      <div class="m2-sec-h">
+        <span class="m2-num">02</span>
+        <h2>Daftar Periksa Kesiapan Proyek Menuju Modul 3</h2>
+      </div>
+      <p class="m2-p">
+        Pastikan proyek <code>EcoSort2D</code> (atau draf proyek GDD mandiri
+        Anda) telah memenuhi ketujuh poin kesiapan mandiri berikut sebelum
+        memasuki Modul 3:
+      </p>
+
+      <ul class="m2-checks">
+        <li>
+          <span class="m2-chk-ico" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="m2-chk-body">
+            <b>Akun, Proyek, &amp; Folder Aset:</b> akun GDevelop sudah dibuat,
+            resolusi 1280 &times; 720 dengan mode <i>No changes to the game
+            size</i>, dan seluruh gambar serta suara tersimpan di folder
+            <code>assets/</code> tanpa ada gambar yang hilang.
+          </div>
+        </li>
+
+        <li>
+          <span class="m2-chk-ico" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="m2-chk-body">
+            <b>Struktur <i>Scenes</i>:</b> tersedia <code>GameplayScene</code>
+            (ditandai <i>Start Scene</i> untuk tahap uji), <code>MenuScene</code>
+            berisi judul dan tombol <code>BtnMulai</code>, serta
+            <code>GameOverScene</code> yang masih kosong.
+          </div>
+        </li>
+
+        <li>
+          <span class="m2-chk-ico" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="m2-chk-body">
+            <b>Hierarki 3 Lapisan Terstruktur:</b> urutan <i>Layers Panel</i>
+            dari atas ke bawah adalah <code>UILayer</code>,
+            <i>Base layer</i> (<code>BaseLayer</code>), dan
+            <code>BackgroundLayer</code> yang terkunci (ikon gembok aktif).
+          </div>
+        </li>
+
+        <li>
+          <span class="m2-chk-ico" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="m2-chk-body">
+            <b>Lingkungan Visual Proporsional:</b> <code>LatarTaman</code>
+            menutup penuh bidang 1280 &times; 720 dan <code>LantaiTanah</code>
+            bertipe <i>Tiled Sprite</i> terbentang mulus tanpa melar di bagian
+            bawah kanvas.
+          </div>
+        </li>
+
+        <li>
+          <span class="m2-chk-ico" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="m2-chk-body">
+            <b>Objek Arena Siap Dihidupkan:</b> <code>TongOrganik</code> dan
+            <code>TongAnorganik</code> beranimasi <code>Idle</code> &amp;
+            <code>Terbuka</code>, <code>ItemSampah</code> beranimasi
+            <code>Apel</code>, <code>Daun</code>, &amp;
+            <code>BotolPlastik</code> (ditulis persis), gambar tong dari
+            <code>assets/Tempat Sampah/</code>, area sentuh tong rapi,
+            dan <code>EfekBenar</code> meletus sekali saat <i>Preview</i>.
+          </div>
+        </li>
+
+        <li>
+          <span class="m2-chk-ico" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="m2-chk-body">
+            <b>Papan Skor Mudah Dibaca:</b> <code>PanelHUD</code> (margin 16),
+            <code>TextScore</code>, <code>TextLife</code>,
+            <code>TextWaktu</code>, dan <code>TextPetunjuk</code> berada di
+            <code>UILayer</code>, berhuruf minimal 20 px, kontras, dan berjarak
+            dari tepi layar.
+          </div>
+        </li>
+
+        <li>
+          <span class="m2-chk-ico" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="m2-chk-body">
+            <b>Lolos Uji <i>Preview</i> &amp; Tersimpan:</b> tampilan
+            <i>Preview</i> sesuai tabel master (latar penuh, lantai tajam, teks
+            terbaca), dan proyek sudah disimpan beserta folder
+            <code>assets/</code>-nya.
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 3. PERSIAPAN MENUJU MODUL 3 -->
+    <section class="m2-sec">
+      <div class="m2-sec-h">
+        <span class="m2-num">03</span>
+        <h2>Langkah Penuntasan &amp; Persiapan Menuju Modul 3</h2>
+      </div>
+
+      <p class="m2-p">
+        Sebelum melanjutkan ke <b>Modul 3 (Logika Permainan No-Code: <i>Event
+        System</i> &amp; Mekanika Interaksi)</b>, pastikan Anda telah
+        menuntaskan dua hal berikut:
+      </p>
+
+      <ul class="m2-list">
+        <li>
+          Menyelesaikan <b>Kuis Modul 2 (Pilihan Ganda)</b> sebagai asesmen
+          resmi Modul 2 untuk memantapkan penguasaan ruang kerja, lapisan vs.
+          <i>Z-Order</i>, objek arena, serta papan skor dan tombol.
+        </li>
+        <li>
+          Menyimpan berkas proyek <code>EcoSort2D</code> beserta seluruh folder
+          <code>assets/</code> secara utuh karena proyek yang sama akan terus
+          dilanjutkan pada Modul 3 dan Modul 4 hingga dipublikasikan pada
+          <b>Proyek Akhir (Modul 5)</b>.
+        </li>
+      </ul>
+
+      <div class="m2-callout">
+        <b>Langkah Selanjutnya:</b> Seluruh objek yang sudah rapi di panggung
+        <code>GameplayScene</code> pada Modul 2 kini akan kita hidupkan dengan
+        logika sebab-akibat (<i>Conditions &rarr; Actions</i>), gaya jatuh
+        sampah, deteksi tabrakan (<i>collision</i>), dan struktur
+        <i>Sub-events</i> pada <b>Modul 3</b>.
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="m2-foot">
+      <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+      <span>Modul 2 &middot; Rangkuman &amp; Penutup</span>
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .m2-doc ============ -->

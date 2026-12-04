@@ -1,0 +1,758 @@
+<!-- ============================================================= -->
+<!-- MATERI UNIT 3.4: PRAKTIKUM ECOSORT 2D (SELF-CHECK MODUL 3)    -->
+<!-- Versi 4 Unit Ramah Pemula (Non-IT) - Modul 3.                 -->
+<!-- Tempel MULAI dari <style> hingga akhir <div class="m3-doc">   -->
+<!-- ke editor Raw HTML Open edX Studio.                           -->
+<!-- Tema Minimalis & Lucu (TinyHandsPlay), font px !important,    -->
+<!-- murni ASCII + entitas HTML, tanpa script.                     -->
+<!-- ============================================================= -->
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap");
+
+  .m3-doc {
+    --bg-a: #e5dcff;
+    --bg-b: #d2edf4;
+    --bg-c: #ffe4d4;
+    --bg-d: #d4f3e2;
+    --surface: rgba(255, 255, 255, 0.95);
+    --surface-soft: #f6f2fd;
+    --ink: #3d3d3d;
+    --ink-head: #4b3f9e;
+    --ink-soft: #4b485a;
+    --ink-muted: #716a84;
+    --accent: #7c6bbf;
+    --accent-dark: #5a4fa3;
+    --accent-soft: #eee8fa;
+    --hero-1: #2b8445;
+    --hero-2: #246f3a;
+    --tip-bg: #fff6e5;
+    --tip-bd: #ffe2ae;
+    --border: #e9e3f8;
+    --border-strong: #d8cef0;
+    --font-disp: "Fredoka", "Nunito", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-mono:
+      "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+    background: linear-gradient(
+      135deg,
+      var(--bg-a) 0%,
+      var(--bg-b) 35%,
+      var(--bg-c) 70%,
+      var(--bg-d) 100%
+    ) !important;
+    color: var(--ink) !important;
+    font-family: var(--font-body) !important;
+    font-size: 16px !important;
+    line-height: 1.74 !important;
+    font-weight: 600 !important;
+    font-style: normal !important;
+    text-transform: none !important;
+    text-align: left !important;
+    letter-spacing: normal !important;
+    padding: 34px 20px 52px !important;
+    margin: 0 auto !important;
+    border-radius: 24px !important;
+    box-sizing: border-box !important;
+    -webkit-font-smoothing: antialiased;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  .m3-doc * {
+    box-sizing: border-box !important;
+  }
+  .m3-doc .m3-wrap {
+    max-width: 780px !important;
+    margin: 0 auto !important;
+  }
+  .m3-doc p,
+  .m3-doc h1,
+  .m3-doc h2,
+  .m3-doc h3,
+  .m3-doc h4 {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-style: normal !important;
+    text-transform: none !important;
+  }
+  .m3-doc b,
+  .m3-doc strong {
+    font-weight: 800 !important;
+    color: #2d2d2d !important;
+    font-size: inherit !important;
+  }
+  .m3-doc i,
+  .m3-doc em {
+    font-style: italic !important;
+    font-weight: inherit !important;
+    font-size: inherit !important;
+  }
+  .m3-doc code {
+    font-family: var(--font-mono) !important;
+    font-size: 13px !important;
+    background: var(--accent-soft) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 7px !important;
+    padding: 1px 6px !important;
+    color: var(--ink-head) !important;
+    font-weight: 700 !important;
+  }
+
+  .m3-doc .m3-head {
+    display: flex !important;
+    align-items: center !important;
+    gap: 26px !important;
+    background: linear-gradient(
+      135deg,
+      var(--hero-1),
+      var(--hero-2)
+    ) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 28px !important;
+    padding: 30px 34px !important;
+    box-shadow: 0 10px 28px rgba(40, 140, 70, 0.26) !important;
+  }
+  .m3-doc .m3-head-art {
+    flex: none !important;
+    width: 128px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .m3-doc .m3-head-body {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+  .m3-doc .m3-kicker {
+    display: inline-block !important;
+    background: rgba(255, 255, 255, 0.94) !important;
+    color: var(--hero-2) !important;
+    font-family: var(--font-body) !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    padding: 4px 14px !important;
+    border-radius: 999px !important;
+    margin-bottom: 12px !important;
+  }
+  .m3-doc .m3-head h1 {
+    font-family: var(--font-disp) !important;
+    font-size: 30px !important;
+    line-height: 1.18 !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.12) !important;
+  }
+  .m3-doc .m3-sub {
+    font-family: var(--font-body) !important;
+    font-size: 15.5px !important;
+    line-height: 1.62 !important;
+    font-weight: 700 !important;
+    color: rgba(255, 255, 255, 0.94) !important;
+    margin-top: 10px !important;
+  }
+  .m3-doc .m3-head b {
+    color: #ffe8b8 !important;
+  }
+  .m3-doc .m3-head code {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border-color: rgba(255, 255, 255, 0.42) !important;
+    color: #ffffff !important;
+  }
+
+  .m3-doc .m3-lead {
+    margin-top: 20px !important;
+    padding: 20px 26px !important;
+    background: var(--surface) !important;
+    border: none !important;
+    border-radius: 22px !important;
+    box-shadow: 0 6px 20px rgba(90, 70, 140, 0.07) !important;
+    font-size: 15.5px !important;
+    line-height: 1.75 !important;
+    color: var(--ink) !important;
+  }
+
+  .m3-doc .m3-sec {
+    margin-top: 24px !important;
+    background: var(--surface) !important;
+    border: none !important;
+    border-radius: 28px !important;
+    padding: 30px 32px !important;
+    box-shadow: 0 6px 24px rgba(90, 70, 140, 0.08) !important;
+  }
+  .m3-doc .m3-sec-h {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding-bottom: 14px !important;
+    border-bottom: 1.5px dashed rgba(90, 70, 140, 0.18) !important;
+    margin-bottom: 20px !important;
+  }
+  .m3-doc .m3-num {
+    font-family: var(--font-body) !important;
+    font-size: 12.5px !important;
+    font-weight: 900 !important;
+    color: var(--accent-dark) !important;
+    background: var(--accent-soft) !important;
+    padding: 4px 12px !important;
+    border-radius: 999px !important;
+    flex: none !important;
+  }
+  .m3-doc .m3-sec-h h2 {
+    font-family: var(--font-disp) !important;
+    font-size: 22px !important;
+    line-height: 1.28 !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+  }
+  .m3-doc .m3-p {
+    font-size: 16px !important;
+    line-height: 1.75 !important;
+    color: var(--ink) !important;
+  }
+  .m3-doc .m3-p + .m3-p {
+    margin-top: 16px !important;
+  }
+
+  .m3-doc .m3-subblock {
+    margin-top: 24px !important;
+    padding-top: 22px !important;
+    border-top: 1.5px dashed rgba(90, 70, 140, 0.15) !important;
+  }
+  .m3-doc .m3-subblock:first-of-type {
+    margin-top: 20px !important;
+    padding-top: 0 !important;
+    border-top: none !important;
+  }
+  .m3-doc .m3-subblock h3 {
+    font-family: var(--font-disp) !important;
+    font-size: 18.5px !important;
+    line-height: 1.35 !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+    margin-bottom: 10px !important;
+  }
+
+  .m3-doc ul.m3-list,
+  .m3-doc ol.m3-list {
+    margin: 14px 0 0 !important;
+    padding: 0 0 0 22px !important;
+  }
+  .m3-doc ul.m3-list {
+    list-style: disc !important;
+  }
+  .m3-doc ol.m3-list {
+    list-style: decimal !important;
+  }
+  .m3-doc ul.m3-list li,
+  .m3-doc ol.m3-list li {
+    font-size: 15.5px !important;
+    line-height: 1.74 !important;
+    color: var(--ink) !important;
+    margin: 12px 0 !important;
+    padding-left: 4px !important;
+    list-style: inherit !important;
+  }
+
+  .m3-doc .m3-callout {
+    margin-top: 20px !important;
+    padding: 18px 22px !important;
+    background: var(--tip-bg) !important;
+    border: none !important;
+    box-shadow: inset 0 0 0 1.5px var(--tip-bd) !important;
+    border-radius: 20px !important;
+    font-size: 15px !important;
+    line-height: 1.72 !important;
+    color: #5c4626 !important;
+  }
+  .m3-doc .m3-callout b {
+    color: #5c3500 !important;
+  }
+  .m3-doc .m3-callout code {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border-color: var(--tip-bd) !important;
+    color: #5c3500 !important;
+  }
+  .m3-doc .m3-pre {
+    margin: 16px 0 0 !important;
+    padding: 16px 18px !important;
+    background: var(--surface-soft) !important;
+    border: 1.5px dashed rgba(124, 107, 191, 0.34) !important;
+    border-radius: 18px !important;
+    font-family: var(--font-mono) !important;
+    font-size: 12.5px !important;
+    line-height: 1.6 !important;
+    color: #2d2a3e !important;
+    overflow-x: auto !important;
+    white-space: pre !important;
+  }
+
+  .m3-doc .m3-foot {
+    margin-top: 26px !important;
+    padding: 16px 22px !important;
+    background: var(--surface) !important;
+    border-top: none !important;
+    border-radius: 999px !important;
+    box-shadow: 0 4px 14px rgba(90, 70, 140, 0.06) !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px 16px !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    color: var(--ink-muted) !important;
+  }
+
+  @media (max-width: 720px) {
+    .m3-doc {
+      padding: 20px 14px 36px !important;
+      border-radius: 18px !important;
+    }
+    .m3-doc .m3-head {
+      flex-direction: column !important;
+      text-align: center !important;
+      padding: 26px 20px !important;
+      gap: 16px !important;
+    }
+    .m3-doc .m3-sec {
+      padding: 24px 20px !important;
+      border-radius: 22px !important;
+    }
+    .m3-doc .m3-head h1 {
+      font-size: 25px !important;
+    }
+    .m3-doc .m3-foot {
+      border-radius: 20px !important;
+      justify-content: center !important;
+      text-align: center !important;
+    }
+  }
+  @media print {
+    .m3-doc {
+      background: #ffffff !important;
+      padding: 0 !important;
+    }
+    .m3-doc .m3-head,
+    .m3-doc .m3-sec {
+      break-inside: avoid;
+    }
+  }
+</style>
+
+<div class="m3-doc">
+  <div class="m3-wrap">
+    <!-- HEADER -->
+    <div class="m3-head">
+      <div class="m3-head-art" aria-hidden="true">
+        <svg width="126" height="116" viewBox="0 0 126 116" fill="none">
+          <circle cx="18" cy="22" r="4.5" fill="#FFE07D" />
+          <circle cx="108" cy="24" r="4" fill="#9EE6FF" />
+          <path
+            d="M36 14V22M44 12V19"
+            stroke="#FFE07D"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          />
+          <circle cx="40" cy="34" r="11" fill="#FF6B6B" />
+          <path
+            d="M40 23C42 18 47 17 49 20"
+            stroke="#88ECA6"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+          <rect x="18" y="56" width="42" height="44" rx="12" fill="#88ECA6" />
+          <rect x="14" y="48" width="50" height="11" rx="5.5" fill="#FFFDF7" />
+          <circle cx="32" cy="74" r="2.5" fill="#1D5C34" />
+          <circle cx="46" cy="74" r="2.5" fill="#1D5C34" />
+          <path
+            d="M34 81C36.5 84 41.5 84 44 81"
+            stroke="#1D5C34"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+          <rect x="68" y="56" width="42" height="44" rx="12" fill="#7DB8F0" />
+          <rect x="64" y="48" width="50" height="11" rx="5.5" fill="#FFFDF7" />
+          <circle cx="82" cy="74" r="2.5" fill="#123E66" />
+          <circle cx="96" cy="74" r="2.5" fill="#123E66" />
+          <path
+            d="M84 81C86.5 84 91.5 84 94 81"
+            stroke="#123E66"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M88 22L91 29L98 30L93 35L94 42L88 38L82 42L83 35L78 30L85 29L88 22Z"
+            fill="#FFE07D"
+          />
+        </svg>
+      </div>
+      <div class="m3-head-body">
+        <span class="m3-kicker"
+          >Modul 3 &middot; Unit 3.4 &middot; Hands-On Lab</span
+        >
+        <h1>Praktikum <i>EcoSort 2D</i>: Menghidupkan Permainan</h1>
+        <p class="m3-sub">
+          Panduan langkah demi langkah melanjutkan proyek
+          <b><code>EcoSort2D</code></b> dari Modul 2 agar sampah bergerak jatuh,
+          merespons kontrol, dan memilah dengan umpan balik
+          <i>graceful failure</i> sebagai fondasi proyek berjalan menuju Modul
+          4.
+        </p>
+      </div>
+    </div>
+
+    <div class="m3-lead">
+      Ikuti 4 langkah di bawah ini satu per satu. Praktikum ini cukup memakai 2
+      sampah (<code>Apel</code> dan <code>BotolPlastik</code>) dan membedakannya
+      dari nama animasinya agar lebih sederhana. Delapan sampah lainnya, skor,
+      nyawa, dan penanda jenis sampah ditambahkan pada Modul 4.
+    </div>
+
+    <!-- 01. PERSIAPAN -->
+    <section class="m3-sec">
+      <div class="m3-sec-h">
+        <span class="m3-num">01</span>
+        <h2>
+          Langkah 1 &mdash; Persiapan Singkat di <code>GameplayScene</code>
+        </h2>
+      </div>
+      <p class="m3-p">
+        Buka proyek <code>EcoSort2D</code> hasil Modul 2, lalu lakukan empat
+        persiapan ini:
+      </p>
+      <ol class="m3-list">
+        <li>
+          Pastikan objek Modul 2 tersedia di <i>Objects Panel</i>:
+          <code>LatarTaman</code>, <code>LantaiTanah</code>,
+          <code>TongOrganik</code>, <code>TongAnorganik</code>,
+          <code>ItemSampah</code>, <code>EfekBenar</code>,
+          <code>PanelHUD</code>, <code>TextScore</code>, <code>TextLife</code>,
+          <code>TextWaktu</code>, dan <code>TextPetunjuk</code>.
+        </li>
+        <li>
+          Pastikan kedua tong punya dua animasi bernama persis
+          <code>Idle</code> dan <code>Terbuka</code>, dan
+          <code>ItemSampah</code> punya animasi <code>Apel</code> serta
+          <code>BotolPlastik</code> (dibuat di Modul 2).
+        </li>
+        <li>
+          Taruh <b>dua salinan <code>ItemSampah</code></b> di kanvas
+          (<code>BaseLayer</code>). Klik salinan pertama, lalu di
+          <i>Properties Panel</i> isi <b>X: 400, Y: 120</b> dan pilih animasi
+          <code>Apel</code> pada isian <b>Animation</b>. Klik salinan kedua, isi
+          <b>X: 780, Y: 120</b> dan pilih animasi <code>BotolPlastik</code>.
+        </li>
+        <li>
+          Klik tab <b><code>GameplayScene (Events)</code></b> untuk mulai
+          menyusun aturan.
+        </li>
+      </ol>
+      <div class="m3-callout">
+        <b>Kunci menemukan menu:</b> setiap kali menekan
+        <b>Add condition</b> atau <b>Add action</b>, pilih dulu objeknya
+        (misalnya <code>ItemSampah</code>), lalu
+        <b>ketik kata kunci di kolom pencarian</b> dialog. Kata kunci untuk
+        setiap aturan ditulis di bawah (contoh: ketik <code>force</code> untuk
+        gaya dorong). Cara ini lebih cepat daripada menelusuri daftar menu, dan
+        tetap berlaku walaupun letak menu sedikit berbeda antarversi GDevelop.
+      </div>
+    </section>
+
+    <!-- 02. INISIALISASI & GERAK -->
+    <section class="m3-sec">
+      <div class="m3-sec-h">
+        <span class="m3-num">02</span>
+        <h2>Langkah 2 &mdash; Grup Persiapan Layar &amp; Grup Gerak</h2>
+      </div>
+      <p class="m3-p">
+        Buat grup lewat tombol <b>+</b> di bilah atas <i>Event Sheet</i> (atau
+        <b>Shift + W</b>) &rarr; <b>Group</b>, beri nama, lalu buat aturannya di
+        dalam grup tersebut. Tambahkan juga satu <b>Comment</b> di awal setiap
+        grup.
+      </p>
+
+      <div class="m3-subblock">
+        <h3>Grup 1: Persiapan Layar</h3>
+        <pre class="m3-pre">
+// Comment: Menyiapkan petunjuk dan musik saat layar dibuka.
+JIKA : At the beginning of the scene
+MAKA : 1. Ubah tulisan TextPetunjuk menjadi
+          "Seret sampah ke tong yang tepat!"
+       2. Play a music file "Backsound Brainfruits.mp3"
+          (ulang: Yes, volume: 30)</pre
+        >
+        <ol class="m3-list">
+          <li>
+            <b>Add a new event</b> &rarr; <b>Add condition</b> &rarr; ketik
+            <code>beginning</code> &rarr; pilih
+            <b>At the beginning of the scene</b> &rarr; <b>OK</b>.
+          </li>
+          <li>
+            <b>Add action</b> &rarr; pilih <code>TextPetunjuk</code> &rarr;
+            ketik <code>text</code> &rarr; pilih aksi untuk
+            <b>mengubah tulisan</b> (bernama <i>Text</i> atau
+            <i>Change the text</i>, tergantung versi) &rarr; isi
+            <code>"Seret sampah ke tong yang tepat!"</code> (tanda kutip ikut
+            ditulis).
+          </li>
+          <li>
+            <b>Add action</b> &rarr; ketik <code>music</code> &rarr; pilih
+            <b>Play a music file</b> &rarr; pada isian berkas, pilih
+            <code>assets/Audio/Backsound Brainfruits.mp3</code> &rarr;
+            <b>Repeat</b> = Yes &rarr; volume <code>30</code>.
+          </li>
+        </ol>
+        <div class="m3-callout">
+          <b>Musik belum terdengar?</b> Browser biasanya menahan suara sampai
+          layar diklik sekali. Klik di dalam jendela <i>Preview</i>, musik akan
+          mulai berbunyi. Ini wajar, bukan kesalahan aturan.
+        </div>
+      </div>
+
+      <div class="m3-subblock">
+        <h3>Grup 2: Gerak Jatuh &amp; Seret dengan Mouse/Jari</h3>
+        <pre class="m3-pre">
+// Comment: Sampah jatuh pelan dan bisa diseret siswa.
+ATURAN A (tanpa syarat, berjalan terus)
+MAKA : 1. Add a force ke ItemSampah: X = 0, Y = 60 (Instant)
+       2. Rotate ItemSampah: 20 derajat/detik
+
+ATURAN B
+JIKA : The cursor/touch is on ItemSampah
+  DAN Mouse button pressed or touch held (Left)
+MAKA : Position ItemSampah:
+       X = CursorX() - ItemSampah.Width() / 2
+       Y = CursorY() - ItemSampah.Height() / 2</pre
+        >
+        <ol class="m3-list">
+          <li>
+            <b>Aturan A:</b> <b>Add a new event</b>, biarkan kolom kiri kosong.
+            <b>Add action</b> &rarr; pilih <code>ItemSampah</code> &rarr; ketik
+            <code>force</code> &rarr; <b>Add a force</b> &rarr; X
+            <code>0</code>, Y <code>60</code>, pilih jenis gaya <b>Instant</b>.
+            Lalu <b>Add action</b> &rarr; <code>ItemSampah</code> &rarr; ketik
+            <code>rotate</code> &rarr; <b>Rotate</b> &rarr; <code>20</code>.
+          </li>
+          <li>
+            <b>Aturan B:</b> <b>Add a new event</b> &rarr;
+            <b>Add condition</b> &rarr; <code>ItemSampah</code> &rarr; ketik
+            <code>cursor</code> &rarr; <b>The cursor/touch is on an object</b>.
+            Tambah kondisi kedua &rarr; ketik <code>mouse button</code> &rarr;
+            <b>Mouse button pressed or touch held</b> &rarr; tombol <i>Left</i>.
+          </li>
+          <li>
+            <b>Add action</b> &rarr; <code>ItemSampah</code> &rarr; ketik
+            <code>position</code> &rarr; <b>Position</b> &rarr; salin rumus X
+            dan Y di atas apa adanya.
+          </li>
+        </ol>
+        <div class="m3-callout">
+          <b>Mengapa rumusnya dikurangi setengah lebar?</b> Posisi objek
+          dihitung dari pojok kiri atasnya. Tanpa pengurangan itu, sampah akan
+          menempel di kanan bawah jari, bukan tepat di bawahnya. Karena aturan
+          ini membaca &ldquo;sampah yang sedang disentuh&rdquo;, hanya sampah
+          itu yang ikut bergerak (<i>Object Picking</i> dari Unit 3.1). Pada
+          Modul 4, aturan seret ini diganti satu <i>Behavior</i>
+          <b>Draggable</b> yang lebih praktis.
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. PEMILAHAN -->
+    <section class="m3-sec">
+      <div class="m3-sec-h">
+        <span class="m3-num">03</span>
+        <h2>Langkah 3 &mdash; Grup Logika Pemilahan (<i>Sub-Events</i>)</h2>
+      </div>
+
+      <div class="m3-subblock">
+        <h3>A. Pemilahan ke <code>TongOrganik</code> (Tong Hijau)</h3>
+        <pre class="m3-pre">
+// Comment: Apel = benar. Sampah lain diberi petunjuk, bukan dihukum.
+[ATURAN INDUK]
+JIKA : ItemSampah is in collision with TongOrganik
+  |
+  |-- [SUB-EVENT 1 - BENAR]
+  |   JIKA : Animation (by name) of ItemSampah = "Apel"
+  |          Trigger once while true
+  |   MAKA : 1. Create EfekBenar di ItemSampah.X(), ItemSampah.Y()
+  |          2. Animation (by name) of TongOrganik = "Terbuka"
+  |          3. Delete the object ItemSampah
+  |          4. Wait 1 seconds
+  |          5. Animation (by name) of TongOrganik = "Idle"
+  |
+  `-- [SUB-EVENT 2 - KOREKSI / GRACEFUL FAILURE]
+      JIKA : [INVERT] Animation (by name) of ItemSampah = "Apel"
+             Trigger once while true
+      MAKA : 1. Ubah tulisan TextPetunjuk menjadi
+                "Itu sampah anorganik. Coba Tong Biru!"
+             2. Y position of ItemSampah = 120  (kembali ke atas)</pre
+        >
+        <ol class="m3-list">
+          <li>
+            <b>Induk:</b> <b>Add a new event</b> &rarr;
+            <b>Add condition</b> &rarr; ketik <code>collision</code> &rarr;
+            <b>Collision</b> &rarr; objek pertama <code>ItemSampah</code>, objek
+            kedua <code>TongOrganik</code>. Kolom kanan induk dibiarkan kosong.
+          </li>
+          <li>
+            <b>Sub-event 1:</b> klik induk &rarr; klik kanan &rarr;
+            <b>Add sub-event</b>. <b>Add condition</b> &rarr;
+            <code>ItemSampah</code> &rarr; ketik <code>animation</code> &rarr;
+            <b>Animation (by name)</b> &rarr; tanda <code>=</code> &rarr;
+            <code>"Apel"</code>. Tambah kondisi kedua: ketik
+            <code>trigger</code> &rarr; <b>Trigger once while true</b>.
+          </li>
+          <li>
+            Isi aksinya berurutan: ketik <code>create</code> &rarr;
+            <b>Create an object</b> (<code>EfekBenar</code>, X
+            <code>ItemSampah.X()</code>, Y <code>ItemSampah.Y()</code>);
+            <code>TongOrganik</code> &rarr; <code>animation</code> &rarr;
+            <b>Animation (by name)</b> = <code>"Terbuka"</code>;
+            <code>ItemSampah</code> &rarr; <code>delete</code> &rarr;
+            <b>Delete the object</b>; ketik <code>wait</code> &rarr;
+            <b>Wait X seconds</b> = <code>1</code>; terakhir animasi
+            <code>TongOrganik</code> = <code>"Idle"</code>.
+          </li>
+          <li>
+            <b>Sub-event 2:</b> tambah sub-event kedua di bawah induk yang sama,
+            buat kondisi animasi <code>"Apel"</code> lagi, lalu centang
+            <b>Invert condition</b> (muncul tanda merah). Tambah
+            <b>Trigger once while true</b>. Aksi: ubah tulisan
+            <code>TextPetunjuk</code>, lalu <code>ItemSampah</code> &rarr; ketik
+            <code>position</code> &rarr; <b>Y position</b> = <code>120</code>.
+          </li>
+        </ol>
+        <div class="m3-callout">
+          <b>Mengapa <i>Delete</i> sebelum <i>Wait</i>?</b> Sampah harus hilang
+          seketika saat masuk tong, sedangkan tutup tong dibiarkan terbuka
+          sebentar (1 detik) lalu menutup lagi. Aksi setelah <i>Wait</i> baru
+          dijalankan sesudah jeda tersebut.
+        </div>
+      </div>
+
+      <div class="m3-subblock">
+        <h3>
+          B. Pemilahan ke <code>TongAnorganik</code> (Tong Biru) &amp; Batas
+          Lantai
+        </h3>
+        <p class="m3-p">
+          Klik kanan aturan induk A &rarr; <b>Copy</b> &rarr; <b>Paste</b>. Pada
+          salinannya, ganti <code>TongOrganik</code> menjadi
+          <code>TongAnorganik</code> (di kondisi induk dan aksi animasi), ganti
+          <code>"Apel"</code> menjadi <code>"BotolPlastik"</code> pada kedua
+          sub-event, dan ganti pesan koreksi menjadi
+          <code>"Itu sampah organik. Coba Tong Hijau!"</code>. Lalu tambahkan
+          aturan lantai berikut:
+        </p>
+        <pre class="m3-pre">
+// Comment: Sampah yang jatuh ke tanah kembali ke atas untuk dicoba lagi.
+JIKA : ItemSampah is in collision with LantaiTanah
+MAKA : 1. Y position of ItemSampah = 120
+       2. Ubah tulisan TextPetunjuk menjadi
+          "Sampah jatuh ke tanah. Ayo pilah lagi!"</pre
+        >
+        <div class="m3-callout">
+          <b>Batas praktikum ini:</b> karena hanya ada <code>Apel</code> dan
+          <code>BotolPlastik</code>, pemeriksaan satu nama animasi sudah cukup.
+          Saat delapan sampah lain ditambahkan pada Modul 4, setiap sampah
+          diberi penanda jenis (<code>Organik</code> atau
+          <code>Anorganik</code>) sehingga aturan tidak perlu menyebut nama
+          sampah satu per satu.
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. EXTERNAL EVENTS -->
+    <section class="m3-sec">
+      <div class="m3-sec-h">
+        <span class="m3-num">04</span>
+        <h2>
+          Langkah 4 &mdash; Merapikan dengan <i>External Events</i> +
+          <i>Link</i>
+        </h2>
+      </div>
+      <ol class="m3-list">
+        <li>
+          Pastikan seluruh aturan Langkah 3 berada di satu grup bernama
+          <code>Logika Pemilahan</code>.
+        </li>
+        <li>
+          Buka <b>Project Manager &rarr; External events</b>, buat lembar baru
+          bernama <code>LogikaPemilahanEcoSort</code>, lalu pilih
+          <i>Associated scene</i>: <code>GameplayScene</code>.
+        </li>
+        <li>
+          Di <code>GameplayScene (Events)</code>, klik kanan grup
+          <code>Logika Pemilahan</code> &rarr; <b>Cut</b>. Buka lembar
+          <code>LogikaPemilahanEcoSort</code> &rarr; klik kanan area kosong
+          &rarr; <b>Paste</b>.
+        </li>
+        <li>
+          Kembali ke <code>GameplayScene (Events)</code>, tekan
+          <b>Shift + W</b> &rarr; pilih <b>Link</b> &rarr; arahkan ke
+          <code>LogikaPemilahanEcoSort</code>.
+        </li>
+        <li>
+          Tekan <b>Preview</b> lagi. Jika pemilahan tetap berjalan seperti
+          sebelumnya, pemindahan berhasil.
+        </li>
+      </ol>
+    </section>
+
+    <!-- 05. CEKLIS -->
+    <section class="m3-sec">
+      <div class="m3-sec-h">
+        <span class="m3-num">05</span>
+        <h2>Ceklis Verifikasi <i>Preview</i> (<i>Self-Check</i> Mandiri)</h2>
+      </div>
+      <p class="m3-p">
+        Tekan <b>Preview</b> dan pastikan keenam hal berikut terjadi:
+      </p>
+      <ul class="m3-list">
+        <li>
+          Petunjuk &ldquo;Seret sampah ke tong yang tepat!&rdquo; tampil, dan
+          musik latar berbunyi setelah layar diklik sekali.
+        </li>
+        <li>
+          Kedua sampah jatuh pelan sambil berputar, dan sampah yang disentuh
+          ikut terseret mouse/jari tanpa menggeser sampah lainnya.
+        </li>
+        <li>
+          Apel diseret ke tong hijau: kilau kuning muncul, tutup tong terbuka
+          sebentar lalu menutup, dan hanya apel yang hilang.
+        </li>
+        <li>
+          Botol plastik diseret ke tong hijau: muncul petunjuk &ldquo;Coba Tong
+          Biru!&rdquo; dan botol kembali ke atas, cukup sekali (tidak berkedip
+          berulang).
+        </li>
+        <li>
+          Sampah yang dibiarkan jatuh ke tanah kembali ke atas dengan petunjuk
+          &ldquo;Ayo pilah lagi!&rdquo;.
+        </li>
+        <li>
+          <i>Event Sheet</i> rapi dalam grup, memuat minimal 3 <i>Comments</i>,
+          dan logika pemilahan tersambung lewat <i>External Events</i> +
+          <i>Link</i>.
+        </li>
+      </ul>
+      <div class="m3-callout">
+        <b>Kendala umum:</b> (1) Tong tidak bereaksi &rarr; cek ejaan nama
+        animasi (<code>"Apel"</code>, <code>"Terbuka"</code>, huruf besar-kecil
+        persis, di dalam tanda kutip). (2) Petunjuk koreksi berkedip terus
+        &rarr; <b>Trigger once while true</b> belum dipasang di sub-event. (3)
+        Sampah terlepas saat diseret &rarr; seret lebih pelan; masalah ini
+        hilang saat memakai <i>Draggable</i> di Modul 4. (4) Kilau tidak muncul
+        &rarr; aksi <b>Delete</b> diletakkan sebelum <b>Create</b>; pindahkan
+        <b>Delete</b> ke bawahnya.
+      </div>
+    </section>
+
+    <div class="m3-foot">
+      <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+      <span>Modul 3 &middot; Unit 3.4 (Praktikum EcoSort)</span>
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .m3-doc ============ -->

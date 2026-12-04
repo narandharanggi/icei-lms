@@ -1,0 +1,408 @@
+<!-- ============================================================= -->
+<!-- MODUL 2 - BAGIAN 2/3: CAPAIAN PEMBELAJARAN                    -->
+<!-- Desain Minimalis & Lucu selaras Modul 1 (TinyHandsPlay).      -->
+<!-- Tempel MULAI dari <style> hingga akhir <div class="m2-doc">   -->
+<!-- ke editor Raw HTML Open edX Studio.                           -->
+<!-- Font px !important, murni ASCII + entitas HTML, tanpa script. -->
+<!-- ============================================================= -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  .m2-doc{
+    --bg-a:#E5DCFF;
+    --bg-b:#D2EDF4;
+    --bg-c:#FFE4D4;
+    --bg-d:#D4F3E2;
+    --surface:rgba(255,255,255,0.95);
+    --tile:#F6F2FD;
+    --tip-bg:#FFF6E5;
+    --tip-bd:#FFE2AE;
+    --ink:#3D3D3D;
+    --ink-head:#4B3F9E;
+    --purple-1:#6E5BC2;
+    --purple-2:#53429E;
+    --purple-soft:#EEE8FA;
+    --purple-dark:#5A4FA3;
+    --green-chk:#2E9A5A;
+    --font-disp:'Fredoka','Nunito','Segoe UI',system-ui,sans-serif;
+    --font-body:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Consolas,monospace;
+    background:linear-gradient(135deg,var(--bg-a) 0%,var(--bg-b) 35%,var(--bg-c) 70%,var(--bg-d) 100%) !important;
+    color:var(--ink) !important;
+    font-family:var(--font-body) !important;
+    font-size:16px !important;
+    line-height:1.72 !important;
+    font-weight:600 !important;
+    font-style:normal !important;
+    text-transform:none !important;
+    text-align:left !important;
+    letter-spacing:normal !important;
+    padding:32px 20px 48px !important;
+    margin:0 auto !important;
+    border-radius:24px !important;
+    box-sizing:border-box !important;
+    -webkit-font-smoothing:antialiased;
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+  }
+  .m2-doc *{ box-sizing:border-box !important; }
+  .m2-doc .m2-wrap{ max-width:780px !important; margin:0 auto !important; }
+  .m2-doc p,.m2-doc h1,.m2-doc h2,.m2-doc h3{ margin:0 !important; padding:0 !important; font-style:normal !important; text-transform:none !important; }
+  .m2-doc b,.m2-doc strong{ font-weight:800 !important; color:#2D2D2D !important; font-size:inherit !important; }
+  .m2-doc i,.m2-doc em{ font-style:italic !important; font-weight:inherit !important; font-size:inherit !important; }
+  .m2-doc code{ font-family:var(--font-mono) !important; font-size:13px !important; background:var(--purple-soft) !important; border:1px solid #D8CEF0 !important; border-radius:7px !important; padding:1px 6px !important; color:var(--ink-head) !important; font-weight:700 !important; }
+
+  /* Hero Card (Playful Lavender Purple) */
+  .m2-doc .m2-hero{
+    display:flex !important;
+    align-items:center !important;
+    gap:26px !important;
+    background:linear-gradient(135deg,var(--purple-1),var(--purple-2)) !important;
+    color:#FFFFFF !important;
+    border-radius:28px !important;
+    padding:30px 34px !important;
+    box-shadow:0 10px 28px rgba(90,70,160,0.26) !important;
+  }
+  .m2-doc .m2-hero-art{
+    flex:none !important;
+    width:136px !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+  }
+  .m2-doc .m2-hero-body{ flex:1 !important; min-width:0 !important; }
+  .m2-doc .m2-pill-top{
+    display:inline-block !important;
+    background:rgba(255,255,255,0.94) !important;
+    color:var(--purple-2) !important;
+    font-family:var(--font-body) !important;
+    font-size:13px !important;
+    font-weight:900 !important;
+    padding:4px 14px !important;
+    border-radius:999px !important;
+    margin-bottom:12px !important;
+  }
+  .m2-doc .m2-hero h1{
+    font-family:var(--font-disp) !important;
+    font-size:31px !important;
+    line-height:1.16 !important;
+    font-weight:700 !important;
+    color:#FFFFFF !important;
+    text-shadow:0 1px 2px rgba(0,0,0,0.12) !important;
+  }
+  .m2-doc .m2-hero-sub{
+    font-family:var(--font-body) !important;
+    font-size:15.5px !important;
+    line-height:1.58 !important;
+    font-weight:700 !important;
+    color:rgba(255,255,255,0.94) !important;
+    margin-top:10px !important;
+  }
+
+  /* Main White Card */
+  .m2-doc .m2-card{
+    margin-top:22px !important;
+    background:var(--surface) !important;
+    border-radius:28px !important;
+    padding:30px 32px !important;
+    box-shadow:0 6px 24px rgba(90,70,140,0.08) !important;
+  }
+  .m2-doc .m2-card h2{
+    font-family:var(--font-disp) !important;
+    font-size:23px !important;
+    line-height:1.25 !important;
+    font-weight:700 !important;
+    color:var(--ink-head) !important;
+    margin-bottom:10px !important;
+  }
+  .m2-doc .m2-p{
+    font-family:var(--font-body) !important;
+    font-size:16px !important;
+    line-height:1.72 !important;
+    font-weight:600 !important;
+    color:var(--ink) !important;
+  }
+
+  /* 6 Outcome Tiles */
+  .m2-doc .m2-outcomes{
+    display:grid !important;
+    grid-template-columns:1fr 1fr !important;
+    gap:14px !important;
+    margin-top:20px !important;
+  }
+  .m2-doc .m2-out{
+    background:var(--tile) !important;
+    border-radius:20px !important;
+    padding:18px 20px !important;
+    display:flex !important;
+    flex-direction:column !important;
+    gap:10px !important;
+  }
+  .m2-doc .m2-out-top{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:10px !important;
+  }
+  .m2-doc .m2-out-tag{
+    background:var(--purple-soft) !important;
+    color:var(--purple-dark) !important;
+    font-size:12px !important;
+    font-weight:900 !important;
+    padding:4px 11px !important;
+    border-radius:999px !important;
+  }
+  .m2-doc .m2-chk{
+    width:24px !important;
+    height:24px !important;
+    border-radius:999px !important;
+    background:var(--green-chk) !important;
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    flex:none !important;
+  }
+  .m2-doc .m2-out h3{
+    font-family:var(--font-disp) !important;
+    font-size:17px !important;
+    line-height:1.3 !important;
+    font-weight:700 !important;
+    color:var(--ink-head) !important;
+  }
+  .m2-doc .m2-out p{
+    font-family:var(--font-body) !important;
+    font-size:14.5px !important;
+    line-height:1.64 !important;
+    font-weight:600 !important;
+    color:#4B485A !important;
+  }
+
+  /* Warm Cream Callout */
+  .m2-doc .m2-tip{
+    margin-top:22px !important;
+    background:var(--tip-bg) !important;
+    box-shadow:inset 0 0 0 1.5px var(--tip-bd) !important;
+    border-radius:20px !important;
+    padding:20px 22px !important;
+  }
+  .m2-doc .m2-tip-head{
+    display:flex !important;
+    align-items:center !important;
+    gap:10px !important;
+    margin-bottom:8px !important;
+  }
+  .m2-doc .m2-tip h3{
+    font-family:var(--font-disp) !important;
+    font-size:18px !important;
+    line-height:1.3 !important;
+    font-weight:700 !important;
+    color:#8A5200 !important;
+  }
+  .m2-doc .m2-tip p{
+    font-family:var(--font-body) !important;
+    font-size:15px !important;
+    line-height:1.7 !important;
+    font-weight:600 !important;
+    color:#5C4626 !important;
+  }
+  .m2-doc .m2-tip b{ color:#5C3500 !important; }
+
+  /* Footer */
+  .m2-doc .m2-foot{
+    margin-top:22px !important;
+    padding-top:16px !important;
+    border-top:1.5px dashed rgba(90,70,140,0.18) !important;
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:8px 14px !important;
+    font-size:13px !important;
+    font-weight:700 !important;
+    color:#716A84 !important;
+  }
+  .m2-doc .m2-foot-tag{
+    background:var(--purple-soft) !important;
+    color:var(--purple-dark) !important;
+    padding:4px 12px !important;
+    border-radius:999px !important;
+    font-size:12.5px !important;
+    font-weight:800 !important;
+  }
+
+  @media (max-width:680px){
+    .m2-doc{ padding:20px 14px 32px !important; border-radius:18px !important; }
+    .m2-doc .m2-hero{ flex-direction:column !important; text-align:center !important; padding:26px 22px !important; gap:18px !important; }
+    .m2-doc .m2-card{ padding:24px 20px !important; border-radius:22px !important; }
+    .m2-doc .m2-hero h1{ font-size:26px !important; }
+    .m2-doc .m2-outcomes{ grid-template-columns:1fr !important; }
+  }
+  @media print{
+    .m2-doc{ background:#FFFFFF !important; padding:0 !important; }
+    .m2-doc .m2-hero,.m2-doc .m2-card,.m2-doc .m2-out,.m2-doc .m2-tip{ break-inside:avoid; }
+  }
+</style>
+
+<div class="m2-doc">
+  <div class="m2-wrap">
+    <!-- HERO FEATURE CARD -->
+    <div class="m2-hero">
+      <div class="m2-hero-art" aria-hidden="true">
+        <svg width="128" height="122" viewBox="0 0 128 122" fill="none">
+          <circle cx="24" cy="24" r="5" fill="#FFE07D"/>
+          <circle cx="106" cy="28" r="4.5" fill="#88ECA6"/>
+          <circle cx="104" cy="86" r="4" fill="#FFD3B6"/>
+          <!-- Cute pastel target / star medal -->
+          <circle cx="64" cy="60" r="42" fill="#9A8CE2"/>
+          <circle cx="64" cy="60" r="30" fill="#FFFFFF"/>
+          <circle cx="64" cy="60" r="19" fill="#FFB938"/>
+          <path d="M64 47L67.6 54.4L75.8 55.6L69.9 61.3L71.3 69.4L64 65.6L56.7 69.4L58.1 61.3L52.2 55.6L60.4 54.4L64 47Z" fill="#FFF7D6"/>
+          <!-- Ribbon tails -->
+          <path d="M46 95L38 114L51 108L58 115L60 99" fill="#FF8468"/>
+          <path d="M82 95L90 114L77 108L70 115L68 99" fill="#52D17A"/>
+        </svg>
+      </div>
+      <div class="m2-hero-body">
+        <span class="m2-pill-top">Modul 2 &middot; Capaian Pembelajaran</span>
+        <h1>Apa yang Akan Anda Kuasai?</h1>
+        <p class="m2-hero-sub">
+          Enam kemampuan praktis yang langsung dipakai untuk merakit panggung
+          <i>EcoSort</i> di GDevelop 5&mdash;dari membuat proyek, menata
+          lapisan, membuat objek, hingga papan skor dan tombol.
+        </p>
+      </div>
+    </div>
+
+    <!-- MAIN WHITE CARD -->
+    <div class="m2-card">
+      <h2>Target Kompetensi Modul 2</h2>
+      <p class="m2-p">
+        Setelah menyelesaikan seluruh rangkaian unit bacaan, praktikum mandiri,
+        dan evaluasi pada Modul 2, Anda diharapkan mampu mencapai enam
+        kemampuan berikut:
+      </p>
+
+      <div class="m2-outcomes">
+        <div class="m2-out">
+          <div class="m2-out-top">
+            <span class="m2-out-tag">Capaian 01</span>
+            <span class="m2-chk" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <h3>Menyiapkan GDevelop 5 &amp; Akun</h3>
+          <p>
+            Menjalankan <b>GDevelop 5</b> lewat aplikasi desktop atau
+            peramban (<code>editor.gdevelop.io</code>) dan membuat akun gratis
+            yang diperlukan untuk publikasi ke <code>gd.games</code> pada
+            Modul 5.
+          </p>
+        </div>
+
+        <div class="m2-out">
+          <div class="m2-out-top">
+            <span class="m2-out-tag">Capaian 02</span>
+            <span class="m2-chk" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <h3>Membuat &amp; Mengatur Proyek</h3>
+          <p>
+            Membuat proyek kosong <code>EcoSort2D</code>, menyimpan aset di
+            folder <code>assets/</code>, mengatur resolusi 1280 &times; 720,
+            serta menyiapkan tiga <i>scene</i>: <code>MenuScene</code>,
+            <code>GameplayScene</code>, dan <code>GameOverScene</code>.
+          </p>
+        </div>
+
+        <div class="m2-out">
+          <div class="m2-out-top">
+            <span class="m2-out-tag">Capaian 03</span>
+            <span class="m2-chk" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <h3>Menata Ruang Kerja &amp; Tiga Lapisan</h3>
+          <p>
+            Menggunakan kanvas, <i>Objects Panel</i>, <i>Properties Panel</i>,
+            <i>Layers Panel</i>, dan <i>Preview</i>; membedakan <i>Object</i>
+            dan <i>Instance</i>; serta menyusun <code>UILayer</code>,
+            <code>BaseLayer</code>, dan <code>BackgroundLayer</code> dengan
+            memahami bahwa lapisan lebih kuat daripada <i>Z-Order</i>.
+          </p>
+        </div>
+
+        <div class="m2-out">
+          <div class="m2-out-top">
+            <span class="m2-out-tag">Capaian 04</span>
+            <span class="m2-chk" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <h3>Membuat Objek Arena EcoSort</h3>
+          <p>
+            Membuat <i>Sprite</i> beranimasi dengan nama animasi yang tepat dan
+            area sentuh yang rapi (tong dan sampah), <i>Tiled Sprite</i> untuk
+            lantai, serta efek kilau sederhana dengan
+            <i>Particle Emitter</i>.
+          </p>
+        </div>
+
+        <div class="m2-out">
+          <div class="m2-out-top">
+            <span class="m2-out-tag">Capaian 05</span>
+            <span class="m2-chk" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <h3>Merakit Papan Skor &amp; Tombol</h3>
+          <p>
+            Menyusun antarmuka yang mudah dibaca siswa pada
+            <code>UILayer</code>: objek <i>Text</i> untuk skor, nyawa, waktu,
+            dan petunjuk, <i>Panel Sprite</i> untuk papan skor, serta tombol
+            sederhana dari papan dan label.
+          </p>
+        </div>
+
+        <div class="m2-out">
+          <div class="m2-out-top">
+            <span class="m2-out-tag">Capaian 06</span>
+            <span class="m2-chk" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <h3>Merakit Panggung <i>EcoSort 2D</i> Terverifikasi</h3>
+          <p>
+            Merakit panggung <b><i>EcoSort 2D</i></b> yang rapi dan
+            proporsional, lalu memeriksanya dengan <i>Preview</i> dan ceklis
+            mandiri sebagai fondasi siap pakai menuju Modul 3.
+          </p>
+        </div>
+      </div>
+
+      <!-- WARM CREAM CALLOUT -->
+      <div class="m2-tip">
+        <div class="m2-tip-head">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FFB938"/><path d="M8.5 12.2L11 14.7L15.8 9.6" stroke="#5C3500" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Target Luaran Akhir Modul 2 (Praktikum Mandiri)</h3>
+        </div>
+        <p>
+          Di penghujung Modul 2, Anda memiliki berkas proyek <b>GDevelop 5</b>
+          berisi panggung <b><i>EcoSort 2D</i></b>: 3 <i>scene</i>, 3
+          lapisan, 11 objek <code>GameplayScene</code>, judul dan tombol Mulai
+          di <code>MenuScene</code>, serta tampilan <i>Preview</i> yang
+          rapi&mdash;siap
+          langsung dilanjutkan ke pemrograman visual <i>Event System</i> pada
+          Modul 3.
+        </p>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="m2-foot">
+        <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+        <span class="m2-foot-tag">Modul 2 &middot; 2/3 Capaian Pembelajaran</span>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .m2-doc ============ -->

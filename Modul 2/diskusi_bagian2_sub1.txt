@@ -1,0 +1,60 @@
+FORUM DISKUSI 2.1.1 (SUBBAGIAN 2.1): MENYUSUN DRAF THE ONE-SHEET GAME EDUKATIF ANDA
+
+Tujuan Diskusi:
+Melalui diskusi pada akhir Subbagian 2.1 ini, Anda diharapkan mampu:
+1. Menyusun dokumen ikhtisar satu halaman (The One-Sheet) berdasarkan panduan Scott Rogers (Level Up!) secara singkat dan informatif.
+2. Merumuskan Game Summary, Game Outline (siklus inti / core loop), 5-7 poin Educational USP, dan 2-3 produk kompetitor sejenis.
+3. Menyiapkan cetak biru awal sebelum diterjemahkan ke dalam proyek GDevelop pada Subbagian 2.2.
+
+------------------------------------------------------------------------
+
+Pengantar Diskusi:
+Pada Subbagian 2.1, kita telah mempelajari panduan Scott Rogers (Bonus Level 1: The One-Sheet Sample) bahwa perancangan game dimulai dari lembar ikhtisar satu halaman (The One-Sheet). Format ringkas ini memastikan tim pengembang, manajemen, dan pemangku kepentingan memiliki pemahaman dan antusiasme yang sama terhadap visi utama game ("on the same page").
+
+Sebelum kita membuka editor GDevelop pada Subbagian 2.2, mari susun draf The One-Sheet untuk ide game edukatif Anda menggunakan templat standar Rogers!
+
+------------------------------------------------------------------------
+
+Templat Jawaban Diskusi (Salin dan Lengkapi):
+
+#[JUDUL GAME ANDA]: Concept Overview
+* Target Platform: [Misal: Web HTML5 Browser (PC / Chromebook / Tablet)]
+* Target Audiens (Usia): [Misal: Siswa Kelas 5 SD / Usia 10-11 Tahun]
+* Target Rating: [Misal: E for Everyone / E10+]
+* Topik & Tujuan Belajar: [Topik pelajaran dan 1 capaian belajar yang ingin dicapai]
+
+---
+
+### Game Summary (Ringkasan Game)
+[Tuliskan 1 paragraf ringkas: premis cerita dari awal hingga konklusi akhir, peran karakter utama, konflik materi yang dihadapi, serta apa tujuan akhir yang harus dicapai siswa.]
+
+---
+
+### Game Outline (Alur Permainan / Core Loop)
+[Jelaskan alur bermain secara berurutan:
+1. Fase Persiapan / Observasi: (Apa yang diamati atau disiapkan siswa di awal)
+2. Fase Aksi / Tantangan Edukatif: (Tindakan siswa memecahkan masalah materi)
+3. Fase Hadiah & Perkembangan: (Umpan balik konsep, perolehan bintang/skor, dan tantangan berikutnya)]
+
+---
+
+### USP (Unique Selling Points)
+[Tuliskan 5 hingga 7 poin keunggulan unik game edukatif Anda, contoh:
+1. Kombinasi Genre / Gaya Bermain Unik: ...
+2. Fitur Mekanika Utama (Integrasi Endogen): ...
+3. Sistem Bantuan Bertahap (Scaffolding): ...
+4. Sistem Umpan Balik (Graceful Failure): ...
+5. Variasi Tantangan / Replayability: ...]
+
+---
+
+### Similar Competitive Products (Produk Pembanding Sejenis)
+[Pilih 2-3 game pembanding yang sukses atau terkenal:
+1. (Nama Game 1): (Alasan pembanding, misal: kesamaan mekanisme kontrol atau gaya visual)
+2. (Nama Game 2): (Alasan pembanding, misal: kesamaan target audiens atau sistem tantangan)]
+
+------------------------------------------------------------------------
+
+Petunjuk Partisipasi:
+1. Kiriman Utama (Post Pribadi): Salin templat di atas, lengkapi dengan ide game edukatif Anda (sekitar 150-250 kata), lalu kirim dengan menekan tombol "Add a Post" di bawah ini.
+2. Tanggapan ke Rekan (Reply): Berikan tanggapan yang membangun pada minimal 1 kiriman rekan peserta lain (misalnya memberikan masukan apakah alur fase bermain dan fitur USP yang dirancang sudah selaras dengan tujuan belajar siswa).

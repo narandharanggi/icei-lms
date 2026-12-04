@@ -1,0 +1,851 @@
+<!-- ============================================================= -->
+<!-- MATERI UNIT 1.1: PENGERTIAN & RUANG LINGKUP GAME EDUKATIF     -->
+<!-- Tema Minimalis & Lucu terinspirasi TinyHandsPlay (LMS Locked) -->
+<!-- Font px !important, murni ASCII + entitas HTML, tanpa script. -->
+<!-- ============================================================= -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  .m1-doc{
+    --bg-a:#E5DCFF;
+    --bg-b:#D2EDF4;
+    --bg-c:#FFE4D4;
+    --bg-d:#D4F3E2;
+    --surface:rgba(255,255,255,0.95);
+    --surface-soft:#F6F2FD;
+    --ink:#3D3D3D;
+    --ink-head:#4B3F9E;
+    --ink-soft:#4B485A;
+    --ink-muted:#716A84;
+    --accent:#7C6BBF;
+    --accent-dark:#5A4FA3;
+    --accent-soft:#EEE8FA;
+    --hero-1:#2B8445;
+    --hero-2:#246F3A;
+    --tip-bg:#FFF6E5;
+    --tip-bd:#FFE2AE;
+    --border:#E9E3F8;
+    --border-strong:#D8CEF0;
+    --font-disp:'Fredoka','Nunito','Segoe UI',system-ui,sans-serif;
+    --font-body:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif;
+    --font-mono:'Nunito','Segoe UI',system-ui,sans-serif;
+    background:linear-gradient(135deg,var(--bg-a) 0%,var(--bg-b) 35%,var(--bg-c) 70%,var(--bg-d) 100%) !important;
+    color:var(--ink) !important;
+    font-family:var(--font-body) !important;
+    font-size:16px !important;
+    line-height:1.74 !important;
+    font-weight:600 !important;
+    font-style:normal !important;
+    text-transform:none !important;
+    text-align:left !important;
+    letter-spacing:normal !important;
+    padding:34px 20px 52px !important;
+    margin:0 auto !important;
+    border-radius:24px !important;
+    box-sizing:border-box !important;
+    -webkit-font-smoothing:antialiased;
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+  }
+  .m1-doc *{ box-sizing:border-box !important; }
+  .m1-doc .m1-wrap{ max-width:780px !important; margin:0 auto !important; }
+  .m1-doc p,.m1-doc h1,.m1-doc h2,.m1-doc h3,.m1-doc h4{ margin:0 !important; padding:0 !important; font-style:normal !important; text-transform:none !important; }
+  .m1-doc b,.m1-doc strong{ font-weight:800 !important; color:#2D2D2D !important; font-size:inherit !important; }
+  .m1-doc i,.m1-doc em{ font-style:italic !important; font-weight:inherit !important; font-size:inherit !important; }
+  .m1-doc a,.m1-doc a:link,.m1-doc a:visited{ color:var(--accent-dark) !important; text-decoration:underline !important; text-underline-offset:3px !important; font-weight:700 !important; }
+
+  /* Hero Header Card */
+  .m1-doc .m1-head{
+    display:flex !important;
+    align-items:center !important;
+    gap:26px !important;
+    background:linear-gradient(135deg,var(--hero-1),var(--hero-2)) !important;
+    color:#FFFFFF !important;
+    border:none !important;
+    border-radius:28px !important;
+    padding:30px 34px !important;
+    box-shadow:0 10px 28px rgba(40,140,70,0.24) !important;
+  }
+  .m1-doc .m1-head-art{
+    flex:none !important;
+    width:128px !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+  }
+  .m1-doc .m1-head-body{ flex:1 !important; min-width:0 !important; }
+  .m1-doc .m1-kicker{
+    display:inline-block !important;
+    background:rgba(255,255,255,0.94) !important;
+    color:var(--hero-2) !important;
+    font-family:var(--font-body) !important;
+    font-size:13px !important;
+    font-weight:900 !important;
+    letter-spacing:.02em !important;
+    padding:4px 14px !important;
+    border-radius:999px !important;
+    margin-bottom:12px !important;
+  }
+  .m1-doc .m1-head h1{
+    font-family:var(--font-disp) !important;
+    font-size:30px !important;
+    line-height:1.18 !important;
+    font-weight:700 !important;
+    color:#FFFFFF !important;
+    text-shadow:0 1px 2px rgba(0,0,0,0.12) !important;
+  }
+  .m1-doc .m1-sub{
+    font-family:var(--font-body) !important;
+    font-size:15.5px !important;
+    line-height:1.62 !important;
+    font-weight:700 !important;
+    color:rgba(255,255,255,0.94) !important;
+    margin-top:10px !important;
+  }
+
+  /* Lead Card */
+  .m1-doc .m1-lead{
+    margin-top:20px !important;
+    padding:20px 26px !important;
+    background:var(--surface) !important;
+    border-radius:22px !important;
+    box-shadow:0 6px 20px rgba(90,70,140,0.07) !important;
+    font-size:15.5px !important;
+    line-height:1.75 !important;
+    color:var(--ink) !important;
+  }
+
+  /* Frosted White Section Card */
+  .m1-doc .m1-sec{
+    margin-top:24px !important;
+    background:var(--surface) !important;
+    border:none !important;
+    border-radius:28px !important;
+    padding:30px 32px !important;
+    box-shadow:0 6px 24px rgba(90,70,140,0.08) !important;
+  }
+  .m1-doc .m1-sec-h{
+    display:flex !important;
+    align-items:center !important;
+    gap:12px !important;
+    padding-bottom:14px !important;
+    border-bottom:1.5px dashed rgba(90,70,140,0.18) !important;
+    margin-bottom:20px !important;
+  }
+  .m1-doc .m1-num{
+    font-family:var(--font-body) !important;
+    font-size:12.5px !important;
+    font-weight:900 !important;
+    color:var(--accent-dark) !important;
+    background:var(--accent-soft) !important;
+    padding:4px 12px !important;
+    border-radius:999px !important;
+    flex:none !important;
+  }
+  .m1-doc .m1-sec-h h2{
+    font-family:var(--font-disp) !important;
+    font-size:22px !important;
+    line-height:1.28 !important;
+    font-weight:700 !important;
+    color:var(--ink-head) !important;
+  }
+
+  .m1-doc .m1-p{
+    font-size:16px !important;
+    line-height:1.75 !important;
+    color:var(--ink) !important;
+  }
+  .m1-doc .m1-p + .m1-p{ margin-top:16px !important; }
+
+  /* Subblok */
+  .m1-doc .m1-subblock{
+    margin-top:24px !important;
+    padding-top:22px !important;
+    border-top:1.5px dashed rgba(90,70,140,0.15) !important;
+  }
+  .m1-doc .m1-subblock:first-of-type{
+    margin-top:20px !important;
+    padding-top:0 !important;
+    border-top:none !important;
+  }
+  .m1-doc .m1-subblock h3{
+    font-family:var(--font-disp) !important;
+    font-size:18.5px !important;
+    line-height:1.35 !important;
+    font-weight:700 !important;
+    color:var(--ink-head) !important;
+    margin-bottom:10px !important;
+  }
+  .m1-doc .m1-sub-kicker{
+    display:inline-block !important;
+    font-family:var(--font-body) !important;
+    font-size:12px !important;
+    font-weight:900 !important;
+    color:var(--accent-dark) !important;
+    background:var(--accent-soft) !important;
+    padding:3px 11px !important;
+    border-radius:999px !important;
+    margin-bottom:8px !important;
+  }
+
+  /* Grid kartu lavender lembut */
+  .m1-doc .m1-grid-3{
+    display:grid !important;
+    grid-template-columns:repeat(3,1fr) !important;
+    gap:14px !important;
+    margin-top:18px !important;
+  }
+  .m1-doc .m1-card{
+    background:var(--surface-soft) !important;
+    border:none !important;
+    border-radius:20px !important;
+    padding:18px 20px !important;
+  }
+  .m1-doc .m1-card-title{
+    font-family:var(--font-disp) !important;
+    font-size:16.5px !important;
+    font-weight:700 !important;
+    color:var(--ink-head) !important;
+    margin-bottom:8px !important;
+    display:block !important;
+  }
+  .m1-doc .m1-card p{
+    font-size:14.5px !important;
+    line-height:1.66 !important;
+    color:var(--ink-soft) !important;
+  }
+
+  /* Daftar */
+  .m1-doc ul.m1-list{
+    margin:14px 0 0 !important;
+    padding:0 0 0 22px !important;
+    list-style:disc !important;
+  }
+  .m1-doc ul.m1-list li{
+    font-size:15.5px !important;
+    line-height:1.74 !important;
+    color:var(--ink) !important;
+    margin:12px 0 !important;
+    padding-left:4px !important;
+    list-style:disc !important;
+  }
+
+  /* Kotak Tips Krem Hangat */
+  .m1-doc .m1-callout{
+    margin-top:22px !important;
+    padding:18px 22px !important;
+    background:var(--tip-bg) !important;
+    border:none !important;
+    box-shadow:inset 0 0 0 1.5px var(--tip-bd) !important;
+    border-radius:20px !important;
+    font-size:15px !important;
+    line-height:1.72 !important;
+    color:#5C4626 !important;
+  }
+  .m1-doc .m1-callout b{ color:#5C3500 !important; }
+
+  /* Alur 3 langkah (Magic Circle) */
+  .m1-doc .m1-flow-box{
+    margin-top:24px !important;
+    padding:22px !important;
+    background:var(--surface-soft) !important;
+    border:1.5px dashed rgba(124,107,191,0.32) !important;
+    border-radius:22px !important;
+  }
+  .m1-doc .m1-flow-cap{
+    display:inline-block !important;
+    font-family:var(--font-body) !important;
+    font-size:12.5px !important;
+    font-weight:900 !important;
+    color:var(--accent-dark) !important;
+    background:var(--accent-soft) !important;
+    padding:4px 12px !important;
+    border-radius:999px !important;
+    margin-bottom:14px !important;
+  }
+  .m1-doc .m1-flow{
+    display:grid !important;
+    grid-template-columns:1fr auto 1fr auto 1fr !important;
+    gap:10px !important;
+    align-items:stretch !important;
+  }
+  .m1-doc .m1-fstep{
+    background:#FFFFFF !important;
+    border:none !important;
+    border-radius:18px !important;
+    padding:16px 18px !important;
+    box-shadow:0 3px 10px rgba(90,70,140,0.07) !important;
+  }
+  .m1-doc .m1-fstep-k{
+    font-family:var(--font-body) !important;
+    font-size:11.5px !important;
+    font-weight:900 !important;
+    color:var(--accent) !important;
+    text-transform:uppercase !important;
+    display:block !important;
+    margin-bottom:4px !important;
+  }
+  .m1-doc .m1-fstep-t{
+    font-family:var(--font-disp) !important;
+    font-size:16px !important;
+    font-weight:700 !important;
+    color:var(--ink-head) !important;
+    margin-bottom:6px !important;
+    display:block !important;
+  }
+  .m1-doc .m1-fstep p{
+    font-size:14px !important;
+    line-height:1.62 !important;
+    color:var(--ink-soft) !important;
+  }
+  .m1-doc .m1-farr{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    font-family:var(--font-disp) !important;
+    font-size:20px !important;
+    color:var(--accent) !important;
+    font-weight:700 !important;
+  }
+  .m1-doc .m1-flow-sub{
+    margin-top:14px !important;
+    font-size:14.5px !important;
+    line-height:1.68 !important;
+    color:var(--ink-soft) !important;
+  }
+
+  /* Tabel membulat */
+  .m1-doc .m1-tbl-wrap{
+    margin-top:18px !important;
+    overflow-x:auto !important;
+    border:1.5px solid var(--border) !important;
+    border-radius:18px !important;
+  }
+  .m1-doc table.m1-tbl{
+    width:100% !important;
+    border-collapse:collapse !important;
+    background:#FFFFFF !important;
+    font-size:14.5px !important;
+    line-height:1.68 !important;
+  }
+  .m1-doc table.m1-tbl th{
+    background:var(--surface-soft) !important;
+    color:var(--ink-head) !important;
+    font-family:var(--font-disp) !important;
+    font-weight:700 !important;
+    text-align:left !important;
+    padding:13px 15px !important;
+    border-bottom:1.5px solid var(--border-strong) !important;
+    vertical-align:top !important;
+  }
+  .m1-doc table.m1-tbl td{
+    color:var(--ink) !important;
+    padding:13px 15px !important;
+    border-bottom:1px solid var(--border) !important;
+    vertical-align:top !important;
+  }
+  .m1-doc table.m1-tbl tbody tr:last-child td{ border-bottom:none !important; }
+  .m1-doc table.m1-tbl td:first-child{ font-weight:800 !important; color:var(--ink-head) !important; }
+
+  /* Referensi */
+  .m1-doc .m1-refs{
+    margin:0 !important;
+    padding:0 0 0 20px !important;
+    list-style:disc !important;
+  }
+  .m1-doc .m1-refs li{
+    font-size:14.5px !important;
+    line-height:1.7 !important;
+    color:var(--ink-soft) !important;
+    margin:10px 0 !important;
+  }
+
+  /* Footer */
+  .m1-doc .m1-foot{
+    margin-top:26px !important;
+    padding:16px 22px !important;
+    background:var(--surface) !important;
+    border-radius:999px !important;
+    box-shadow:0 4px 14px rgba(90,70,140,0.06) !important;
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:8px 16px !important;
+    font-size:13px !important;
+    font-weight:800 !important;
+    color:var(--ink-muted) !important;
+  }
+
+  @media (max-width:720px){
+    .m1-doc{ padding:20px 14px 36px !important; border-radius:18px !important; }
+    .m1-doc .m1-head{ flex-direction:column !important; text-align:center !important; padding:26px 20px !important; gap:16px !important; }
+    .m1-doc .m1-sec{ padding:24px 20px !important; border-radius:22px !important; }
+    .m1-doc .m1-head h1{ font-size:25px !important; }
+    .m1-doc .m1-grid-3{ grid-template-columns:1fr !important; }
+    .m1-doc .m1-flow{ grid-template-columns:1fr !important; }
+    .m1-doc .m1-farr{ transform:rotate(90deg) !important; padding:4px 0 !important; }
+    .m1-doc .m1-foot{ border-radius:20px !important; justify-content:center !important; text-align:center !important; }
+  }
+  @media print{
+    .m1-doc{ background:#FFFFFF !important; padding:0 !important; }
+    .m1-doc .m1-head,.m1-doc .m1-sec,.m1-doc .m1-card,.m1-doc .m1-flow-box{ break-inside:avoid; }
+  }
+</style>
+
+<div class="m1-doc">
+  <div class="m1-wrap">
+    <!-- HEADER -->
+    <div class="m1-head">
+      <div class="m1-head-art" aria-hidden="true">
+        <svg width="122" height="114" viewBox="0 0 122 114" fill="none">
+          <circle cx="22" cy="22" r="5" fill="#FFE07D"/>
+          <circle cx="102" cy="26" r="4.5" fill="#9EE6FF"/>
+          <rect x="20" y="34" width="82" height="60" rx="18" fill="#52D17A"/>
+          <rect x="28" y="42" width="66" height="44" rx="12" fill="#FFFDF7"/>
+          <circle cx="50" cy="60" r="3.5" fill="#1E5C34"/>
+          <circle cx="72" cy="60" r="3.5" fill="#1E5C34"/>
+          <path d="M53 71C57 76 65 76 69 71" stroke="#1E5C34" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M61 14L64.2 20.5L71.4 21.5L66.2 26.5L67.4 33.6L61 30.2L54.6 33.6L55.8 26.5L50.6 21.5L57.8 20.5L61 14Z" fill="#FFB938"/>
+        </svg>
+      </div>
+      <div class="m1-head-body">
+        <span class="m1-kicker">Modul 1 &middot; Unit 1.1</span>
+        <h1>Pengertian dan Ruang Lingkup Game Edukatif</h1>
+        <p class="m1-sub">
+          Landasan konseptual permainan untuk pembelajaran, empat fondasi
+          psikologis-pedagogis, perbedaan <i>game edukatif</i>,
+          <i>game-based learning</i>, dan <i>gamifikasi</i>, serta contoh
+          penerapan lintas bidang keilmuan (Plass, Homer, &amp; Kinzer, 2015).
+        </p>
+      </div>
+    </div>
+
+    <div class="m1-lead">
+      Unit pertama ini memberikan <b>fondasi konseptual dan teoretis</b>
+      mengenai apa yang membuat sebuah permainan mampu menjadi lingkungan
+      belajar yang efektif. Setelah mempelajari bagian ini, Anda diharapkan
+      mampu membedakan permainan pembelajaran yang utuh dari sekadar aktivitas
+      yang diberi poin atau lencana, serta memahami empat fondasi yang memicu
+      proses belajar di dalam game.
+    </div>
+
+    <!-- 1. PENGERTIAN GAME EDUKATIF -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">01</span>
+        <h2>Pengertian Game Edukatif &amp; <i>Playful Learning</i></h2>
+      </div>
+
+      <p class="m1-p">
+        <b>Game edukatif</b> adalah bentuk aktivitas bermain game
+        (<i>game play</i>) yang dirancang dengan <b>capaian atau tujuan
+        pembelajaran yang terdefinisi secara jelas</b> (<i>defined learning
+        outcomes</i>) (Shaffer, Halverson, Squire, &amp; Gee, 2005; dalam
+        Plass, Homer, &amp; Kinzer, 2015).
+      </p>
+
+      <div class="m1-subblock">
+        <span class="m1-sub-kicker">Salen &amp; Zimmerman (2004)</span>
+        <h3>Tiga Komponen Utama Sistem Game</h3>
+        <div class="m1-grid-3">
+          <div class="m1-card">
+            <span class="m1-card-title">1. Konflik Artifisial</span>
+            <p>
+              Masalah, tantangan, atau rintangan yang sengaja diciptakan di
+              dalam sistem permainan untuk dihadapi dan diselesaikan pemain
+              (<i>artificial conflict</i>).
+            </p>
+          </div>
+          <div class="m1-card">
+            <span class="m1-card-title">2. Aturan Tertentu</span>
+            <p>
+              Batasan formal (<i>rules</i>) yang mengatur tindakan apa yang
+              boleh dilakukan pemain serta bagaimana dunia permainan merespons
+              tindakan tersebut.
+            </p>
+          </div>
+          <div class="m1-card">
+            <span class="m1-card-title">3. Hasil Akhir Terukur</span>
+            <p>
+              Kondisi capaian akhir yang jelas dan dapat terkuantisasi
+              (<i>quantifiable outcome</i>), seperti menang/kalah, skor
+              penguasaan, atau terselesaikannya misi.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="m1-subblock">
+        <h3>Prinsip Perancangan &amp; Ruang Lingkup</h3>
+        <ul class="m1-list">
+          <li>
+            <b>Keseimbangan Materi dan <i>Gameplay</i></b> &mdash; Game edukatif
+            menuntut keseimbangan yang cermat antara kebutuhan menyampaikan
+            materi pelajaran (<i>subject matter</i>) dan keinginan
+            memprioritaskan keasyikan bermain (<i>game play</i>) (Plass,
+            Perlin, &amp; Nordlinger, 2010).
+          </li>
+          <li>
+            <b><i>Playful Learning</i> (Pembelajaran Bermuatan Bermain)</b>
+            &mdash; Aktivitas pembelajaran yang bertujuan membangun <b>model
+            mental (<i>mental model</i>)</b> pada memori pembelajar dengan
+            menyertakan satu atau beberapa elemen game, meski lingkungannya
+            tidak selalu memuat keseluruhan elemen formal sebuah game.
+          </li>
+          <li>
+            <b>Empat Fungsi Tujuan Belajar dalam Game</b> &mdash; Materi dalam
+            game dapat dirancang untuk: (1) <i>Preparation for future
+            learning</i> (pengalaman bersama sebagai pemantik diskusi kelas),
+            (2) <i>Teach new knowledge and skills</i> (mengajarkan pengetahuan
+            atau keterampilan baru), (3) <i>Practice and reinforce</i> (melatih
+            dan menguatkan keterampilan hingga otomatis), atau (4) <i>Develop
+            21st-century skills</i> (kolaborasi, pemecahan masalah, dan
+            berpikir sistemik).
+          </li>
+        </ul>
+      </div>
+
+      <div class="m1-callout">
+        <b>Prinsip Penting:</b> Game yang terlalu berat pada penyampaian teks
+        materi akan terasa seperti latihan soal biasa, sedangkan game yang hanya
+        mengejar hiburan tanpa keterkaitan konsep tidak akan mengantarkan pemain
+        pada tujuan belajar.
+      </div>
+    </section>
+
+    <!-- 2. HUBUNGAN GAME DENGAN PEMBELAJARAN -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">02</span>
+        <h2>Hubungan Game dengan Pembelajaran: Empat Fondasi Utama</h2>
+      </div>
+
+      <p class="m1-p">
+        Sifat menyenangkan (<i>playfulness</i>) bekerja sebagai dimensi pengaya
+        yang dapat hadir lintas model belajar behavioristik, kognitivistik,
+        maupun konstruktivistik. Keampuhan game sebagai lingkungan belajar
+        berpijak pada integrasi <b>empat fondasi psikologis dan pedagogis</b>:
+      </p>
+
+      <div class="m1-subblock">
+        <span class="m1-sub-kicker">Fondasi 1 &middot; Pemrosesan Informasi</span>
+        <h3>Fondasi Kognitif (<i>Cognitive Foundations</i>)</h3>
+        <p class="m1-p">
+          Mengoptimalkan pemrosesan kognitif pembelajar dalam membangun model
+          mental serta mengelola beban kognitif (<i>cognitive load</i>) selama
+          bermain (Mayer, 2014).
+        </p>
+        <ul class="m1-list">
+          <li>
+            <b>Konstruksi Model Mental</b> &mdash; Memfasilitasi penyeleksian
+            informasi penting, pengorganisasian representasi verbal/visual di
+            memori kerja, dan pengintegrasian dengan pengetahuan awal.
+          </li>
+          <li>
+            <b>Kontekstualitas (<i>Situatedness</i>) &amp; Transfer Belajar</b>
+            &mdash; Informasi disajikan tepat saat dibutuhkan
+            (<i>just-in-time</i>) dalam konteks masalah bermakna, mendukung
+            transfer latihan berulang (<i>low road</i>) maupun abstraksi konsep
+            ke situasi baru (<i>high road</i>).
+          </li>
+          <li>
+            <b><i>Scaffolding</i> &amp; <i>Fading</i></b> &mdash; Menyediakan
+            bantuan bertahap di dalam <i>Zone of Proximal Development</i> (ZPD)
+            (Vygotsky, 1978), lalu memudarkan bantuan tersebut (<i>fading</i>)
+            saat penguasaan meningkat (Pea, 2004).
+          </li>
+          <li>
+            <b>Penilaian Dinamis (<i>Dynamic Assessment</i>)</b> &mdash; Melacak
+            proses dan hasil tindakan pembelajar secara langsung melalui
+            <i>assessment mechanics</i> untuk menyesuaikan kesulitan.
+          </li>
+          <li>
+            <b><i>Graceful Failure</i> (Kegagalan yang Bermakna)</b> &mdash;
+            Kegagalan dirancang bukan sebagai hukuman akhir, melainkan sarana
+            aman untuk bereksplorasi, memperbaiki strategi, dan melatih regulasi
+            diri (Kapur, 2008).
+          </li>
+        </ul>
+      </div>
+
+      <div class="m1-subblock">
+        <span class="m1-sub-kicker">Fondasi 2 &middot; Ketekunan &amp; Minat</span>
+        <h3>Fondasi Motivasional (<i>Motivational Foundations</i>)</h3>
+        <p class="m1-p">
+          Menghadirkan pengalaman yang membuat pembelajar merasa mampu, tahu apa
+          yang harus dilakukan, dan terdorong secara intrinsik untuk terus
+          terlibat dengan materi.
+        </p>
+        <ul class="m1-list">
+          <li>
+            <b>Tiga Pertanyaan Motivasi</b> &mdash; Menjawab <i>&ldquo;Dapatkah
+            saya melakukannya?&rdquo;</i> (adaptivitas, tutorial, <i>graceful
+            failure</i>), <i>&ldquo;Apa yang harus saya lakukan?&rdquo;</i>
+            (tujuan dan aturan jelas), serta <i>&ldquo;Apakah saya ingin
+            melakukannya?&rdquo;</i> (otonomi, kompetensi, keterhubungan).
+          </li>
+          <li>
+            <b>Tantangan Optimal &amp; Kondisi <i>Flow</i></b> &mdash; Menjaga
+            keseimbangan tantangan dan kemampuan agar terhindar dari kebosanan
+            maupun frustrasi (Csikszentmihalyi, 1990).
+          </li>
+          <li>
+            <b>Transisi Minat</b> &mdash; Membangkitkan <b>minat situasional</b>
+            melalui keasyikan bermain yang berkembang menjadi <b>minat
+            individual</b> jangka panjang terhadap mata pelajaran (Hidi &amp;
+            Renninger, 2006).
+          </li>
+        </ul>
+        <div class="m1-callout">
+          <b>Perhatian Desain:</b> Jika mekanisme game tidak terhubung erat
+          dengan tujuan belajar, siswa cenderung mencari jalan pintas untuk
+          menang tanpa mempelajari materinya (<i>gaming the system</i>).
+        </div>
+      </div>
+
+      <div class="m1-subblock">
+        <span class="m1-sub-kicker">Fondasi 3 &middot; Emosi &amp; Estetika</span>
+        <h3>Fondasi Afektif (<i>Affective Foundations</i>)</h3>
+        <p class="m1-p">
+          Mengelola pengalaman emosional, sikap, dan keyakinan pemain melalui
+          desain lingkungan permainan agar mendukung pemrosesan kognitif.
+        </p>
+        <ul class="m1-list">
+          <li>
+            <b>Interaksi Emosi dan Kognisi</b> &mdash; Emosi dan kognisi saling
+            memengaruhi secara berkelanjutan membentuk <i>emotion schema</i>.
+          </li>
+          <li>
+            <b>Rancangan Emosional (<i>Emotional Design</i>)</b> &mdash;
+            Penggunaan visual, karakter, narasi, dan audio secara sengaja untuk
+            memicu emosi yang kondusif bagi belajar.
+          </li>
+          <li>
+            <b>Dampak Bentuk dan Warna</b> &mdash; Elemen visual seperti bentuk
+            membulat (<i>round shapes</i>) dan warna hangat terbukti memicu
+            emosi positif yang memperluas kapasitas kognitif serta meningkatkan
+            pemahaman dan transfer belajar (Um dkk., 2012).
+          </li>
+        </ul>
+      </div>
+
+      <div class="m1-subblock">
+        <span class="m1-sub-kicker">Fondasi 4 &middot; Interaksi Sosial &amp; Identitas</span>
+        <h3>Fondasi Sosiokultural (<i>Sociocultural Foundations</i>)</h3>
+        <ul class="m1-list">
+          <li>
+            <b>Komunitas Praktik</b> &mdash; Pembelajaran berlangsung dalam
+            konteks sosial melalui kolaborasi kelompok, diskusi, dan berbagi
+            strategi di sekitar permainan.
+          </li>
+          <li>
+            <b>Pembelajaran Observasional</b> &mdash; Rekan yang mengamati
+            jalannya permainan (<i>observers</i>) tetap belajar secara aktif
+            melalui pengamatan dan pemberian saran strategi.
+          </li>
+          <li>
+            <b>Agensi Sosial &amp; Identitas Peran</b> &mdash; Mendukung agensi
+            personal maupun kolektif serta membantu pembelajar menginternalisasi
+            norma dan peran profesi tertentu.
+          </li>
+        </ul>
+      </div>
+
+      <!-- SIKLUS MAGIC CIRCLE -->
+      <div class="m1-flow-box">
+        <span class="m1-flow-cap">Struktur Inti Pembelajaran di Dalam Magic Circle (Plass dkk., 2015)</span>
+        <div class="m1-flow">
+          <div class="m1-fstep">
+            <span class="m1-fstep-k">Tahap 1</span>
+            <span class="m1-fstep-t">Tantangan (<i>Challenge</i>)</span>
+            <p>Masalah, aturan, atau skenario yang disajikan sesuai tujuan belajar.</p>
+          </div>
+          <div class="m1-farr" aria-hidden="true">&rarr;</div>
+          <div class="m1-fstep">
+            <span class="m1-fstep-k">Tahap 2</span>
+            <span class="m1-fstep-t">Respons (<i>Response</i>)</span>
+            <p>Tindakan, pilihan strategi, atau solusi yang diambil pemain.</p>
+          </div>
+          <div class="m1-farr" aria-hidden="true">&rarr;</div>
+          <div class="m1-fstep">
+            <span class="m1-fstep-k">Tahap 3</span>
+            <span class="m1-fstep-t">Umpan Balik (<i>Feedback</i>)</span>
+            <p>Reaksi sistem yang menjelaskan akibat tindakan dan memicu perbaikan.</p>
+          </div>
+        </div>
+        <p class="m1-flow-sub">
+          Siklus berulang ini dimediasi oleh enam elemen desain game
+          (<i>Game/Learning/Assessment Mechanics, Visual Aesthetics, Narrative,
+          Incentive System, Musical Score,</i> serta <i>Content &amp; Skills</i>)
+          untuk memicu keterlibatan kognitif, afektif, perilaku, dan
+          sosiokultural.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. PERBEDAAN GAME EDUKATIF, GBL, DAN GAMIFIKASI -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">03</span>
+        <h2>Perbedaan Game Edukatif, <i>Game-Based Learning</i>, dan Gamifikasi</h2>
+      </div>
+
+      <p class="m1-p">
+        Membedakan ketiga istilah ini membantu perancang memastikan bahwa
+        permainan benar-benar mengubah tugas belajar menjadi interaksi bermakna,
+        bukan sekadar menempelkan poin di atas soal konvensional:
+      </p>
+
+      <div class="m1-tbl-wrap">
+        <table class="m1-tbl">
+          <thead>
+            <tr>
+              <th>Aspek</th>
+              <th>Game Edukatif</th>
+              <th><i>Game-Based Learning</i> (GBL)</th>
+              <th>Gamifikasi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Definisi Utama</td>
+              <td>Produk permainan lengkap yang sengaja dirancang untuk mencapai hasil belajar spesifik.</td>
+              <td>Pendekatan pembelajaran yang memanfaatkan permainan penuh (dengan aturan dan konflik artifisial) sebagai lingkungan belajar.</td>
+              <td>Penggunaan elemen desain game pada konteks non-game (Deterding dkk., 2011; Plass dkk., 2015).</td>
+            </tr>
+            <tr>
+              <td>Perlakuan terhadap Tugas Belajar</td>
+              <td>Materi dan aktivitas dirancang menyatu ke dalam mekanisme permainan sejak awal.</td>
+              <td>Merancang ulang (<i>redesign</i>) tugas belajar menjadi mekanisme bermain interaktif.</td>
+              <td>Menambahkan poin, bintang, lencana, atau <i>leaderboard</i> di atas tugas biasa <b>tanpa mengubah esensi tugasnya</b>.</td>
+            </tr>
+            <tr>
+              <td>Fokus Desain</td>
+              <td>Pengalaman bermain utuh yang mengusung tujuan instruksional.</td>
+              <td>Menyelaraskan tujuan belajar dengan mekanisme inti permainan (<i>learning mechanics</i>).</td>
+              <td>Menggunakan sistem insentif eksternal untuk memotivasi penyelesaian tugas konvensional.</td>
+            </tr>
+            <tr>
+              <td>Contoh Ilustrasi</td>
+              <td>Game simulasi fisika atau teka-teki matematika terpadu.</td>
+              <td>Mendesain ulang PR matematika menjadi aktivitas eksplorasi aturan dalam konflik artifisial.</td>
+              <td>Memberi bintang atau skor setiap kali siswa menyelesaikan lembar soal latihan biasa.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="m1-callout">
+        <b>Implikasi Perancangan:</b> Pastikan kemenangan di dalam game diraih
+        karena pemain <b>menerapkan konsep pelajaran</b> di dalam mekanisme
+        permainan (endogen), bukan karena menebak soal demi mengejar papan
+        peringkat (eksogen).
+      </div>
+    </section>
+
+    <!-- 4. CONTOH PENERAPAN LINTAS BIDANG -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">04</span>
+        <h2>Contoh Penerapan Lintas Bidang</h2>
+      </div>
+
+      <p class="m1-p">
+        Berikut rangkuman contoh nyata dari literatur Plass dkk. (2015) yang
+        menunjukkan bagaimana prinsip game edukatif berlaku lintas mata
+        pelajaran:
+      </p>
+
+      <div class="m1-subblock">
+        <h3>Matematika dan Geometri</h3>
+        <ul class="m1-list">
+          <li>
+            <b><i>Noobs v. Leets</i></b> &mdash; Game teka-teki geometri SMP di
+            mana siswa memilih dan menerapkan aturan sudut secara langsung
+            (bukan sekadar memasukkan angka jawaban), yang terbukti menghasilkan
+            capaian belajar dan keterlibatan lebih tinggi.
+          </li>
+          <li>
+            <b><i>FactorReactor</i></b> &mdash; Game faktorisasi aritmatika yang
+            menggunakan insentif intrinsik berupa cincin alat untuk memecahkan
+            langkah berikutnya, bukan sekadar poin eksternal.
+          </li>
+        </ul>
+      </div>
+
+      <div class="m1-subblock">
+        <h3>Sains dan Fisika</h3>
+        <ul class="m1-list">
+          <li>
+            <b><i>Crayon Physics</i> &amp; <i>Newton&rsquo;s Playground</i></b>
+            &mdash; Pemain menggambar objek untuk memanfaatkan gravitasi dan
+            mekanika gerak; umpan balik menyatu langsung dengan simulasi fisika.
+          </li>
+          <li>
+            <b><i>Light Lanes</i></b> &mdash; Game optik refleksi dan pembiasan
+            cahaya dengan kode warna visual yang jelas untuk meminimalkan beban
+            kognitif.
+          </li>
+          <li>
+            <b><i>Forensic Science Game</i> &amp; <i>Citizen Science Games</i>
+            (<i>FoldIt</i>, <i>Citizen Sort</i>)</b> &mdash; Melatih investigasi
+            ilmiah, klasifikasi sains, dan menumbuhkan minat jangka panjang di
+            bidang sains.
+          </li>
+        </ul>
+      </div>
+
+      <div class="m1-subblock">
+        <h3>Bahasa, Fungsi Eksekutif, dan Keterampilan Abad ke-21</h3>
+        <ul class="m1-list">
+          <li>
+            <b>Literasi &amp; Kosakata</b> &mdash; Game literasi berbasis gestur
+            memanfaatkan keselarasan gerak tubuh (<i>embodied cognition</i>),
+            sedangkan studi game ritme kosakata mengingatkan bahwa mekanik yang
+            terlalu membebani perhatian justru mengurangi perolehan belajar.
+          </li>
+          <li>
+            <b><i>Space Ranger Alien Quest</i></b> &mdash; Melatih fungsi
+            eksekutif anak melalui adaptasi aturan secara bertahap dengan umpan
+            balik audio instan.
+          </li>
+          <li>
+            <b><i>Epistemic Games</i> &amp; <i>Reliving the Revolution</i></b>
+            &mdash; Menempatkan siswa pada simulasi profesi nyata atau
+            investigasi bukti sejarah untuk membangun cara berpikir kritis dan
+            agensi kolektif.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. REFERENSI -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">05</span>
+        <h2>Referensi</h2>
+      </div>
+      <ul class="m1-refs">
+        <li><b>Plass, J. L., Homer, B. D., &amp; Kinzer, C. K. (2015).</b> Foundations of game-based learning. <i>Educational Psychologist, 50</i>(4), 258&ndash;283. <a href="https://doi.org/10.1080/00461520.2015.1122533" target="_blank" rel="noopener noreferrer">https://doi.org/10.1080/00461520.2015.1122533</a></li>
+        <li><b>Csikszentmihalyi, M. (1990).</b> <i>Flow: The psychology of optimal experience</i>. Harper &amp; Row.</li>
+        <li><b>Deterding, S., Dixon, D., Khaled, R., &amp; Nacke, L. (2011).</b> From game design elements to gamefulness: Defining &ldquo;gamification&rdquo;. <i>Proceedings of the 15th International Academic MindTrek Conference</i>, 9&ndash;15. <a href="https://doi.org/10.1145/2181037.2181040" target="_blank" rel="noopener noreferrer">https://doi.org/10.1145/2181037.2181040</a></li>
+        <li><b>Hidi, S., &amp; Renninger, K. A. (2006).</b> The four-phase model of interest development. <i>Educational Psychologist, 41</i>(2), 111&ndash;127.</li>
+        <li><b>Kapur, M. (2008).</b> Productive failure. <i>Cognition and Instruction, 26</i>(3), 379&ndash;424.</li>
+        <li><b>Mayer, R. E. (2014).</b> <i>Computer games for learning: An evidence-based approach</i>. MIT Press.</li>
+        <li><b>Pea, R. D. (2004).</b> The social and technological dimensions of scaffolding and related theoretical concepts for learning, education, and human activity. <i>The Journal of the Learning Sciences, 13</i>(3), 423&ndash;451.</li>
+        <li><b>Plass, J. L., Perlin, K., &amp; Nordlinger, J. (2010).</b> <i>The games for learning institute: Research on design patterns for effective educational games</i>. Game Developers Conference.</li>
+        <li><b>Salen, K., &amp; Zimmerman, E. (2004).</b> <i>Rules of play: Game design fundamentals</i>. MIT Press.</li>
+        <li><b>Um, E., Plass, J. L., Hayward, E. O., &amp; Homer, B. D. (2012).</b> Emotional design in multimedia learning. <i>Journal of Educational Psychology, 104</i>(2), 485&ndash;498.</li>
+        <li><b>Vygotsky, L. S. (1978).</b> <i>Mind in society: The development of higher mental processes</i>. Harvard University Press.</li>
+      </ul>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="m1-foot">
+      <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+      <span>Modul 1 &middot; Unit 1.1: Pengertian &amp; Ruang Lingkup Game Edukatif</span>
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .m1-doc ============ -->

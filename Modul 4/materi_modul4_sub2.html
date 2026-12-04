@@ -1,0 +1,751 @@
+<!-- ============================================================= -->
+<!-- MATERI UNIT 4.2: BEHAVIORS, OBJECT GROUP, AUDIO, & TIMER      -->
+<!-- Versi 4 Unit Ramah Non-IT - Modul 4 (EcoSort 2D).             -->
+<!-- Font px !important, murni ASCII + entitas HTML, tanpa script. -->
+<!-- ============================================================= -->
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap");
+
+  .m4-doc {
+    --bg-a: #e5dcff;
+    --bg-b: #d2edf4;
+    --bg-c: #ffe4d4;
+    --bg-d: #d4f3e2;
+    --surface: rgba(255, 255, 255, 0.95);
+    --surface-soft: #f6f2fd;
+    --ink: #3d3d3d;
+    --ink-head: #4b3f9e;
+    --ink-soft: #4b485a;
+    --ink-muted: #716a84;
+    --accent-dark: #5a4fa3;
+    --accent-soft: #eee8fa;
+    --hero-1: #1d8a8a;
+    --hero-2: #156b6b;
+    --tip-bg: #fff6e5;
+    --tip-bd: #ffe2ae;
+    --border: #e9e3f8;
+    --border-strong: #d8cef0;
+    --font-disp: "Fredoka", "Nunito", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-mono:
+      "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+    background: linear-gradient(
+      135deg,
+      var(--bg-a) 0%,
+      var(--bg-b) 35%,
+      var(--bg-c) 70%,
+      var(--bg-d) 100%
+    ) !important;
+    color: var(--ink) !important;
+    font-family: var(--font-body) !important;
+    font-size: 16px !important;
+    line-height: 1.74 !important;
+    font-weight: 600 !important;
+    font-style: normal !important;
+    text-transform: none !important;
+    text-align: left !important;
+    padding: 34px 20px 52px !important;
+    margin: 0 auto !important;
+    border-radius: 24px !important;
+    box-sizing: border-box !important;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  .m4-doc * {
+    box-sizing: border-box !important;
+  }
+  .m4-doc .m4-wrap {
+    max-width: 780px !important;
+    margin: 0 auto !important;
+  }
+  .m4-doc p,
+  .m4-doc h1,
+  .m4-doc h2,
+  .m4-doc h3 {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-style: normal !important;
+    text-transform: none !important;
+  }
+  .m4-doc b,
+  .m4-doc strong {
+    font-weight: 800 !important;
+    color: #2d2d2d !important;
+    font-size: inherit !important;
+  }
+  .m4-doc i,
+  .m4-doc em {
+    font-style: italic !important;
+    font-weight: inherit !important;
+    font-size: inherit !important;
+  }
+  .m4-doc code {
+    font-family: var(--font-mono) !important;
+    font-size: 13px !important;
+    background: var(--accent-soft) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 7px !important;
+    padding: 1px 6px !important;
+    color: var(--ink-head) !important;
+    font-weight: 700 !important;
+  }
+
+  .m4-doc .m4-head {
+    display: flex !important;
+    align-items: center !important;
+    gap: 26px !important;
+    background: linear-gradient(
+      135deg,
+      var(--hero-1),
+      var(--hero-2)
+    ) !important;
+    color: #ffffff !important;
+    border-radius: 28px !important;
+    padding: 30px 34px !important;
+    box-shadow: 0 10px 28px rgba(21, 107, 107, 0.25) !important;
+  }
+  .m4-doc .m4-head-art {
+    flex: none !important;
+    width: 124px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .m4-doc .m4-head-body {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+  .m4-doc .m4-kicker {
+    display: inline-block !important;
+    background: rgba(255, 255, 255, 0.94) !important;
+    color: var(--hero-2) !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    padding: 4px 14px !important;
+    border-radius: 999px !important;
+    margin-bottom: 12px !important;
+  }
+  .m4-doc .m4-head h1 {
+    font-family: var(--font-disp) !important;
+    font-size: 29px !important;
+    line-height: 1.18 !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+  }
+  .m4-doc .m4-sub {
+    font-size: 15.5px !important;
+    line-height: 1.62 !important;
+    font-weight: 700 !important;
+    color: rgba(255, 255, 255, 0.94) !important;
+    margin-top: 10px !important;
+  }
+  .m4-doc .m4-head b {
+    color: #ffe8b8 !important;
+  }
+
+  .m4-doc .m4-lead {
+    margin-top: 20px !important;
+    padding: 20px 26px !important;
+    background: var(--surface) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 6px 20px rgba(90, 70, 140, 0.07) !important;
+    font-size: 15.5px !important;
+    line-height: 1.75 !important;
+  }
+  .m4-doc .m4-sec {
+    margin-top: 24px !important;
+    background: var(--surface) !important;
+    border-radius: 28px !important;
+    padding: 30px 32px !important;
+    box-shadow: 0 6px 24px rgba(90, 70, 140, 0.08) !important;
+  }
+  .m4-doc .m4-sec-h {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding-bottom: 14px !important;
+    border-bottom: 1.5px dashed rgba(90, 70, 140, 0.18) !important;
+    margin-bottom: 20px !important;
+  }
+  .m4-doc .m4-num {
+    font-size: 12.5px !important;
+    font-weight: 900 !important;
+    color: var(--accent-dark) !important;
+    background: var(--accent-soft) !important;
+    padding: 4px 12px !important;
+    border-radius: 999px !important;
+    flex: none !important;
+  }
+  .m4-doc .m4-sec-h h2 {
+    font-family: var(--font-disp) !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+  }
+  .m4-doc .m4-p {
+    font-size: 16px !important;
+    line-height: 1.75 !important;
+    color: var(--ink) !important;
+  }
+  .m4-doc .m4-p + .m4-p {
+    margin-top: 14px !important;
+  }
+
+  .m4-doc .m4-grid-2 {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 14px !important;
+    margin-top: 18px !important;
+  }
+  .m4-doc .m4-card {
+    background: var(--surface-soft) !important;
+    border-radius: 20px !important;
+    padding: 18px 20px !important;
+  }
+  .m4-doc .m4-card-k {
+    display: inline-block !important;
+    font-size: 11.5px !important;
+    font-weight: 900 !important;
+    color: var(--accent-dark) !important;
+    background: var(--accent-soft) !important;
+    padding: 3px 10px !important;
+    border-radius: 999px !important;
+    margin-bottom: 8px !important;
+  }
+  .m4-doc .m4-card h3 {
+    font-family: var(--font-disp) !important;
+    font-size: 16.5px !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+    margin-bottom: 6px !important;
+  }
+  .m4-doc .m4-card p {
+    font-size: 14.5px !important;
+    line-height: 1.66 !important;
+    color: var(--ink-soft) !important;
+  }
+
+  .m4-doc ul.m4-list,
+  .m4-doc ol.m4-list {
+    margin: 14px 0 0 !important;
+    padding: 0 0 0 22px !important;
+  }
+  .m4-doc ul.m4-list {
+    list-style: disc !important;
+  }
+  .m4-doc ol.m4-list {
+    list-style: decimal !important;
+  }
+  .m4-doc ul.m4-list li,
+  .m4-doc ol.m4-list li {
+    font-size: 15.5px !important;
+    line-height: 1.74 !important;
+    margin: 10px 0 !important;
+  }
+
+  .m4-doc .m4-callout {
+    margin-top: 18px !important;
+    padding: 18px 22px !important;
+    background: var(--tip-bg) !important;
+    box-shadow: inset 0 0 0 1.5px var(--tip-bd) !important;
+    border-radius: 20px !important;
+    font-size: 15px !important;
+    line-height: 1.72 !important;
+    color: #5c4626 !important;
+  }
+  .m4-doc .m4-callout b {
+    color: #5c3500 !important;
+  }
+  .m4-doc .m4-callout code {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border-color: var(--tip-bd) !important;
+    color: #5c3500 !important;
+  }
+
+  .m4-doc .m4-pre {
+    margin: 16px 0 0 !important;
+    padding: 16px 18px !important;
+    background: var(--surface-soft) !important;
+    border: 1.5px dashed rgba(124, 107, 191, 0.34) !important;
+    border-radius: 18px !important;
+    font-family: var(--font-mono) !important;
+    font-size: 12.5px !important;
+    line-height: 1.6 !important;
+    color: #2d2a3e !important;
+    overflow-x: auto !important;
+    white-space: pre !important;
+  }
+
+  .m4-doc .m4-subh {
+    font-family: var(--font-disp) !important;
+    font-size: 17.5px !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+    margin: 22px 0 8px !important;
+  }
+  .m4-doc .m4-tbl-wrap {
+    margin-top: 16px !important;
+    overflow-x: auto !important;
+    border: 1.5px solid var(--border) !important;
+    border-radius: 18px !important;
+  }
+  .m4-doc table.m4-tbl {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    background: #ffffff !important;
+    font-size: 14px !important;
+    line-height: 1.66 !important;
+  }
+  .m4-doc table.m4-tbl th {
+    background: var(--surface-soft) !important;
+    color: var(--ink-head) !important;
+    font-family: var(--font-disp) !important;
+    font-weight: 700 !important;
+    text-align: left !important;
+    padding: 12px 14px !important;
+    border-bottom: 1.5px solid var(--border-strong) !important;
+  }
+  .m4-doc table.m4-tbl td {
+    color: var(--ink) !important;
+    padding: 12px 14px !important;
+    border-bottom: 1px solid var(--border) !important;
+    vertical-align: top !important;
+  }
+  .m4-doc table.m4-tbl tbody tr:last-child td {
+    border-bottom: none !important;
+  }
+  .m4-doc table.m4-tbl td:first-child {
+    font-weight: 800 !important;
+    color: var(--ink-head) !important;
+  }
+
+  .m4-doc .m4-foot {
+    margin-top: 26px !important;
+    padding: 16px 22px !important;
+    background: var(--surface) !important;
+    border-radius: 999px !important;
+    box-shadow: 0 4px 14px rgba(90, 70, 140, 0.06) !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px 16px !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    color: var(--ink-muted) !important;
+  }
+
+  @media (max-width: 720px) {
+    .m4-doc {
+      padding: 20px 14px 36px !important;
+      border-radius: 18px !important;
+    }
+    .m4-doc .m4-head {
+      flex-direction: column !important;
+      text-align: center !important;
+      padding: 26px 20px !important;
+    }
+    .m4-doc .m4-sec {
+      padding: 24px 20px !important;
+      border-radius: 22px !important;
+    }
+    .m4-doc .m4-grid-2 {
+      grid-template-columns: 1fr !important;
+    }
+    .m4-doc .m4-foot {
+      border-radius: 20px !important;
+      justify-content: center !important;
+    }
+  }
+</style>
+
+<div class="m4-doc">
+  <div class="m4-wrap">
+    <div class="m4-head">
+      <div class="m4-head-art" aria-hidden="true">
+        <svg width="118" height="110" viewBox="0 0 118 110" fill="none">
+          <circle cx="59" cy="56" r="36" fill="#FFFFFF" />
+          <circle cx="59" cy="56" r="28" fill="#E6FAF7" />
+          <path
+            d="M59 38V56L72 64"
+            stroke="#156B6B"
+            stroke-width="4.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <rect x="49" y="12" width="20" height="8" rx="4" fill="#FFE07D" />
+          <circle cx="94" cy="26" r="8" fill="#FFB938" />
+          <circle cx="22" cy="84" r="6" fill="#9EE6FF" />
+        </svg>
+      </div>
+      <div class="m4-head-body">
+        <span class="m4-kicker">Modul 4 &middot; Unit 4.2</span>
+        <h1>
+          <i>Behaviors</i> Siap Pakai, <i>Object Group</i>, Audio Web, &amp;
+          <i>Scene Timer</i>
+        </h1>
+        <p class="m4-sub">
+          Menambahkan fitur seret-lepas mouse/layar sentuh, efek animasi halus
+          <i>Tween</i>, kunci tata letak <i>Anchor</i>, audio ramah web, serta
+          hitung mundur dan pemunculan objek acak hanya dalam beberapa langkah.
+        </p>
+      </div>
+    </div>
+
+    <div class="m4-lead">
+      Anda tidak perlu membuat aturan rumit dari nol atau merakit
+      <i>Custom Object / Prefab</i> kustom. Manfaatkan <i>Behaviors</i> siap
+      pakai dan <i>Object Group</i> agar <i>Event Sheet</i> tetap pendek,
+      bersih, dan mudah diperbaiki.
+    </div>
+
+    <section class="m4-sec">
+      <div class="m4-sec-h">
+        <span class="m4-num">01</span>
+        <h2>Pemasangan &amp; Konfigurasi <i>Behaviors</i> Siap Pakai</h2>
+      </div>
+      <p class="m4-p">
+        <i>Behavior</i> adalah kemampuan instan yang bisa ditempelkan ke objek
+        tanpa menyusun rumus rumit. Cara memasangnya selalu mengikuti 3 langkah
+        yang sama:
+      </p>
+      <ol class="m4-list">
+        <li>
+          Pada panel <b>Objects</b> di sebelah kanan, klik dua kali objek
+          sasaran (atau klik ikon titik tiga lalu pilih <b>Edit behaviors</b>).
+        </li>
+        <li>
+          Masuk ke tab <b>Behaviors</b>, lalu klik tombol
+          <b>Add a behavior to the object</b>.
+        </li>
+        <li>
+          Pilih <i>behavior</i> yang diinginkan dari daftar, atur opsinya bila
+          perlu, lalu klik <b>Apply</b>.
+        </li>
+      </ol>
+
+      <div class="m4-grid-2">
+        <div class="m4-card">
+          <span class="m4-card-k">Wajib di EcoSort</span>
+          <h3>1. <i>Draggable</i></h3>
+          <p>
+            Memungkinkan siswa menggeser objek memakai tetikus (<i>mouse</i>)
+            maupun sentuhan jari (<i>touchscreen</i>). Sangat cocok untuk game
+            pilah sampah (<i>EcoSort</i>), mencocokkan benda
+            (<i>drag-and-drop</i>), dan menyusun urutan.
+          </p>
+        </div>
+        <div class="m4-card">
+          <span class="m4-card-k">Animasi Halus</span>
+          <h3>2. <i>Tween</i></h3>
+          <p>
+            Membuat animasi pergerakan, perubahan ukuran, atau pemudaran objek
+            secara luwes tanpa menggambar puluhan <i>frame</i>&mdash;misalnya
+            tombol membal saat muncul atau tong membesar saat jawaban benar.
+          </p>
+        </div>
+        <div class="m4-card">
+          <span class="m4-card-k">Tata Letak Responsif</span>
+          <h3>3. <i>Anchor</i></h3>
+          <p>
+            Mengunci posisi tombol <i>Pause</i>, skor, atau nyawa agar tetap
+            menempel rapi di tepi layar laptop, tablet, maupun HP dengan ukuran
+            resolusi berbeda-beda.
+          </p>
+        </div>
+        <div class="m4-card">
+          <span class="m4-card-k">Opsional Petualangan</span>
+          <h3>4. <i>Platformer / Top-Down</i></h3>
+          <p>
+            Langsung memberi karakter kemampuan lari-lompat atau gerak 4/8 arah
+            bila Anda memilih jalur petualangan pada Proyek Akhir nanti.
+          </p>
+        </div>
+      </div>
+
+      <h3 class="m4-subh">
+        A. Kondisi Terbalik <i>Invert &ldquo;Is being dragged&rdquo;</i>
+      </h3>
+      <p class="m4-p">
+        Di <i>Event Sheet</i>, klik <b>Add condition</b> &rarr; pilih objek Anda
+        &rarr; cari kondisi <b>Is being dragged</b> &rarr; centang kotak
+        <b>Invert condition</b> di bagian bawah hingga muncul ikon panah merah
+        melingkar. Kondisi terbalik ini berarti
+        <b>&ldquo;Ketika objek SEDANG TIDAK ditarik&rdquo;</b> dan sangat
+        berguna untuk dua hal:
+      </p>
+      <ul class="m4-list">
+        <li>
+          <b>Mendeteksi saat objek baru dilepas ke zona target:</b> gabungkan
+          <i>Invert</i> <code>Is being dragged</code> dengan
+          <i>Collision</i> pada zona target untuk mengecek apakah siswa menaruh
+          objek di tempat yang benar.
+        </li>
+        <li>
+          <b>Menjeda gerak jatuh di <i>EcoSort</i>:</b> pasang <i>Invert</i>
+          <code>ItemSampah is being dragged</code> pada baris gerak jatuh agar
+          sampah berhenti jatuh ketika sedang dipegang siswa.
+        </li>
+      </ul>
+
+      <h3 class="m4-subh">
+        B. Contoh Parameter Konkret <i>Tween</i> (Tombol Membal)
+      </h3>
+      <p class="m4-p">
+        Pasang behavior <b>Tween</b> pada objek tombol, lalu di
+        <i>Event Sheet</i> tambahkan aksi <b>Tween Position</b> (<i
+          >Tween X &amp; Y position</i
+        >) dengan isian parameter berikut:
+      </p>
+      <div class="m4-tbl-wrap">
+        <table class="m4-tbl">
+          <thead>
+            <tr>
+              <th>Parameter <i>Tween</i></th>
+              <th>Contoh Isian</th>
+              <th>Fungsi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Tween Identifier</b></td>
+              <td><code>"MunculkanTombol"</code></td>
+              <td>
+                Nama pengenal unik animasi (wajib diapit tanda kutip ganda).
+              </td>
+            </tr>
+            <tr>
+              <td><b>Target X / Target Y</b></td>
+              <td><code>400</code> dan <code>300</code></td>
+              <td>Koordinat tujuan akhir posisi tombol di layar.</td>
+            </tr>
+            <tr>
+              <td><b>Easing</b></td>
+              <td><code>"easeOutBounce"</code></td>
+              <td>
+                Pola perlambatan yang memberi efek membal/memantul halus saat
+                tiba.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Duration</b></td>
+              <td><code>1</code> detik (atau <code>1000</code> ms)</td>
+              <td>
+                Lama animasi berlangsung (sesuaikan dengan label satuan
+                detik/milidetik pada versi GDevelop Anda).
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="m4-callout">
+        <b>Tip Pengaturan <i>Anchor</i> untuk HUD:</b> Pasang behavior
+        <b>Anchor</b> pada tombol <i>Pause</i> di pojok kanan atas, lalu ubah
+        properti <b>Right edge anchor</b> menjadi <b>Window right</b> dan
+        <b>Top edge anchor</b> menjadi <b>Window top</b>. Untuk game
+        petak/puzzle, Anda juga boleh memasang ekstensi resmi berlabel
+        <b>Reviewed</b> seperti <code>Snap to Virtual Grid</code>.
+      </div>
+    </section>
+
+    <section class="m4-sec">
+      <div class="m4-sec-h">
+        <span class="m4-num">02</span>
+        <h2>Meringkas Aturan dengan <i>Object Group</i></h2>
+      </div>
+      <p class="m4-p">
+        Jika game Anda memiliki banyak objek sejenis (misalnya
+        <code>Apel</code>, <code>Pisang</code>, <code>Daun</code>, atau berbagai
+        kartu soal), jangan membuat blok tabrakan satu per satu. Kelompokkan
+        dengan 3 langkah berikut:
+      </p>
+      <ol class="m4-list">
+        <li>
+          Di panel <b>Objects</b>, klik ikon tab <b>Object groups</b> (ikon
+          beberapa kotak bertumpuk).
+        </li>
+        <li>
+          Klik <b>Add a group</b>, lalu beri nama yang jelas (misalnya
+          <code>SemuaSoal</code> atau <code>SampahOrganik</code>).
+        </li>
+        <li>
+          Klik tanda titik tiga pada nama grup tersebut &rarr; pilih
+          <b>Edit group</b> &rarr; centang seluruh objek yang ingin dimasukkan
+          ke dalam grup.
+        </li>
+      </ol>
+      <div class="m4-callout">
+        <b>Keuntungan bagi Guru:</b> Cukup buat <b>1 perintah</b> (misalnya:
+        <i
+          >&ldquo;Jika Karakter/Tong bertabrakan dengan grup
+          <code>SampahOrganik</code>, tambah skor 10&rdquo;</i
+        >)&mdash;aturan langsung berlaku untuk semua anggota grup sekaligus!
+      </div>
+    </section>
+
+    <section class="m4-sec">
+      <div class="m4-sec-h">
+        <span class="m4-num">03</span>
+        <h2>
+          Pengaturan Audio Web Ramah Kelas (BGM, SFX, &amp; <i>Autoplay</i>)
+        </h2>
+      </div>
+      <p class="m4-p">
+        Audio membuat media pembelajaran interaktif terasa hidup sekaligus
+        memberi umpan balik langsung kepada siswa. Pilih aksi pemutaran yang
+        tepat agar game web tetap ringan di perangkat siswa:
+      </p>
+      <div class="m4-tbl-wrap">
+        <table class="m4-tbl">
+          <thead>
+            <tr>
+              <th>Jenis Audio</th>
+              <th>Aksi di GDevelop 5</th>
+              <th>Cara Kerja &amp; Pengaturan Disarankan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>SFX</b> (<i>Sound Effects</i>)</td>
+              <td><code>Play a sound</code></td>
+              <td>
+                Untuk suara singkat 1&ndash;3 detik (klik, jawaban benar,
+                salah). Dimuat penuh ke RAM (<i>fully loaded</i>) agar bunyi
+                keluar instan tanpa jeda (<i>latency</i>). Pasang
+                <b>Loop = No</b>, volume <b>70&ndash;85</b>.
+              </td>
+            </tr>
+            <tr>
+              <td><b>BGM</b> (<i>Background Music</i>)</td>
+              <td><code>Play a music file</code></td>
+              <td>
+                Untuk musik latar panjang. Dialirkan bertahap (<i>streaming</i>)
+                sehingga menghemat memori dan mencegah game macet
+                (<i>freeze</i>). Pasang <b>Loop = Yes</b>, volume pelan
+                <b>25&ndash;35</b> agar siswa nyaman membaca soal.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="m4-list">
+        <li>
+          <b>Wajib <code>Trigger once while true</code>:</b> komputer membaca
+          <i>Event Sheet</i> 60 kali per detik. Tanpa pembatas ini (cari di
+          <i>Add condition &rarr; Advanced</i>), suara tabrakan atau sentuhan
+          tombol akan terpicu 60&times; per detik dan terdengar bising
+          berdengung.
+        </li>
+        <li>
+          <b>Format Audio Ringan untuk Web:</b> gunakan format kompresi
+          <code>.mp3</code> atau <code>.ogg</code>. Hindari format mentah
+          <code>.wav</code> <i>uncompressed</i> untuk audio panjang karena
+          ukuran filenya besar dan membuat game web lambat dibuka.
+        </li>
+        <li>
+          <b>Paket aset EcoSort hanya berisi musik</b> (<code
+            >assets/Audio/Backsound Brainfruits.mp3</code
+          >). Efek suara benar/salah bersifat <b>opsional</b>: pakai bila Anda
+          punya berkas <code>.mp3</code> pendek sendiri. Tanpa efek suara pun,
+          umpan balik tetap jelas lewat tulisan dan animasi.
+        </li>
+      </ul>
+      <div class="m4-callout">
+        <b>Solusi Kendala <i>Browser Autoplay Policy</i>:</b> Semua peramban web
+        modern (Chrome, Edge, Safari, Firefox) melarang suara atau musik diputar
+        otomatis sebelum pemain melakukan klik/sentuhan pertama di layar.
+        <b>Solusi praktisnya:</b> buat layar pembuka dengan tombol <b>Mulai</b>.
+        Di <i>EcoSort</i>, tombol <code>BtnMulai</code> di
+        <code>MenuScene</code> sudah berperan sebagai klik pertama itu: setelah
+        siswa menekannya, musik di <code>GameplayScene</code> langsung berbunyi.
+      </div>
+    </section>
+
+    <section class="m4-sec">
+      <div class="m4-sec-h">
+        <span class="m4-num">04</span>
+        <h2>
+          Logika <i>Scene Timer</i>: Hitung Mundur 1 Detik &amp;
+          <i>Spawn</i> Acak
+        </h2>
+      </div>
+      <p class="m4-p">
+        <b>Scene Timer</b> adalah <i>stopwatch</i> internal bawaan GDevelop
+        untuk mengukur jeda waktu dalam satuan detik. Dua penerapan paling
+        sering dipakai guru adalah hitung mundur waktu dan pemunculan objek acak
+        dari 2 kategori.
+      </p>
+
+      <h3 class="m4-subh">A. Logika Hitung Mundur 1 Detik</h3>
+      <p class="m4-p">
+        Siapkan variabel bertipe <i>Number</i> bernama
+        <code>SisaWaktu</code> (nilai awal <code>60</code>) dan nyalakan timer
+        di awal adegan. Gunakan kondisi <b>Value of a scene timer</b> dengan
+        nama timer diapit tanda kutip ganda (<code>"DetikMain"</code>) dan
+        operator <code>&gt;=</code> (<i>Greater than or equal to</i>)
+        <code>1</code> detik:
+      </p>
+      <pre class="m4-pre">
+// 1. Nyalakan stopwatch saat adegan dibuka
+At the beginning of the scene                | Start (or reset) timer "DetikMain"
+                                             | Start (or reset) timer "SpawnSampah"
+
+// 2. Kurangi SisaWaktu tepat setiap 1 detik
+Value of scene timer "DetikMain" &gt;= 1 sec    | Change number var SisaWaktu: Subtract (-) 1
+                                             | Reset a scene timer "DetikMain"</pre
+      >
+
+      <h3 class="m4-subh">B. Memunculkan Sampah Acak (Apel atau Botol)</h3>
+      <p class="m4-p">
+        Bayangkan guru mengocok koin: hasilnya <b>0</b> atau <b>1</b>. Ekspresi
+        <code>Random(1)</code> melakukan hal yang sama. Hasil kocokan disimpan
+        di <i>Scene Variable</i> <code>AcakKategori</code> (<i>Number</i>, nilai
+        awal <code>0</code>), lalu dua <i>sub-event</i>
+        memilih sampah mana yang dimunculkan (klik kanan Event Utama &rarr;
+        <b>Add sub-event</b>):
+      </p>
+      <pre class="m4-pre">
+// Event Utama: setiap 3 detik, kocok angka 0 atau 1
+Value of scene timer "SpawnSampah" &gt;= 3 sec  | Reset a scene timer "SpawnSampah"
+                                             | AcakKategori = Random(1)
+  |
+  |-- SUB 1: AcakKategori = 0                | Create ItemSampah at
+  |                                          |   X: RandomInRange(180, 1100), Y: -40
+  |                                          | Animation (by name) ItemSampah = "Apel"
+  |                                          | Variabel Jenis dari ItemSampah = "Organik"
+  |
+  `-- SUB 2: AcakKategori = 1                | Create ItemSampah at
+                                             |   X: RandomInRange(180, 1100), Y: -40
+                                             | Animation (by name) ItemSampah = "BotolPlastik"
+                                             | Variabel Jenis dari ItemSampah = "Anorganik"</pre
+      >
+      <div class="m4-callout">
+        <b
+          >Kenapa aksi animasi dan variabel ditulis tepat di bawah
+          <code>Create</code>?</b
+        >
+        Setelah aksi <code>Create</code>, GDevelop otomatis
+        &ldquo;memegang&rdquo; sampah yang baru dibuat. Aksi di bawahnya hanya
+        mengubah sampah baru itu, bukan sampah lain yang sedang jatuh.
+      </div>
+      <p class="m4-p" style="margin-top: 14px !important">
+        <code>RandomInRange(180, 1100)</code> memilih posisi mendatar acak di
+        sepanjang layar 1280 piksel. Untuk pesan umpan balik singkat di
+        <code>TextPetunjuk</code>, tambahkan aksi
+        <code>Wait 2 seconds</code> lalu ubah tulisan
+        <code>TextPetunjuk</code> menjadi <code>""</code>
+        (kosong) agar layar kembali bersih.
+      </p>
+    </section>
+
+    <div class="m4-foot">
+      <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+      <span
+        >Modul 4 &middot; Unit 4.2: Behaviors, Audio Web, &amp; Scene
+        Timer</span
+      >
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .m4-doc ============ -->

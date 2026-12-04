@@ -1,0 +1,149 @@
+>>1. Apa tujuan utama penyusunan dokumen ikhtisar satu halaman (The One-Sheet) pada tahap awal perancangan game edukatif?<<
+( ) Menggantikan seluruh kebutuhan pengujian prototipe sehingga game dapat langsung dipublikasikan tanpa revisi
+(x) Menjaga agar perancang dan seluruh pihak terkait berada pada pemahaman yang sama mengenai prioritas, tujuan belajar, dan inti permainan secara singkat dan informatif
+( ) Mencatat seluruh baris kode pemrograman dan skrip teknis secara terperinci hingga ratusan halaman
+( ) Menyusun daftar anggaran pemasaran komersial tanpa membahas mekanik permainan
+
+>>2. Mengapa Game Design Document (GDD) disebut sebagai dokumen hidup (a living thing) dalam proses pengembangan game?<<
+( ) Karena dokumen tersebut hanya boleh ditulis setelah permainan selesai dipublikasikan ke pengguna
+( ) Karena isi dokumen bersifat mutlak dan dilarang diubah sedikit pun meskipun ditemukan kendala teknis saat pembuatan
+(x) Karena isi di dalamnya bersifat dinamis dan terus diperbarui mengikuti hasil uji coba, perkembangan ide, maupun realitas waktu dan teknologi produksi
+( ) Karena dokumen tersebut secara otomatis dapat menghasilkan aset gambar dan musik tanpa bantuan pengembang
+
+>>3. Saat menyusun draf awal Game Design Document (GDD), apa langkah terbaik apabila terdapat rincian fitur yang belum dapat diputuskan secara pasti?<<
+( ) Menghentikan seluruh proses perancangan sampai semua detail kecil ditemukan jawabannya
+( ) Menghapus bagian tersebut secara permanen agar dokumen terlihat sudah selesai
+(x) Mencantumkan kerangka kasarnya terlebih dahulu atau memberi penanda TBD (To Be Determined) karena kerangka kasar lebih baik daripada membiarkan bagian tersebut kosong
+( ) Menyalin bulat-bulat dokumen desain dari permainan lain yang berbeda topik pembelajarannya
+
+>>4. Manakah urutan tahapan dokumentasi perancangan game yang tepat dimulai dari ikhtisar paling ringkas hingga spesifikasi produksi yang paling rinci?<<
+( ) Full GDD Template - Ten-Pointer - The One-Sheet
+(x) The One-Sheet - Ten-Page Design Document (Ten-Pointer) - Full GDD Template
+( ) Ten-Page Design Document - Full GDD Template - The One-Sheet
+( ) Game Flowchart - The One-Sheet - Elevator Pitch
+
+>>5. Pada dokumen The One-Sheet, apa perbedaan utama antara bagian Game Summary dan bagian Game Outline?<<
+( ) Game Summary berisi daftar pesaing di pasaran, sedangkan Game Outline berisi spesifikasi perangkat keras komputer
+(x) Game Summary merangkum konteks cerita (awal, tengah, akhir) dan tujuan pemain secara singkat, sedangkan Game Outline menguraikan tahapan putaran bermain dan peningkatan tantangan secara lebih terstruktur
+( ) Game Summary hanya membahas efek suara, sedangkan Game Outline hanya membahas warna latar belakang layar
+( ) Game Summary ditulis untuk programmer, sedangkan Game Outline ditulis khusus untuk pemain
+
+>>6. Manakah di bawah ini yang merupakan pengertian paling tepat dari Elevator Pitch dalam dokumen perancangan game?<<
+(x) Satu kalimat ringkas dan padat yang menggambarkan daya tarik utama serta inti pengalaman bermain secara instan
+( ) Diagram alur yang menghubungkan layar pembuka dengan layar hasil akhir permainan
+( ) Daftar seluruh aset gambar dan efek suara yang disimpan di dalam folder proyek
+( ) Petunjuk teknis cara menginstal perangkat lunak pembuat game di komputer lokal
+
+>>7. Ketika mengadaptasi bagian USP (Unique Selling Points) pada The One-Sheet untuk sebuah game edukatif, informasi apa yang paling tepat dicantumkan?<<
+( ) Spesifikasi kartu grafis dan kapasitas memori komputer milik pengembang
+( ) Riwayat hidup lengkap dari seluruh anggota tim pengembang game
+(x) Lima hingga tujuh poin keunggulan utama permainan, seperti integrasi materi secara endogen, simulasi interaktif, serta sistem bantuan dan umpan balik penjelasan konsep
+( ) Daftar seluruh nilai ujian siswa selama satu semester penuh di sekolah
+
+>>8. Mengapa perancang perlu mencantumkan bagian Similar Competitive Products (produk pembanding sejenis) pada dokumen The One-Sheet?<<
+( ) Untuk meniru seluruh gambar dan merek dagang dari game komersial tersebut tanpa izin
+(x) Untuk memberikan acuan konkret mengenai gaya bermain atau mekanik interaksi yang sudah dikenal dan terbukti efektif
+( ) Untuk membatasi agar game edukatif hanya boleh dimainkan oleh pemain profesional
+( ) Untuk menggantikan penulisan tujuan pembelajaran di dalam dokumen rancangan
+
+>>9. Komponen manakah di dalam GDD yang berfungsi memetakan diagram hubungan perpindahan antar-layar mulai dari Title/Start Screen hingga layar Game Over atau layar evaluasi hasil?<<
+( ) Character Metrics
+( ) Weapon Technology Tree
+(x) Game Flowchart
+( ) Audio Track List
+
+>>10. Apa fungsi utama merancang Training Level (tahap tutorial) di dalam spesifikasi level pada dokumen GDD game edukatif?<<
+( ) Memberikan soal ujian paling sulit di awal permainan agar siswa langsung kehabisan kesempatan mencoba
+(x) Memperkenalkan cara kontrol, aturan dasar, dan pola interaksi awal secara aman sebelum siswa menghadapi tantangan materi yang sebenarnya
+( ) Menampilkan daftar nama pembuat game dan lisensi perangkat lunak pihak ketiga
+( ) Menguji batas kemampuan perangkat keras komputer dengan menampilkan ratusan objek sekaligus
+
+>>11. Dalam dokumen GDD, informasi seperti indikator skor atau progres belajar, sisa kesempatan mencoba, penunjuk waktu, serta petunjuk peka konteks yang selalu tampil di layar pemain dirancang pada bagian...<<
+(x) HUD (Heads-Up Display) System
+( ) Attract Mode Description
+( ) Cutscene Storyboard
+( ) Revision History
+
+>>12. Mengapa perancang game edukatif perlu menyiapkan bagian In-Game Text secara khusus di dalam dokumen GDD?<<
+( ) Karena mesin pembuat game tidak dapat menampilkan gambar sama sekali jika tidak ada dokumen teks
+(x) Untuk merancang kejelasan naskah instruksi tutorial, narasi misi atau soal, serta pesan umpan balik penjelasan konsep saat siswa menjawab benar maupun salah
+( ) Untuk mencatat jadwal rapat harian tim pengembang selama proses pembuatan game
+( ) Untuk menyimpan kode lisensi sistem operasi yang digunakan oleh sekolah
+
+>>13. Bagaimana cara kerja prinsip modular "If / Then" pada lembar kerja kejadian (Event Sheet) di GDevelop?<<
+( ) Tindakan (Action) di sisi kanan selalu dijalankan terlebih dahulu sebelum memeriksa kondisi (Condition) di sisi kiri
+(x) Jika kondisi (Condition) di sisi kiri bernilai benar (true), maka tindakan (Action) di sisi kanan akan dijalankan oleh mesin permainan
+( ) Kondisi (Condition) hanya berfungsi sebagai komentar catatan dan tidak memengaruhi jalannya tindakan (Action)
+( ) Pengembang wajib mengetikkan ratusan baris kode bahasa C++ secara manual di dalam kolom kondisi
+
+>>14. Apa yang akan terjadi apabila sebuah blok kejadian (event) pada Event Sheet GDevelop memiliki tindakan (Action), tetapi bagian kondisinya (Condition) dibiarkan kosong?<<
+( ) GDevelop akan menampilkan pesan kesalahan fatal dan menolak menjalankan simulasi permainan
+( ) Tindakan di dalam blok tersebut tidak akan pernah dijalankan sama sekali selama permainan berlangsung
+(x) Tindakan di dalam blok tersebut akan selalu dieksekusi secara terus-menerus pada setiap frame permainan
+( ) Blok kejadian tersebut akan otomatis terhapus saat proyek disimpan
+
+>>15. Apa yang dimaksud dengan prinsip Order of Operations pada proses pembacaan Event Sheet di GDevelop?<<
+( ) Mesin membaca baris kejadian secara acak pada setiap menit permainan
+( ) Mesin hanya membaca baris kejadian paling bawah dan mengabaikan seluruh baris di atasnya
+(x) Mesin membaca dan mengevaluasi baris kejadian secara berurutan dari atas ke bawah (top to bottom) pada setiap frame permainan (misalnya 60 kali per detik pada 60 FPS)
+( ) Mesin hanya mengevaluasi seluruh baris kejadian sebanyak satu kali saja saat aplikasi pertama kali diinstal
+
+>>16. Fitur manakah pada Event Sheet GDevelop yang memungkinkan kita membuat kejadian bertingkat yang hanya akan diperiksa apabila kondisi pada kejadian induk di atasnya telah terpenuhi (bernilai benar)?<<
+(x) Subevents
+( ) Comments
+( ) Start Scene
+( ) Grid Setup
+
+>>17. Saat berada di halaman awal GDevelop pada tab Create, opsi manakah yang dipilih untuk membangun game dari awal sesuai rancangan GDD sendiri tanpa memakai templat siap pakai?<<
+( ) Open recent cloud backup
+( ) Browse asset shop
+(x) New empty project
+( ) Play community games
+
+>>18. Melalui jalur menu manakah pengembang dapat mengubah nama proyek (Project Name), mengatur resolusi layar permainan, serta memilih metode penskalaan layar (scaling) di GDevelop?<<
+( ) Objects Panel lalu pilih Add a new object
+(x) Project Manager lalu pilih Game settings dan klik Properties
+( ) Scene Editor lalu klik ikon Grid di pojok kanan atas
+( ) Properties Panel lalu ubah nilai Z-Order
+
+>>19. Manakah pernyataan berikut yang paling tepat menjelaskan fungsi panel Project Manager di pojok kiri atas antarmuka GDevelop?<<
+( ) Panel khusus untuk menggambar ilustrasi karakter piksel per piksel
+(x) Pusat kendali global untuk mengelola daftar halaman permainan (Scenes), pengaturan proyek (Game Settings), aset (Resources), dan variabel global
+( ) Kanvas tengah untuk menggeser dan memutar posisi objek secara visual di dalam satu level
+( ) Tombol khusus untuk mengekspor permainan langsung ke perangkat konsol
+
+>>20. Secara bawaan (default), GDevelop akan menjalankan Scene paling atas dalam daftar saat permainan dimulai. Opsi apakah yang digunakan pada daftar Scenes di Project Manager untuk menetapkan Scene tertentu sebagai halaman pembuka utama?<<
+( ) Pin to HUD layer
+( ) Add a subevent
+(x) Set as start scene
+( ) Toggle smoothing
+
+>>21. Di dalam menu Resources pada Project Manager, terdapat opsi untuk mengaktifkan atau menonaktifkan fitur smoothing pada aset gambar. Apa fungsi pengaturan tersebut?<<
+( ) Mengatur kecepatan pergerakan karakter saat melompat di dalam level
+(x) Menyesuaikan penghalusan tampilan grafis resolusi tinggi atau menonaktifkannya agar grafis bergaya piksel (pixel art) tetap terlihat tajam
+( ) Mengubah ukuran resolusi layar utama proyek secara otomatis
+( ) Menghapus seluruh variabel global yang tersimpan di dalam proyek
+
+>>22. Area kerja manakah di GDevelop yang berfungsi sebagai panggung visual tempat pengembang memindahkan (move), mengubah ukuran (scale), memutar (rotate) objek secara langsung, serta memanfaatkan bantuan kisi-kisi (grid)?<<
+( ) Event Sheet
+( ) Project Manager
+(x) Scene Editor / Canvas
+( ) Game Settings Properties
+
+>>23. Bagaimana pembagian peran yang tepat antara Objects Panel (di sisi kanan) dan Properties Panel (di sisi kiri) pada antarmuka GDevelop?<<
+( ) Objects Panel digunakan untuk menulis logika kondisi-aksi, sedangkan Properties Panel digunakan untuk menguji permainan
+(x) Objects Panel digunakan untuk membuat dan mengelola seluruh jenis objek permainan, sedangkan Properties Panel digunakan untuk memodifikasi parameter detail dari instans objek yang sedang dipilih di kanvas
+( ) Objects Panel hanya menyimpan berkas musik, sedangkan Properties Panel hanya menyimpan berkas gambar latar
+( ) Kedua panel tersebut memiliki fungsi yang sama persis dan hanya berbeda posisi di layar
+
+>>24. Seorang guru ingin menempatkan teks skor dan panel petunjuk misi agar selalu berada di lapisan paling depan dan tidak ikut bergeser saat kamera permainan bergerak. Pengaturan apakah pada Properties Panel yang digunakan untuk mengatur lapisan kerja dan urutan tumpukan depan-belakang objek tersebut?<<
+( ) Opacity dan Starting Animation
+( ) Scaling dan Rendering Method
+(x) Layer dan Z-Order
+( ) Repeat dan For Each Object
+
+>>25. Apa fungsi utama dari tombol Preview yang terletak pada bilah alat (toolbar) bagian atas editor GDevelop?<<
+( ) Menghapus seluruh instans objek yang berada di luar batas kanvas permainan
+(x) Menjalankan simulasi permainan secara langsung kapan saja untuk menguji tata letak, pergerakan, dan respons logika events tanpa jeda
+( ) Mengunggah berkas proyek secara permanen ke toko aplikasi berbayar
+( ) Mengunci proyek agar tidak dapat diedit lagi oleh pengembang

@@ -1,0 +1,514 @@
+<!-- ============================================================= -->
+<!-- MATERI UNIT 5.3: PRAKTIKUM FINALISASI & PUBLIKASI ECOSORT 2D -->
+<!-- Versi 4 Unit Ramah Non-IT - Modul 5.                          -->
+<!-- Font px !important, murni ASCII + entitas HTML, tanpa script. -->
+<!-- ============================================================= -->
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap");
+
+  .m5-doc {
+    --bg-a: #e5dcff;
+    --bg-b: #d2edf4;
+    --bg-c: #ffe4d4;
+    --bg-d: #d4f3e2;
+    --surface: rgba(255, 255, 255, 0.95);
+    --surface-soft: #f6f2fd;
+    --ink: #3d3d3d;
+    --ink-head: #4b3f9e;
+    --ink-soft: #4b485a;
+    --ink-muted: #716a84;
+    --accent-dark: #5a4fa3;
+    --accent-soft: #eee8fa;
+    --hero-1: #2b8445;
+    --hero-2: #246f3a;
+    --tip-bg: #fff6e5;
+    --tip-bd: #ffe2ae;
+    --border: #e9e3f8;
+    --border-strong: #d8cef0;
+    --font-disp: "Fredoka", "Nunito", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-mono:
+      "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+    background: linear-gradient(
+      135deg,
+      var(--bg-a) 0%,
+      var(--bg-b) 35%,
+      var(--bg-c) 70%,
+      var(--bg-d) 100%
+    ) !important;
+    color: var(--ink) !important;
+    font-family: var(--font-body) !important;
+    font-size: 16px !important;
+    line-height: 1.74 !important;
+    font-weight: 600 !important;
+    font-style: normal !important;
+    text-transform: none !important;
+    text-align: left !important;
+    padding: 34px 20px 52px !important;
+    margin: 0 auto !important;
+    border-radius: 24px !important;
+    box-sizing: border-box !important;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  .m5-doc * {
+    box-sizing: border-box !important;
+  }
+  .m5-doc .m5-wrap {
+    max-width: 780px !important;
+    margin: 0 auto !important;
+  }
+  .m5-doc p,
+  .m5-doc h1,
+  .m5-doc h2,
+  .m5-doc h3 {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-style: normal !important;
+    text-transform: none !important;
+  }
+  .m5-doc b,
+  .m5-doc strong {
+    font-weight: 800 !important;
+    color: #2d2d2d !important;
+    font-size: inherit !important;
+  }
+  .m5-doc i,
+  .m5-doc em {
+    font-style: italic !important;
+    font-weight: inherit !important;
+    font-size: inherit !important;
+  }
+  .m5-doc code {
+    font-family: var(--font-mono) !important;
+    font-size: 13px !important;
+    background: var(--accent-soft) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 7px !important;
+    padding: 1px 6px !important;
+    color: var(--ink-head) !important;
+    font-weight: 700 !important;
+  }
+
+  .m5-doc .m5-head {
+    display: flex !important;
+    align-items: center !important;
+    gap: 26px !important;
+    background: linear-gradient(
+      135deg,
+      var(--hero-1),
+      var(--hero-2)
+    ) !important;
+    color: #ffffff !important;
+    border-radius: 28px !important;
+    padding: 30px 34px !important;
+    box-shadow: 0 10px 28px rgba(36, 111, 58, 0.25) !important;
+  }
+  .m5-doc .m5-head-art {
+    flex: none !important;
+    width: 120px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .m5-doc .m5-head-body {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+  .m5-doc .m5-kicker {
+    display: inline-block !important;
+    background: rgba(255, 255, 255, 0.94) !important;
+    color: var(--hero-2) !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    padding: 4px 14px !important;
+    border-radius: 999px !important;
+    margin-bottom: 12px !important;
+  }
+  .m5-doc .m5-head h1 {
+    font-family: var(--font-disp) !important;
+    font-size: 29px !important;
+    line-height: 1.18 !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+  }
+  .m5-doc .m5-sub {
+    font-size: 15.5px !important;
+    line-height: 1.62 !important;
+    font-weight: 700 !important;
+    color: rgba(255, 255, 255, 0.94) !important;
+    margin-top: 10px !important;
+  }
+  .m5-doc .m5-head code {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border-color: rgba(255, 255, 255, 0.42) !important;
+    color: #ffffff !important;
+  }
+
+  .m5-doc .m5-sec {
+    margin-top: 24px !important;
+    background: var(--surface) !important;
+    border-radius: 28px !important;
+    padding: 30px 32px !important;
+    box-shadow: 0 6px 24px rgba(90, 70, 140, 0.08) !important;
+  }
+  .m5-doc .m5-sec-h {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding-bottom: 14px !important;
+    border-bottom: 1.5px dashed rgba(90, 70, 140, 0.18) !important;
+    margin-bottom: 20px !important;
+  }
+  .m5-doc .m5-num {
+    font-size: 12.5px !important;
+    font-weight: 900 !important;
+    color: var(--accent-dark) !important;
+    background: var(--accent-soft) !important;
+    padding: 4px 12px !important;
+    border-radius: 999px !important;
+    flex: none !important;
+  }
+  .m5-doc .m5-sec-h h2 {
+    font-family: var(--font-disp) !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+  }
+  .m5-doc .m5-p {
+    font-size: 16px !important;
+    line-height: 1.75 !important;
+    color: var(--ink) !important;
+  }
+
+  .m5-doc ol.m5-list,
+  .m5-doc ul.m5-list {
+    margin: 14px 0 0 !important;
+    padding: 0 0 0 22px !important;
+  }
+  .m5-doc ol.m5-list {
+    list-style: decimal !important;
+  }
+  .m5-doc ul.m5-list {
+    list-style: disc !important;
+  }
+  .m5-doc ol.m5-list li,
+  .m5-doc ul.m5-list li {
+    font-size: 15.5px !important;
+    line-height: 1.74 !important;
+    margin: 10px 0 !important;
+  }
+
+  .m5-doc .m5-callout {
+    margin-top: 18px !important;
+    padding: 18px 22px !important;
+    background: var(--tip-bg) !important;
+    box-shadow: inset 0 0 0 1.5px var(--tip-bd) !important;
+    border-radius: 20px !important;
+    font-size: 15px !important;
+    line-height: 1.72 !important;
+    color: #5c4626 !important;
+  }
+  .m5-doc .m5-callout b {
+    color: #5c3500 !important;
+  }
+
+  .m5-doc .m5-lead {
+    margin-top: 20px !important;
+    padding: 20px 26px !important;
+    background: var(--surface) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 6px 20px rgba(90, 70, 140, 0.07) !important;
+    font-size: 15.5px !important;
+    line-height: 1.75 !important;
+  }
+  .m5-doc .m5-tbl-wrap {
+    margin-top: 18px !important;
+    overflow-x: auto !important;
+    border: 1.5px solid var(--border) !important;
+    border-radius: 18px !important;
+  }
+  .m5-doc table.m5-tbl {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    background: #ffffff !important;
+    font-size: 14px !important;
+    line-height: 1.66 !important;
+  }
+  .m5-doc table.m5-tbl th {
+    background: var(--surface-soft) !important;
+    color: var(--ink-head) !important;
+    font-family: var(--font-disp) !important;
+    font-weight: 700 !important;
+    text-align: left !important;
+    padding: 12px 14px !important;
+    border-bottom: 1.5px solid var(--border-strong) !important;
+  }
+  .m5-doc table.m5-tbl td {
+    color: var(--ink) !important;
+    padding: 12px 14px !important;
+    border-bottom: 1px solid var(--border) !important;
+    vertical-align: top !important;
+  }
+  .m5-doc table.m5-tbl tbody tr:last-child td {
+    border-bottom: none !important;
+  }
+  .m5-doc table.m5-tbl td:first-child {
+    font-weight: 800 !important;
+    color: var(--ink-head) !important;
+  }
+
+  .m5-doc .m5-foot {
+    margin-top: 26px !important;
+    padding: 16px 22px !important;
+    background: var(--surface) !important;
+    border-radius: 999px !important;
+    box-shadow: 0 4px 14px rgba(90, 70, 140, 0.06) !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px 16px !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    color: var(--ink-muted) !important;
+  }
+
+  @media (max-width: 720px) {
+    .m5-doc {
+      padding: 20px 14px 36px !important;
+      border-radius: 18px !important;
+    }
+    .m5-doc .m5-head {
+      flex-direction: column !important;
+      text-align: center !important;
+      padding: 26px 20px !important;
+    }
+    .m5-doc .m5-sec {
+      padding: 24px 20px !important;
+      border-radius: 22px !important;
+    }
+    .m5-doc .m5-foot {
+      border-radius: 20px !important;
+      justify-content: center !important;
+    }
+  }
+</style>
+
+<div class="m5-doc">
+  <div class="m5-wrap">
+    <div class="m5-head">
+      <div class="m5-head-art" aria-hidden="true">
+        <svg width="114" height="106" viewBox="0 0 114 106" fill="none">
+          <rect x="18" y="20" width="78" height="62" rx="16" fill="#FFFFFF" />
+          <path
+            d="M57 34V62M45 46L57 34L69 46"
+            stroke="#2B8445"
+            stroke-width="5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <rect x="34" y="68" width="46" height="6" rx="3" fill="#7DE89D" />
+        </svg>
+      </div>
+      <div class="m5-head-body">
+        <span class="m5-kicker"
+          >Modul 5 &middot; Unit 5.3 &middot; Hands-On Lab</span
+        >
+        <h1>
+          Praktikum Finalisasi &amp; Publikasi <i>EcoSort 2D</i> ke GD.games
+        </h1>
+        <p class="m5-sub">
+          Empat langkah merilis <code>EcoSort2D</code> menjadi tautan web aktif,
+          lalu mengadaptasinya ke mata pelajaran Anda.
+        </p>
+      </div>
+    </div>
+
+    <div class="m5-lead">
+      Empat langkah, satu tautan. Praktikum ini menyelesaikan proyek
+      <code>EcoSort2D</code> hasil Modul 4: diuji, diberi identitas,
+      diterbitkan, lalu (bila memilih Jalur A Proyek Akhir) diadaptasi ke mata
+      pelajaran Anda. Panduan menyusun lembar evaluasi kelas ada di halaman
+      Proyek Akhir.
+    </div>
+
+    <section class="m5-sec">
+      <div class="m5-sec-h">
+        <span class="m5-num">01</span>
+        <h2>Langkah 1 &mdash; Uji Main 3 Menit &amp; Perbaikan Cepat</h2>
+      </div>
+      <ol class="m5-list">
+        <li>
+          Buka proyek <code>EcoSort2D</code> hasil Modul 4 dan pastikan
+          <code>MenuScene</code> adalah <i>start scene</i>.
+        </li>
+        <li>
+          Tekan <b>Preview</b>, mainkan dari <code>MenuScene</code> &rarr;
+          <code>GameplayScene</code> &rarr; <code>GameOverScene</code> &rarr;
+          klik <b>Main Lagi</b>. Lebih baik lagi: minta satu rekan mencobanya
+          (Unit 5.1).
+        </li>
+        <li>
+          Bila terlalu cepat atau lambat, ubah sedikit demi sedikit: gaya jatuh
+          <code>Y 60</code> (Grup 2) atau jeda timer <code>"SpawnSampah"</code>
+          <code>3</code> detik (Grup Waktu &amp; Kemunculan).
+        </li>
+        <li>
+          Catat 2&ndash;3 perbaikan yang Anda lakukan; catatan ini dipakai di
+          lembar evaluasi Proyek Akhir.
+        </li>
+      </ol>
+    </section>
+
+    <section class="m5-sec">
+      <div class="m5-sec-h">
+        <span class="m5-num">02</span>
+        <h2>Langkah 2 &mdash; Lengkapi Identitas Game</h2>
+      </div>
+      <ol class="m5-list">
+        <li>
+          Buka <b>Project Manager &rarr; Game settings &rarr; Properties</b>.
+        </li>
+        <li>
+          Isi <b>Game name</b> (misalnya <code>EcoSort: Pilah Sampah</code>) dan
+          <b>Author name</b>, lalu pilih <b>Device orientation</b>:
+          <b>Landscape</b>.
+        </li>
+        <li>
+          Buka <b>Icons and thumbnail</b> &rarr;
+          <b>Generate Icons from a file</b> &rarr; pilih gambar PNG persegi
+          &rarr; <b>Apply</b>. Tidak punya logo? Pakai saja gambar
+          <code>trash_apple.png</code> dari paket aset.
+        </li>
+      </ol>
+    </section>
+
+    <section class="m5-sec">
+      <div class="m5-sec-h">
+        <span class="m5-num">03</span>
+        <h2>Langkah 3 &mdash; Terbitkan ke gd.games &amp; Uji di Ponsel</h2>
+      </div>
+      <ol class="m5-list">
+        <li>
+          Pastikan Anda sudah masuk ke akun GDevelop (Unit 5.2 bagian 01).
+        </li>
+        <li>
+          Klik <b>Share</b> &rarr; <b>gd.games</b> &rarr; <b>Publish game</b>,
+          lalu tunggu sampai tautan muncul.
+        </li>
+        <li>
+          Salin tautan <code>https://gd.games/...</code>, lalu buka di browser
+          laptop <b>dan</b> ponsel. Cek: sampah bisa diseret dengan jari, musik
+          berbunyi setelah tombol <b>Mulai</b>, dan tulisan terbaca.
+        </li>
+        <li>
+          Ada yang perlu diperbaiki? Perbaiki di GDevelop, lalu
+          <b>Share &rarr; gd.games &rarr; Publish new version</b> dengan
+          <b>Update game page</b> menyala. Tautannya tetap sama.
+        </li>
+      </ol>
+    </section>
+
+    <section class="m5-sec">
+      <div class="m5-sec-h">
+        <span class="m5-num">04</span>
+        <h2>
+          Langkah 4 &mdash; Adaptasi <i>EcoSort</i> ke Mata Pelajaran Anda
+          (Jalur A)
+        </h2>
+      </div>
+      <p class="m5-p">
+        Simpan salinan proyek lebih dulu: <b>File &rarr; Save as</b> dengan nama
+        baru (misalnya <code>PilahHewan</code>), sehingga <code>EcoSort2D</code>
+        asli tetap aman. Lalu ganti bagian-bagian berikut. Logika permainan
+        tidak perlu dibangun ulang:
+      </p>
+      <div class="m5-tbl-wrap">
+        <table class="m5-tbl">
+          <thead>
+            <tr>
+              <th>Yang Diganti</th>
+              <th>Letaknya</th>
+              <th>Contoh (Herbivora vs. Karnivora)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Judul</td>
+              <td>
+                <code>TextJudul</code> di <code>MenuScene</code> dan
+                <b>Game name</b> di Properties
+              </td>
+              <td>&ldquo;Pilah Hewan: Pemakan Apa?&rdquo;</td>
+            </tr>
+            <tr>
+              <td>Latar</td>
+              <td>Gambar objek <code>LatarTaman</code></td>
+              <td>Gambar padang rumput</td>
+            </tr>
+            <tr>
+              <td>Dua zona target</td>
+              <td>
+                Gambar animasi <code>TongOrganik</code> dan
+                <code>TongAnorganik</code> (<code>Idle</code> &amp;
+                <code>Terbuka</code>)
+              </td>
+              <td>
+                Kandang &ldquo;Herbivora&rdquo; dan &ldquo;Karnivora&rdquo;
+              </td>
+            </tr>
+            <tr>
+              <td>Benda yang dipilah</td>
+              <td>Tambah animasi baru pada <code>ItemSampah</code></td>
+              <td>Animasi <code>Sapi</code> dan <code>Harimau</code></td>
+            </tr>
+            <tr>
+              <td>Kemunculan acak</td>
+              <td>
+                Dua <i>sub-event</i> di Grup
+                <code>Waktu &amp; Kemunculan</code>: nama animasi dan nilai
+                <code>Jenis</code>
+              </td>
+              <td>
+                <code>"Sapi"</code> + <code>Jenis = "Herbivora"</code>;
+                <code>"Harimau"</code> + <code>Jenis = "Karnivora"</code>
+              </td>
+            </tr>
+            <tr>
+              <td>Penilaian</td>
+              <td>
+                <code>LogikaPemilahanEcoSort</code>: nilai <code>Jenis</code> di
+                SUB 1/SUB 2 dan tulisan koreksi
+              </td>
+              <td>
+                &ldquo;Harimau makan daging. Coba kandang Karnivora!&rdquo;
+              </td>
+            </tr>
+            <tr>
+              <td>Petunjuk &amp; kuis refleksi</td>
+              <td>
+                <code>TextPetunjuk</code> (Grup 1) dan objek kuis di
+                <code>GameOverScene</code>
+              </td>
+              <td>&ldquo;Kambing termasuk hewan apa?&rdquo;</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="m5-callout">
+        <b>Nama objek tidak perlu diganti.</b> Siswa hanya melihat gambar dan
+        tulisan, bukan nama objek seperti <code>TongOrganik</code>. Membiarkan
+        namanya tetap membuat semua aturan lama langsung bekerja. Setelah
+        selesai, ulangi Langkah 1&ndash;3 untuk proyek baru ini, lalu lanjutkan
+        ke halaman <b>Proyek Akhir</b>.
+      </div>
+    </section>
+
+    <div class="m5-foot">
+      <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+      <span>Modul 5 &middot; Unit 5.3: Finalisasi &amp; Publikasi</span>
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .m5-doc ============ -->

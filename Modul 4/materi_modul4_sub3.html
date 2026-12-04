@@ -1,0 +1,810 @@
+<!-- ============================================================= -->
+<!-- MATERI UNIT 4.3: KUIS EDUKATIF, NYAWA, GAME OVER, & 3 SCENE   -->
+<!-- Versi 4 Unit Ramah Non-IT - Modul 4 (EcoSort 2D).             -->
+<!-- Font px !important, murni ASCII + entitas HTML, tanpa script. -->
+<!-- ============================================================= -->
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap");
+
+  .m4-doc {
+    --bg-a: #e5dcff;
+    --bg-b: #d2edf4;
+    --bg-c: #ffe4d4;
+    --bg-d: #d4f3e2;
+    --surface: rgba(255, 255, 255, 0.95);
+    --surface-soft: #f6f2fd;
+    --ink: #3d3d3d;
+    --ink-head: #4b3f9e;
+    --ink-soft: #4b485a;
+    --ink-muted: #716a84;
+    --accent-dark: #5a4fa3;
+    --accent-soft: #eee8fa;
+    --hero-1: #c85a6b;
+    --hero-2: #a64253;
+    --tip-bg: #fff6e5;
+    --tip-bd: #ffe2ae;
+    --border: #e9e3f8;
+    --border-strong: #d8cef0;
+    --font-disp: "Fredoka", "Nunito", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-mono:
+      "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+    background: linear-gradient(
+      135deg,
+      var(--bg-a) 0%,
+      var(--bg-b) 35%,
+      var(--bg-c) 70%,
+      var(--bg-d) 100%
+    ) !important;
+    color: var(--ink) !important;
+    font-family: var(--font-body) !important;
+    font-size: 16px !important;
+    line-height: 1.74 !important;
+    font-weight: 600 !important;
+    font-style: normal !important;
+    text-transform: none !important;
+    text-align: left !important;
+    padding: 34px 20px 52px !important;
+    margin: 0 auto !important;
+    border-radius: 24px !important;
+    box-sizing: border-box !important;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  .m4-doc * {
+    box-sizing: border-box !important;
+  }
+  .m4-doc .m4-wrap {
+    max-width: 780px !important;
+    margin: 0 auto !important;
+  }
+  .m4-doc p,
+  .m4-doc h1,
+  .m4-doc h2,
+  .m4-doc h3 {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-style: normal !important;
+    text-transform: none !important;
+  }
+  .m4-doc b,
+  .m4-doc strong {
+    font-weight: 800 !important;
+    color: #2d2d2d !important;
+    font-size: inherit !important;
+  }
+  .m4-doc i,
+  .m4-doc em {
+    font-style: italic !important;
+    font-weight: inherit !important;
+    font-size: inherit !important;
+  }
+  .m4-doc code {
+    font-family: var(--font-mono) !important;
+    font-size: 13px !important;
+    background: var(--accent-soft) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 7px !important;
+    padding: 1px 6px !important;
+    color: var(--ink-head) !important;
+    font-weight: 700 !important;
+  }
+
+  .m4-doc .m4-head {
+    display: flex !important;
+    align-items: center !important;
+    gap: 26px !important;
+    background: linear-gradient(
+      135deg,
+      var(--hero-1),
+      var(--hero-2)
+    ) !important;
+    color: #ffffff !important;
+    border-radius: 28px !important;
+    padding: 30px 34px !important;
+    box-shadow: 0 10px 28px rgba(166, 66, 83, 0.25) !important;
+  }
+  .m4-doc .m4-head-art {
+    flex: none !important;
+    width: 124px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .m4-doc .m4-head-body {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+  .m4-doc .m4-kicker {
+    display: inline-block !important;
+    background: rgba(255, 255, 255, 0.94) !important;
+    color: var(--hero-2) !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    padding: 4px 14px !important;
+    border-radius: 999px !important;
+    margin-bottom: 12px !important;
+  }
+  .m4-doc .m4-head h1 {
+    font-family: var(--font-disp) !important;
+    font-size: 29px !important;
+    line-height: 1.18 !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+  }
+  .m4-doc .m4-sub {
+    font-size: 15.5px !important;
+    line-height: 1.62 !important;
+    font-weight: 700 !important;
+    color: rgba(255, 255, 255, 0.94) !important;
+    margin-top: 10px !important;
+  }
+  .m4-doc .m4-head b {
+    color: #ffe8b8 !important;
+  }
+  .m4-doc .m4-head code {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border-color: rgba(255, 255, 255, 0.42) !important;
+    color: #ffffff !important;
+  }
+
+  .m4-doc .m4-lead {
+    margin-top: 20px !important;
+    padding: 20px 26px !important;
+    background: var(--surface) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 6px 20px rgba(90, 70, 140, 0.07) !important;
+    font-size: 15.5px !important;
+    line-height: 1.75 !important;
+  }
+  .m4-doc .m4-sec {
+    margin-top: 24px !important;
+    background: var(--surface) !important;
+    border-radius: 28px !important;
+    padding: 30px 32px !important;
+    box-shadow: 0 6px 24px rgba(90, 70, 140, 0.08) !important;
+  }
+  .m4-doc .m4-sec-h {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding-bottom: 14px !important;
+    border-bottom: 1.5px dashed rgba(90, 70, 140, 0.18) !important;
+    margin-bottom: 20px !important;
+  }
+  .m4-doc .m4-num {
+    font-size: 12.5px !important;
+    font-weight: 900 !important;
+    color: var(--accent-dark) !important;
+    background: var(--accent-soft) !important;
+    padding: 4px 12px !important;
+    border-radius: 999px !important;
+    flex: none !important;
+  }
+  .m4-doc .m4-sec-h h2 {
+    font-family: var(--font-disp) !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+  }
+  .m4-doc .m4-p {
+    font-size: 16px !important;
+    line-height: 1.75 !important;
+    color: var(--ink) !important;
+  }
+  .m4-doc .m4-p + .m4-p {
+    margin-top: 14px !important;
+  }
+
+  .m4-doc .m4-grid-2 {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 14px !important;
+    margin-top: 18px !important;
+  }
+  .m4-doc .m4-card {
+    background: var(--surface-soft) !important;
+    border-radius: 20px !important;
+    padding: 18px 20px !important;
+  }
+  .m4-doc .m4-card-k {
+    display: inline-block !important;
+    font-size: 11.5px !important;
+    font-weight: 900 !important;
+    color: var(--accent-dark) !important;
+    background: var(--accent-soft) !important;
+    padding: 3px 10px !important;
+    border-radius: 999px !important;
+    margin-bottom: 8px !important;
+  }
+  .m4-doc .m4-card h3 {
+    font-family: var(--font-disp) !important;
+    font-size: 16.5px !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+    margin-bottom: 6px !important;
+  }
+  .m4-doc .m4-card p {
+    font-size: 14.5px !important;
+    line-height: 1.66 !important;
+    color: var(--ink-soft) !important;
+  }
+  .m4-doc .m4-card ul.m4-steps,
+  .m4-doc .m4-card ol.m4-steps {
+    margin: 8px 0 0 !important;
+    padding: 0 0 0 18px !important;
+  }
+  .m4-doc .m4-card ul.m4-steps {
+    list-style: disc !important;
+  }
+  .m4-doc .m4-card ol.m4-steps {
+    list-style: decimal !important;
+  }
+  .m4-doc .m4-card ul.m4-steps li,
+  .m4-doc .m4-card ol.m4-steps li {
+    font-size: 14px !important;
+    line-height: 1.64 !important;
+    color: var(--ink-soft) !important;
+    margin: 6px 0 !important;
+  }
+  .m4-doc .m4-subh {
+    font-family: var(--font-disp) !important;
+    font-size: 17.5px !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+    margin: 20px 0 8px !important;
+  }
+
+  .m4-doc ul.m4-list,
+  .m4-doc ol.m4-list {
+    margin: 14px 0 0 !important;
+    padding: 0 0 0 22px !important;
+  }
+  .m4-doc ul.m4-list {
+    list-style: disc !important;
+  }
+  .m4-doc ol.m4-list {
+    list-style: decimal !important;
+  }
+  .m4-doc ul.m4-list li,
+  .m4-doc ol.m4-list li {
+    font-size: 15.5px !important;
+    line-height: 1.74 !important;
+    margin: 10px 0 !important;
+  }
+
+  .m4-doc .m4-callout {
+    margin-top: 18px !important;
+    padding: 18px 22px !important;
+    background: var(--tip-bg) !important;
+    box-shadow: inset 0 0 0 1.5px var(--tip-bd) !important;
+    border-radius: 20px !important;
+    font-size: 15px !important;
+    line-height: 1.72 !important;
+    color: #5c4626 !important;
+  }
+  .m4-doc .m4-callout b {
+    color: #5c3500 !important;
+  }
+  .m4-doc .m4-callout code {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border-color: var(--tip-bd) !important;
+    color: #5c3500 !important;
+  }
+
+  .m4-doc .m4-pre {
+    margin: 16px 0 0 !important;
+    padding: 16px 18px !important;
+    background: var(--surface-soft) !important;
+    border: 1.5px dashed rgba(124, 107, 191, 0.34) !important;
+    border-radius: 18px !important;
+    font-family: var(--font-mono) !important;
+    font-size: 12.5px !important;
+    line-height: 1.6 !important;
+    color: #2d2a3e !important;
+    overflow-x: auto !important;
+    white-space: pre !important;
+  }
+
+  .m4-doc .m4-tbl-wrap {
+    margin-top: 18px !important;
+    overflow-x: auto !important;
+    border: 1.5px solid var(--border) !important;
+    border-radius: 18px !important;
+  }
+  .m4-doc table.m4-tbl {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    background: #ffffff !important;
+    font-size: 13.8px !important;
+    line-height: 1.64 !important;
+  }
+  .m4-doc table.m4-tbl th {
+    background: var(--surface-soft) !important;
+    color: var(--ink-head) !important;
+    font-family: var(--font-disp) !important;
+    font-weight: 700 !important;
+    text-align: left !important;
+    padding: 12px 13px !important;
+    border-bottom: 1.5px solid var(--border-strong) !important;
+  }
+  .m4-doc table.m4-tbl td {
+    color: var(--ink) !important;
+    padding: 12px 13px !important;
+    border-bottom: 1px solid var(--border) !important;
+    vertical-align: top !important;
+  }
+  .m4-doc table.m4-tbl tbody tr:last-child td {
+    border-bottom: none !important;
+  }
+  .m4-doc table.m4-tbl td:first-child {
+    font-weight: 800 !important;
+    color: var(--ink-head) !important;
+    text-align: center !important;
+  }
+
+  .m4-doc .m4-foot {
+    margin-top: 26px !important;
+    padding: 16px 22px !important;
+    background: var(--surface) !important;
+    border-radius: 999px !important;
+    box-shadow: 0 4px 14px rgba(90, 70, 140, 0.06) !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px 16px !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    color: var(--ink-muted) !important;
+  }
+
+  @media (max-width: 720px) {
+    .m4-doc {
+      padding: 20px 14px 36px !important;
+      border-radius: 18px !important;
+    }
+    .m4-doc .m4-head {
+      flex-direction: column !important;
+      text-align: center !important;
+      padding: 26px 20px !important;
+    }
+    .m4-doc .m4-sec {
+      padding: 24px 20px !important;
+      border-radius: 22px !important;
+    }
+    .m4-doc .m4-grid-2 {
+      grid-template-columns: 1fr !important;
+    }
+    .m4-doc .m4-foot {
+      border-radius: 20px !important;
+      justify-content: center !important;
+    }
+  }
+</style>
+
+<div class="m4-doc">
+  <div class="m4-wrap">
+    <div class="m4-head">
+      <div class="m4-head-art" aria-hidden="true">
+        <svg width="118" height="110" viewBox="0 0 118 110" fill="none">
+          <rect x="14" y="20" width="90" height="70" rx="16" fill="#FFFFFF" />
+          <rect x="24" y="30" width="70" height="14" rx="7" fill="#FFE4EA" />
+          <rect x="30" y="34" width="46" height="6" rx="3" fill="#C85A6B" />
+          <rect x="24" y="52" width="32" height="26" rx="10" fill="#D4F3E2" />
+          <path
+            d="M34 65L39 70L47 60"
+            stroke="#2B8445"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <rect x="62" y="52" width="32" height="26" rx="10" fill="#EEE8FA" />
+          <circle cx="78" cy="65" r="6" fill="#6E4FB8" />
+        </svg>
+      </div>
+      <div class="m4-head-body">
+        <span class="m4-kicker">Modul 4 &middot; Unit 4.3</span>
+        <h1>
+          Konstruksi Kuis Edukatif, Nyawa, <i>Game Over</i>, &amp; Alur 3
+          <i>Scene</i>
+        </h1>
+        <p class="m4-sub">
+          Panduan praktis merakit kuis pilihan ganda berurutan, kuis isian
+          singkat bebas huruf kapital &amp; spasi, kondisi <i>Game Over</i>,
+          tombol <b>Main Lagi</b> ber-reset otomatis, serta tabel
+          <i>troubleshooting</i> pemula untuk guru.
+        </p>
+      </div>
+    </div>
+
+    <div class="m4-lead">
+      Mengapa Alur 3 Layar Penting? Siswa butuh awal yang jelas
+      (<code>MenuScene</code>), sesi bermain atau kuis yang fokus
+      (<code>GameplayScene</code>), serta layar penutup yang memberi umpan balik
+      skor akhir dan penguatan konsep (<code>GameOverScene</code>).
+    </div>
+
+    <section class="m4-sec">
+      <div class="m4-sec-h">
+        <span class="m4-num">01</span>
+        <h2>Kuis Pilihan Ganda Berurutan dalam Satu <i>Scene</i></h2>
+      </div>
+      <p class="m4-p">
+        Kuis berbasis tombol paling ramah untuk ponsel maupun laptop karena
+        siswa tidak perlu mengetik. Semua soal memakai
+        <b>satu layar yang sama</b>: tulisan soal dan tombol berganti mengikuti
+        nomor soal. Contoh di bawah memakai tema <i>EcoSort</i> sehingga bisa
+        langsung Anda pakai sebagai kuis penguatan setelah bermain.
+      </p>
+      <div class="m4-callout">
+        <b>Mulai kecil:</b> buat 2 soal dulu sampai berjalan, baru tambah soal
+        ke-3 dan seterusnya. Setiap soal butuh 1 baris tampilan + 1 baris per
+        tombol jawaban, jadi 2&ndash;3 soal sudah cukup untuk latihan.
+      </div>
+
+      <h3 class="m4-subh">A. Persiapan Objek &amp; Variabel</h3>
+      <div class="m4-grid-2">
+        <div class="m4-card">
+          <span class="m4-card-k">Objek di Layar</span>
+          <h3>Antarmuka Kuis</h3>
+          <ul class="m4-steps">
+            <li><b>Teks soal:</b> objek <i>Text</i> <code>TeksSoal</code>.</li>
+            <li>
+              <b>Tombol jawaban:</b> <code>TombolA</code>, <code>TombolB</code>,
+              <code>TombolC</code> (objek <i>Text</i> berukuran besar, atau
+              <i>Panel Sprite</i> + <i>Text</i> seperti <code>BtnMulai</code> di
+              Modul 2).
+            </li>
+            <li>
+              <b>Umpan balik:</b> objek <i>Text</i>
+              <code>TextUmpanBalik</code> (awalnya kosong).
+            </li>
+          </ul>
+        </div>
+        <div class="m4-card">
+          <span class="m4-card-k">Scene Variable</span>
+          <h3>3 Variabel Pengendali Kuis</h3>
+          <ul class="m4-steps">
+            <li>
+              <code>NomorSoal</code> (<b>Number</b>, awal <code>1</code>): soal
+              yang sedang tampil.
+            </li>
+            <li>
+              <code>SudahDijawab</code> (<b>Boolean</b>, awal
+              <code>false</code>): &ldquo;gembok&rdquo; agar tombol tidak bisa
+              diklik berkali-kali.
+            </li>
+            <li>
+              <code>SkorKuis</code> (<b>Number</b>, awal <code>0</code>): nilai
+              kuis.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="m4-subh">B. Logika di <i>Event Sheet</i> (3 Langkah)</h3>
+      <ol class="m4-list">
+        <li>
+          <b>Tampilkan soal:</b> satu <i>event</i> per nomor soal yang mengubah
+          tulisan <code>TeksSoal</code>, <code>TombolA</code>,
+          <code>TombolB</code>, dan <code>TombolC</code>.
+        </li>
+        <li>
+          <b>Periksa jawaban:</b> satu <i>event</i> per tombol. Begitu diklik,
+          gembok dipasang (<code>SudahDijawab = true</code>), umpan balik
+          tampil, tunggu 2 detik, lalu pindah ke soal berikutnya dan gembok
+          dibuka lagi.
+        </li>
+        <li>
+          <b>Akhiri kuis:</b> bila <code>NomorSoal</code> sudah melewati soal
+          terakhir, tampilkan nilai atau pindah <i>scene</i>.
+        </li>
+      </ol>
+
+      <pre class="m4-pre">
+// Langkah 1: Tampilkan soal sesuai NomorSoal
+CONDITIONS (JIKA)                         | ACTIONS (MAKA)
+------------------------------------------+--------------------------------------------------
+NomorSoal = 1                             | Ubah tulisan TeksSoal :
+                                          |   "1. Kulit pisang termasuk sampah jenis apa?"
+                                          | Ubah tulisan TombolA : "A. Organik"
+                                          | Ubah tulisan TombolB : "B. Anorganik"
+                                          | Ubah tulisan TombolC : "C. Bukan sampah"
+
+NomorSoal = 2                             | Ubah tulisan TeksSoal :
+                                          |   "2. Di EcoSort, botol plastik masuk tong..."
+                                          | Ubah tulisan TombolA : "A. Hijau"
+                                          | Ubah tulisan TombolB : "B. Biru"
+                                          | Ubah tulisan TombolC : "C. Mana saja"
+
+// Langkah 2: Soal 1, jawaban BENAR = TombolA
+The cursor/touch is on TombolA            | SudahDijawab = true
+Mouse button released (Left)              | SkorKuis + 50
+NomorSoal = 1                             | Ubah tulisan TextUmpanBalik :
+SudahDijawab = false                      |   "Tepat! Kulit pisang mudah membusuk."
+                                          | Wait 2 seconds
+                                          | NomorSoal + 1
+                                          | Ubah tulisan TextUmpanBalik : ""
+                                          | SudahDijawab = false
+
+// Langkah 2: Soal 1, jawaban KELIRU = TombolB (buat juga untuk TombolC)
+The cursor/touch is on TombolB            | SudahDijawab = true
+Mouse button released (Left)              | Ubah tulisan TextUmpanBalik :
+NomorSoal = 1                             |   "Belum tepat. Kulit pisang bisa membusuk,
+SudahDijawab = false                      |    jadi termasuk organik."
+                                          | Wait 2 seconds
+                                          | NomorSoal + 1
+                                          | Ubah tulisan TextUmpanBalik : ""
+                                          | SudahDijawab = false
+
+// Langkah 3: Setelah soal terakhir (contoh: 2 soal)
+NomorSoal &gt; 2                             | Ubah tulisan TeksSoal :
+                                          |   "Kuis selesai! Nilai: " + SkorKuis</pre
+      >
+      <div class="m4-callout">
+        <b>Cara cepat membuat baris serupa:</b> klik kanan satu
+        <i>event</i> &rarr; <b>Copy</b> &rarr; <b>Paste</b>, lalu cukup ganti
+        nama tombol, nomor soal, dan tulisan umpan baliknya. Semua aksi
+        &ldquo;ubah tulisan&rdquo; ditemukan dengan mengetik nama objek teks
+        (misal <code>TextUmpanBalik</code>) lalu <code>Text</code> di kotak
+        pencarian <b>Add action</b>.
+      </div>
+    </section>
+
+    <section class="m4-sec">
+      <div class="m4-sec-h">
+        <span class="m4-num">02</span>
+        <h2>
+          Pengayaan (Opsional): Kuis Isian Singkat dengan <i>Text Input</i>
+        </h2>
+      </div>
+      <p class="m4-p">
+        Bagian ini boleh dilewati. Kuis isian singkat lebih rawan masalah karena
+        siswa bisa mengetik <code>"Anorganik"</code>, <code>"anorganik"</code>,
+        atau <code>"anorganik "</code> (dengan spasi). Bagi komputer, ketiganya
+        berbeda, padahal maksudnya sama.
+      </p>
+
+      <div class="m4-grid-2">
+        <div class="m4-card">
+          <span class="m4-card-k">A &middot; Persiapan Objek</span>
+          <h3>Kotak Input &amp; Tombol Kirim</h3>
+          <ul class="m4-steps">
+            <li>Objek <b>Text Input</b> bernama <code>KotakJawaban</code>.</li>
+            <li>
+              Tombol bertuliskan <i>&ldquo;Kirim&rdquo;</i> bernama
+              <code>TombolKirim</code>.
+            </li>
+          </ul>
+        </div>
+        <div class="m4-card">
+          <span class="m4-card-k">B &middot; Penyeragam Jawaban</span>
+          <h3><code>ToLowerCase</code> (dan <code>Trim</code>)</h3>
+          <ul class="m4-steps">
+            <li>
+              <code>ToLowerCase(...)</code>: mengubah semua huruf menjadi huruf
+              kecil.
+            </li>
+            <li>
+              <code>Trim(...)</code>: membuang spasi di awal/akhir kata. Bila
+              tidak muncul di versi GDevelop Anda, cukup pakai
+              <code>ToLowerCase</code>.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <pre class="m4-pre">
+// Pengecekan jawaban isian (kunci ditulis huruf kecil semua)
+CONDITIONS (JIKA)                                  | ACTIONS (MAKA)
+---------------------------------------------------+------------------------------------------
+The cursor/touch is on TombolKirim                 | SkorKuis + 50
+Mouse button released (Left)                       | Ubah tulisan TextUmpanBalik :
+Compare two strings:                               |   "Tepat! Botol plastik itu anorganik."
+  ToLowerCase(KotakJawaban.Text())  =  "anorganik" | Ubah tulisan KotakJawaban : ""</pre
+      >
+
+      <div class="m4-callout">
+        <b>Jangan lupa cabang keliru (<i>graceful failure</i>):</b> salin
+        <i>event</i> di atas, aktifkan <i>Invert</i> pada kondisi pembanding,
+        hapus aksi skor, lalu ganti tulisan umpan balik menjadi penjelasan
+        singkat, misalnya
+        <i
+          >&ldquo;Belum tepat. Botol plastik sulit terurai, jadi termasuk
+          anorganik.&rdquo;</i
+        >
+      </div>
+    </section>
+
+    <section class="m4-sec">
+      <div class="m4-sec-h">
+        <span class="m4-num">03</span>
+        <h2>
+          Logika <i>Game Over</i>, Rekor Tertinggi, &amp; &ldquo;Main
+          Lagi&rdquo;
+        </h2>
+      </div>
+
+      <h3 class="m4-subh">A. Dua Syarat Kalah, Dua Baris Sederhana</h3>
+      <p class="m4-p">
+        Permainan berakhir bila nyawa habis <b>atau</b> waktu habis. Cara paling
+        mudah: buat <b>dua <i>event</i> terpisah</b> dengan aksi yang sama
+        (tanpa perlu kondisi khusus <i>OR</i>). Skor disalin ke
+        <i>Global Variable</i> agar tetap terbaca di layar berikutnya:
+      </p>
+      <pre class="m4-pre">
+// Grup: Akhir Permainan (di GameplayScene)
+CONDITIONS (JIKA)                         | ACTIONS (MAKA)
+------------------------------------------+------------------------------------------
+Life &lt;= 0                                 | SkorAkhir = Score
+                                          | Change the scene to "GameOverScene"
+
+SisaWaktu &lt;= 0                            | SkorAkhir = Score
+                                          | Change the scene to "GameOverScene"</pre
+      >
+      <p class="m4-p" style="margin-top: 14px !important">
+        Rekor tertinggi diperiksa sekali saja saat <code>GameOverScene</code>
+        dibuka (dua syarat dalam satu baris berarti DAN):
+      </p>
+      <pre class="m4-pre">
+// Di GameOverScene
+At the beginning of the scene             | GlobalHighScore = SkorAkhir
+SkorAkhir &gt; GlobalHighScore               |</pre
+      >
+
+      <h3 class="m4-subh">
+        B. Alur 3 <i>Scene</i> &amp; Reset Otomatis Saat &ldquo;Main Lagi&rdquo;
+      </h3>
+      <ol class="m4-list">
+        <li>
+          <b><code>MenuScene</code></b> (jadikan <i>start scene</i>): judul,
+          petunjuk singkat, dan tombol <code>BtnMulai</code> &rarr;
+          <code>Change the scene to "GameplayScene"</code>.
+        </li>
+        <li>
+          <b><code>GameplayScene</code></b
+          >: arena bermain dengan <i>Scene Variable</i> <code>Score</code>,
+          <code>Life</code>, dan <code>SisaWaktu</code>.
+        </li>
+        <li>
+          <b><code>GameOverScene</code></b
+          >: tulisan <code>"Skor Kamu: " + SkorAkhir</code> dan
+          <code>"Rekor Tertinggi: " + GlobalHighScore</code>, kuis refleksi
+          singkat, serta tombol <code>BtnMainLagi</code> (<i
+            >The cursor/touch is on</i
+          >
+          <code>BtnMainLagi</code> + <i>Mouse button released</i>) &rarr;
+          <code>Change the scene to "GameplayScene"</code>.
+        </li>
+      </ol>
+      <div class="m4-callout">
+        <b>Mengapa nilai kembali sendiri saat &ldquo;Main Lagi&rdquo;?</b>
+        <code>Score</code>, <code>Life</code>, dan <code>SisaWaktu</code> adalah
+        <i>Scene Variable</i>, seperti tulisan di papan tulis yang dihapus
+        setiap kali kelas selesai. Saat <code>GameplayScene</code> dibuka lagi,
+        nilainya kembali ke angka awal (<code>0</code>, <code>3</code>,
+        <code>60</code>). <code>GlobalHighScore</code> adalah
+        <i>Global Variable</i>, seperti buku rapor, sehingga tetap tersimpan
+        selama game belum ditutup.
+      </div>
+    </section>
+
+    <section class="m4-sec">
+      <div class="m4-sec-h">
+        <span class="m4-num">04</span>
+        <h2>Tabel <i>Troubleshooting</i> Pemula untuk Pendidik</h2>
+      </div>
+      <p class="m4-p">
+        Simpan panduan ringkas ini untuk mengatasi lima kendala teknis yang
+        paling sering muncul saat guru merakit game edukatif di GDevelop 5:
+      </p>
+      <div class="m4-tbl-wrap">
+        <table class="m4-tbl">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Fitur</th>
+              <th>Gejala Masalah</th>
+              <th>Penyebab Utama</th>
+              <th>Solusi Praktis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><b>Variabel</b></td>
+              <td>
+                Skor bertambah puluhan hingga ratusan poin hanya dalam 1 kali
+                sentuh/klik.
+              </td>
+              <td>
+                Komputer mengeksekusi logika game 60 kali per detik tanpa
+                pembatas. Sentuhan selama sepersekian detik terbaca berulang
+                kali.
+              </td>
+              <td>
+                Tambahkan kondisi <b>Trigger once while true</b> atau gunakan
+                variabel sakelar <b>Boolean <code>SudahDijawab</code></b> untuk
+                mengunci aksi.
+              </td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><b>Audio</b></td>
+              <td>
+                Musik/suara tidak mau berbunyi sama sekali saat game dibuka di
+                browser.
+              </td>
+              <td>
+                Terhalang kebijakan keamanan peramban (<i
+                  >Browser Autoplay Policy</i
+                >) yang melarang audio otomatis sebelum ada interaksi fisik
+                pemain.
+              </td>
+              <td>
+                Buat layar pembuka bertuliskan
+                <i>&ldquo;Klik Layar untuk Mulai&rdquo;</i>, lalu picu pemutaran
+                audio di bawah aksi klik/sentuhan pertama tersebut.
+              </td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><b>Audio</b></td>
+              <td>
+                Suara efek tabrakan/klik terdengar berdengung keras dan
+                tumpang-tindih.
+              </td>
+              <td>
+                Perintah <i>Play sound</i> terpanggil terus-menerus di setiap
+                <i>frame</i> selama objek bertabrakan.
+              </td>
+              <td>
+                Masukkan kondisi <b>Trigger once while true</b> di bawah kondisi
+                tabrakan (<i>collision</i>).
+              </td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><b>Timer</b></td>
+              <td>
+                Hitung mundur waktu tidak berjalan atau objek acak tidak pernah
+                muncul.
+              </td>
+              <td>
+                Lupa menyertakan aksi <b>Reset a scene timer</b> di dalam baris
+                perintah, atau nama timer di kondisi dan di aksi berbeda
+                penulisan tanda kutipnya.
+              </td>
+              <td>
+                Pastikan nama timer selalu diapit tanda kutip ganda yang sama
+                persis (misal <code>"DetikMain"</code>) dan tambahkan aksi reset
+                timer di baris yang sama.
+              </td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td><b>Text Input</b></td>
+              <td>Jawaban benar siswa selalu dianggap salah oleh komputer.</td>
+              <td>
+                Ada perbedaan spasi di akhir kata atau huruf besar/kecil pada
+                teks yang diketikkan siswa.
+              </td>
+              <td>
+                Bungkus teks input dengan rumus
+                <code>Trim(ToLowerCase(KotakJawaban.Text()))</code> dan
+                bandingkan dengan kunci jawaban huruf kecil tanpa spasi.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="m4-foot">
+      <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+      <span>Modul 4 &middot; Unit 4.3: Kuis, Nyawa, &amp; 3 Scene</span>
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .m4-doc ============ -->

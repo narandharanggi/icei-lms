@@ -1,0 +1,324 @@
+<!-- ============================================================= -->
+<!-- PENUTUP & RANGKUMAN - MODUL 1 (Opsi A: Tanpa Forum Diskusi)   -->
+<!-- Tema Minimalis & Lucu terinspirasi TinyHandsPlay (LMS Locked) -->
+<!-- Font px !important, murni ASCII + entitas HTML, tanpa script. -->
+<!-- ============================================================= -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  .m1-doc{
+    --bg-a:#E5DCFF;
+    --bg-b:#D2EDF4;
+    --bg-c:#FFE4D4;
+    --bg-d:#D4F3E2;
+    --surface:rgba(255,255,255,0.95);
+    --surface-soft:#F6F2FD;
+    --ink:#3D3D3D;
+    --ink-head:#4B3F9E;
+    --ink-soft:#4B485A;
+    --ink-muted:#716A84;
+    --accent:#7C6BBF;
+    --accent-dark:#5A4FA3;
+    --accent-soft:#EEE8FA;
+    --hero-1:#1E8A7A;
+    --hero-2:#166C60;
+    --tip-bg:#FFF6E5;
+    --tip-bd:#FFE2AE;
+    --font-disp:'Fredoka','Nunito','Segoe UI',system-ui,sans-serif;
+    --font-body:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif;
+    background:linear-gradient(135deg,var(--bg-a) 0%,var(--bg-b) 35%,var(--bg-c) 70%,var(--bg-d) 100%) !important;
+    color:var(--ink) !important;
+    font-family:var(--font-body) !important;
+    font-size:16px !important;
+    line-height:1.74 !important;
+    font-weight:600 !important;
+    font-style:normal !important;
+    text-transform:none !important;
+    text-align:left !important;
+    letter-spacing:normal !important;
+    padding:34px 20px 52px !important;
+    margin:0 auto !important;
+    border-radius:24px !important;
+    box-sizing:border-box !important;
+    -webkit-font-smoothing:antialiased;
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+  }
+  .m1-doc *{ box-sizing:border-box !important; }
+  .m1-doc .m1-wrap{ max-width:780px !important; margin:0 auto !important; }
+  .m1-doc p,.m1-doc h1,.m1-doc h2,.m1-doc h3,.m1-doc h4{ margin:0 !important; padding:0 !important; text-transform:none !important; font-style:normal !important; }
+  .m1-doc b,.m1-doc strong{ font-weight:800 !important; color:#2D2D2D !important; font-size:inherit !important; }
+  .m1-doc i,.m1-doc em{ font-style:italic !important; font-weight:inherit !important; font-size:inherit !important; }
+
+  .m1-doc .m1-head{
+    display:flex !important;
+    align-items:center !important;
+    gap:26px !important;
+    background:linear-gradient(135deg,var(--hero-1),var(--hero-2)) !important;
+    color:#FFFFFF !important;
+    border:none !important;
+    border-radius:28px !important;
+    padding:30px 34px !important;
+    box-shadow:0 10px 28px rgba(22,108,96,0.24) !important;
+  }
+  .m1-doc .m1-head-art{ flex:none !important; width:128px !important; display:flex !important; align-items:center !important; justify-content:center !important; }
+  .m1-doc .m1-head-body{ flex:1 !important; min-width:0 !important; }
+  .m1-doc .m1-kicker{
+    display:inline-block !important;
+    background:rgba(255,255,255,0.94) !important;
+    color:var(--hero-2) !important;
+    font-family:var(--font-body) !important;
+    font-size:13px !important;
+    font-weight:900 !important;
+    padding:4px 14px !important;
+    border-radius:999px !important;
+    margin-bottom:12px !important;
+  }
+  .m1-doc .m1-head h1{
+    font-family:var(--font-disp) !important;
+    font-size:31px !important;
+    line-height:1.18 !important;
+    font-weight:700 !important;
+    color:#FFFFFF !important;
+    text-shadow:0 1px 2px rgba(0,0,0,0.12) !important;
+  }
+  .m1-doc .m1-sub{
+    font-family:var(--font-body) !important;
+    font-size:15.5px !important;
+    line-height:1.62 !important;
+    font-weight:700 !important;
+    color:rgba(255,255,255,0.94) !important;
+    margin-top:10px !important;
+  }
+
+  .m1-doc .m1-sec{
+    margin-top:24px !important;
+    background:var(--surface) !important;
+    border:none !important;
+    border-radius:28px !important;
+    padding:30px 32px !important;
+    box-shadow:0 6px 24px rgba(90,70,140,0.08) !important;
+  }
+  .m1-doc .m1-sec-h{
+    display:flex !important;
+    align-items:center !important;
+    gap:12px !important;
+    padding-bottom:14px !important;
+    border-bottom:1.5px dashed rgba(90,70,140,0.18) !important;
+    margin-bottom:20px !important;
+  }
+  .m1-doc .m1-num{
+    font-family:var(--font-body) !important;
+    font-size:12.5px !important;
+    font-weight:900 !important;
+    color:var(--accent-dark) !important;
+    background:var(--accent-soft) !important;
+    padding:4px 12px !important;
+    border-radius:999px !important;
+    flex:none !important;
+  }
+  .m1-doc .m1-sec-h h2{
+    font-family:var(--font-disp) !important;
+    font-size:22px !important;
+    line-height:1.28 !important;
+    font-weight:700 !important;
+    color:var(--ink-head) !important;
+  }
+  .m1-doc .m1-p{ font-size:16px !important; line-height:1.75 !important; color:var(--ink) !important; }
+  .m1-doc .m1-p + .m1-p{ margin-top:16px !important; }
+
+  .m1-doc .m1-grid-2{ display:grid !important; grid-template-columns:1fr 1fr !important; gap:14px !important; }
+  .m1-doc .m1-card{
+    background:var(--surface-soft) !important;
+    border:none !important;
+    border-radius:20px !important;
+    padding:20px !important;
+  }
+  .m1-doc .m1-card-k{
+    display:inline-block !important;
+    font-family:var(--font-body) !important;
+    font-size:11.5px !important;
+    font-weight:900 !important;
+    color:var(--accent-dark) !important;
+    background:var(--accent-soft) !important;
+    padding:3px 10px !important;
+    border-radius:999px !important;
+    margin-bottom:8px !important;
+  }
+  .m1-doc .m1-card h3{
+    font-family:var(--font-disp) !important;
+    font-size:17px !important;
+    line-height:1.32 !important;
+    font-weight:700 !important;
+    color:var(--ink-head) !important;
+    margin-bottom:8px !important;
+  }
+  .m1-doc .m1-card p{ font-size:14.5px !important; line-height:1.66 !important; color:var(--ink-soft) !important; }
+
+  .m1-doc ul.m1-list{ margin:14px 0 0 !important; padding:0 0 0 22px !important; list-style:disc !important; }
+  .m1-doc ul.m1-list li{ font-size:15.5px !important; line-height:1.74 !important; color:var(--ink) !important; margin:12px 0 !important; padding-left:4px !important; list-style:disc !important; }
+
+  .m1-doc .m1-callout{
+    margin-top:22px !important;
+    padding:18px 22px !important;
+    background:var(--tip-bg) !important;
+    border:none !important;
+    box-shadow:inset 0 0 0 1.5px var(--tip-bd) !important;
+    border-radius:20px !important;
+    font-size:15px !important;
+    line-height:1.72 !important;
+    color:#5C4626 !important;
+  }
+  .m1-doc .m1-callout b{ color:#5C3500 !important; }
+
+  .m1-doc .m1-foot{
+    margin-top:26px !important;
+    padding:16px 22px !important;
+    background:var(--surface) !important;
+    border-radius:999px !important;
+    box-shadow:0 4px 14px rgba(90,70,140,0.06) !important;
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:8px 16px !important;
+    font-size:13px !important;
+    font-weight:800 !important;
+    color:var(--ink-muted) !important;
+  }
+
+  @media (max-width:720px){
+    .m1-doc{ padding:20px 14px 36px !important; border-radius:18px !important; }
+    .m1-doc .m1-head{ flex-direction:column !important; text-align:center !important; padding:26px 20px !important; gap:16px !important; }
+    .m1-doc .m1-sec{ padding:24px 20px !important; border-radius:22px !important; }
+    .m1-doc .m1-head h1{ font-size:25px !important; }
+    .m1-doc .m1-grid-2{ grid-template-columns:1fr !important; }
+    .m1-doc .m1-foot{ border-radius:20px !important; justify-content:center !important; text-align:center !important; }
+  }
+  @media print{
+    .m1-doc{ background:#FFFFFF !important; padding:0 !important; }
+    .m1-doc .m1-head,.m1-doc .m1-sec,.m1-doc .m1-card{ break-inside:avoid; }
+  }
+</style>
+
+<div class="m1-doc">
+  <div class="m1-wrap">
+    <!-- HEADER -->
+    <div class="m1-head">
+      <div class="m1-head-art" aria-hidden="true">
+        <svg width="122" height="114" viewBox="0 0 122 114" fill="none">
+          <circle cx="22" cy="24" r="5" fill="#FFE07D"/>
+          <circle cx="100" cy="26" r="4.5" fill="#FFD3B6"/>
+          <circle cx="98" cy="86" r="4" fill="#9EE6FF"/>
+          <!-- Cute Golden Star Trophy -->
+          <path d="M61 18L69.5 35.4L88.7 38.2L74.8 51.7L78.1 70.8L61 61.8L43.9 70.8L47.2 51.7L33.3 38.2L52.5 35.4L61 18Z" fill="#FFB938"/>
+          <circle cx="54" cy="46" r="2.6" fill="#5C3A00"/>
+          <circle cx="68" cy="46" r="2.6" fill="#5C3A00"/>
+          <path d="M56 53C58.5 56 63.5 56 66 53" stroke="#5C3A00" stroke-width="2.3" stroke-linecap="round"/>
+          <rect x="40" y="78" width="42" height="14" rx="7" fill="#52D17A"/>
+          <rect x="48" y="92" width="26" height="8" rx="4" fill="#88ECA6"/>
+        </svg>
+      </div>
+      <div class="m1-head-body">
+        <span class="m1-kicker">Modul 1 &middot; Penutup</span>
+        <h1>Rangkuman Modul 1</h1>
+        <p class="m1-sub">
+          Intisari fondasi pedagogi, kerangka kerja MDA &amp; DPE, perancangan
+          alur permainan, serta dokumentasi GDD sebagai bekal melangkah menuju
+          tahap pengembangan pada Modul 2.
+        </p>
+      </div>
+    </div>
+
+    <!-- 1. EMPAT PILAR MODUL 1 -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">01</span>
+        <h2>Empat Pilar Utama Modul 1</h2>
+      </div>
+
+      <div class="m1-grid-2">
+        <div class="m1-card">
+          <span class="m1-card-k">Pilar 1 &middot; Fondasi GBL</span>
+          <h3>Game Edukatif (Endogen) vs. Gamifikasi</h3>
+          <p>
+            Game edukatif menyatukan konsep pelajaran ke dalam aturan bermain
+            secara <b>endogen</b> di atas empat fondasi (kognitif, motivasional,
+            afektif, sosiokultural), bukan sekadar menempelkan poin pada soal
+            biasa.
+          </p>
+        </div>
+
+        <div class="m1-card">
+          <span class="m1-card-k">Pilar 2 &middot; MDA &amp; DPE</span>
+          <h3>Empat Lapisan &amp; Batas Kendali Guru</h3>
+          <p>
+            Guru hanya mengendalikan lapisan <i>Design</i>. Melalui DPE
+            (<i>Learning, Storytelling, Gameplay, User Experience</i>), tujuan
+            belajar selalu menjadi prioritas utama saat terjadi benturan desain.
+          </p>
+        </div>
+
+        <div class="m1-card">
+          <span class="m1-card-k">Pilar 3 &middot; Alur &amp; Mekanik</span>
+          <h3><i>Core Loop</i>, LM&ndash;GM, &amp; <i>Graceful Failure</i></h3>
+          <p>
+            Aksi siswa pada siklus mikro harus mencerminkan operasi kognitif
+            sasaran, ditopang progresi <i>Flow</i>, <i>scaffolding</i> bertahap,
+            serta umpan balik korektif yang aman saat siswa keliru.
+          </p>
+        </div>
+
+        <div class="m1-card">
+          <span class="m1-card-k">Pilar 4 &middot; GDD &amp; EcoSort</span>
+          <h3>Dokumen Hidup (<i>Living Document</i>)</h3>
+          <p>
+            Cetak biru desain dimulai dari <i>One-Sheet</i> yang ringkas,
+            dilanjutkan adaptasi <i>Ten-Page</i> dan <i>storyboard</i> seperti
+            pada studi kasus <i>EcoSort</i>, dan terus diperbarui lewat uji
+            main.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DAFTAR PERIKSA & JEMBATAN KE MODUL 2 -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">02</span>
+        <h2>Persiapan Menuju Modul 2</h2>
+      </div>
+
+      <p class="m1-p">
+        Sebelum melanjutkan ke <b>Modul 2 (Arsitektur Lingkungan Kerja &amp; Tata
+        Kelola Objek)</b>, pastikan Anda telah menuntaskan dua hal berikut:
+      </p>
+
+      <ul class="m1-list">
+        <li>
+          Menyelesaikan <b>Kuis Modul 1</b> untuk memastikan penguasaan konsep
+          GBL, MDA, DPE, dan prinsip dokumentasi GDD.
+        </li>
+        <li>
+          Mengunggah <b>Tugas 1: Draf GDD Ringkas</b> yang memuat
+          <i>One-Sheet</i>, <i>Core Gameplay Loop</i>, dan matriks MDA&ndash;DPE
+          untuk topik mata pelajaran Anda.
+        </li>
+      </ul>
+
+      <div class="m1-callout">
+        <b>Langkah Selanjutnya:</b> Cetak biru GDD yang telah Anda susun pada
+        Modul 1 akan diterjemahkan langsung menjadi susunan <i>scene</i>,
+        lapisan visual (<i>layers</i>), objek permainan 2D, dan komponen
+        antarmuka (UI) pada <b>Modul 2</b>.
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="m1-foot">
+      <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+      <span>Modul 1 &middot; Rangkuman &amp; Penutup</span>
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .m1-doc ============ -->

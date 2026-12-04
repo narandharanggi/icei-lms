@@ -1,0 +1,493 @@
+<!-- ============================================================= -->
+<!-- MATERI UNIT 5.2: KONFIGURASI & PUBLIKASI WEB INSTAN           -->
+<!-- Versi 4 Unit Ramah Non-IT - Modul 5 (EcoSort 2D).             -->
+<!-- Font px !important, murni ASCII + entitas HTML, tanpa script. -->
+<!-- ============================================================= -->
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap");
+
+  .m5-doc {
+    --bg-a: #e5dcff;
+    --bg-b: #d2edf4;
+    --bg-c: #ffe4d4;
+    --bg-d: #d4f3e2;
+    --surface: rgba(255, 255, 255, 0.95);
+    --surface-soft: #f6f2fd;
+    --ink: #3d3d3d;
+    --ink-head: #4b3f9e;
+    --ink-soft: #4b485a;
+    --ink-muted: #716a84;
+    --accent-dark: #5a4fa3;
+    --accent-soft: #eee8fa;
+    --hero-1: #1d8a8a;
+    --hero-2: #156b6b;
+    --tip-bg: #fff6e5;
+    --tip-bd: #ffe2ae;
+    --border: #e9e3f8;
+    --border-strong: #d8cef0;
+    --font-disp: "Fredoka", "Nunito", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-mono:
+      "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+    background: linear-gradient(
+      135deg,
+      var(--bg-a) 0%,
+      var(--bg-b) 35%,
+      var(--bg-c) 70%,
+      var(--bg-d) 100%
+    ) !important;
+    color: var(--ink) !important;
+    font-family: var(--font-body) !important;
+    font-size: 16px !important;
+    line-height: 1.74 !important;
+    font-weight: 600 !important;
+    font-style: normal !important;
+    text-transform: none !important;
+    text-align: left !important;
+    padding: 34px 20px 52px !important;
+    margin: 0 auto !important;
+    border-radius: 24px !important;
+    box-sizing: border-box !important;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  .m5-doc * {
+    box-sizing: border-box !important;
+  }
+  .m5-doc .m5-wrap {
+    max-width: 780px !important;
+    margin: 0 auto !important;
+  }
+  .m5-doc p,
+  .m5-doc h1,
+  .m5-doc h2,
+  .m5-doc h3 {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-style: normal !important;
+    text-transform: none !important;
+  }
+  .m5-doc b,
+  .m5-doc strong {
+    font-weight: 800 !important;
+    color: #2d2d2d !important;
+    font-size: inherit !important;
+  }
+  .m5-doc i,
+  .m5-doc em {
+    font-style: italic !important;
+    font-weight: inherit !important;
+    font-size: inherit !important;
+  }
+  .m5-doc code {
+    font-family: var(--font-mono) !important;
+    font-size: 13px !important;
+    background: var(--accent-soft) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 7px !important;
+    padding: 1px 6px !important;
+    color: var(--ink-head) !important;
+    font-weight: 700 !important;
+  }
+
+  .m5-doc .m5-head {
+    display: flex !important;
+    align-items: center !important;
+    gap: 26px !important;
+    background: linear-gradient(
+      135deg,
+      var(--hero-1),
+      var(--hero-2)
+    ) !important;
+    color: #ffffff !important;
+    border-radius: 28px !important;
+    padding: 30px 34px !important;
+    box-shadow: 0 10px 28px rgba(21, 107, 107, 0.25) !important;
+  }
+  .m5-doc .m5-head-art {
+    flex: none !important;
+    width: 120px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .m5-doc .m5-head-body {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+  .m5-doc .m5-kicker {
+    display: inline-block !important;
+    background: rgba(255, 255, 255, 0.94) !important;
+    color: var(--hero-2) !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    padding: 4px 14px !important;
+    border-radius: 999px !important;
+    margin-bottom: 12px !important;
+  }
+  .m5-doc .m5-head h1 {
+    font-family: var(--font-disp) !important;
+    font-size: 29px !important;
+    line-height: 1.18 !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+  }
+  .m5-doc .m5-sub {
+    font-size: 15.5px !important;
+    line-height: 1.62 !important;
+    font-weight: 700 !important;
+    color: rgba(255, 255, 255, 0.94) !important;
+    margin-top: 10px !important;
+  }
+
+  .m5-doc .m5-lead {
+    margin-top: 20px !important;
+    padding: 20px 26px !important;
+    background: var(--surface) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 6px 20px rgba(90, 70, 140, 0.07) !important;
+    font-size: 15.5px !important;
+    line-height: 1.75 !important;
+  }
+  .m5-doc .m5-sec {
+    margin-top: 24px !important;
+    background: var(--surface) !important;
+    border-radius: 28px !important;
+    padding: 30px 32px !important;
+    box-shadow: 0 6px 24px rgba(90, 70, 140, 0.08) !important;
+  }
+  .m5-doc .m5-sec-h {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding-bottom: 14px !important;
+    border-bottom: 1.5px dashed rgba(90, 70, 140, 0.18) !important;
+    margin-bottom: 20px !important;
+  }
+  .m5-doc .m5-num {
+    font-size: 12.5px !important;
+    font-weight: 900 !important;
+    color: var(--accent-dark) !important;
+    background: var(--accent-soft) !important;
+    padding: 4px 12px !important;
+    border-radius: 999px !important;
+    flex: none !important;
+  }
+  .m5-doc .m5-sec-h h2 {
+    font-family: var(--font-disp) !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+  }
+  .m5-doc .m5-p {
+    font-size: 16px !important;
+    line-height: 1.75 !important;
+    color: var(--ink) !important;
+  }
+
+  .m5-doc .m5-grid-2 {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 14px !important;
+    margin-top: 18px !important;
+  }
+  .m5-doc .m5-card {
+    background: var(--surface-soft) !important;
+    border-radius: 20px !important;
+    padding: 18px 20px !important;
+  }
+  .m5-doc .m5-card-k {
+    display: inline-block !important;
+    font-size: 11.5px !important;
+    font-weight: 900 !important;
+    color: var(--accent-dark) !important;
+    background: var(--accent-soft) !important;
+    padding: 3px 10px !important;
+    border-radius: 999px !important;
+    margin-bottom: 8px !important;
+  }
+  .m5-doc .m5-card h3 {
+    font-family: var(--font-disp) !important;
+    font-size: 16.5px !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+    margin-bottom: 6px !important;
+  }
+  .m5-doc .m5-card p {
+    font-size: 14.5px !important;
+    line-height: 1.66 !important;
+    color: var(--ink-soft) !important;
+  }
+
+  .m5-doc ol.m5-list,
+  .m5-doc ul.m5-list {
+    margin: 14px 0 0 !important;
+    padding: 0 0 0 22px !important;
+  }
+  .m5-doc ol.m5-list {
+    list-style: decimal !important;
+  }
+  .m5-doc ul.m5-list {
+    list-style: disc !important;
+  }
+  .m5-doc ol.m5-list li,
+  .m5-doc ul.m5-list li {
+    font-size: 15.5px !important;
+    line-height: 1.74 !important;
+    margin: 10px 0 !important;
+  }
+
+  .m5-doc .m5-callout {
+    margin-top: 18px !important;
+    padding: 18px 22px !important;
+    background: var(--tip-bg) !important;
+    box-shadow: inset 0 0 0 1.5px var(--tip-bd) !important;
+    border-radius: 20px !important;
+    font-size: 15px !important;
+    line-height: 1.72 !important;
+    color: #5c4626 !important;
+  }
+  .m5-doc .m5-callout b {
+    color: #5c3500 !important;
+  }
+
+  .m5-doc .m5-foot {
+    margin-top: 26px !important;
+    padding: 16px 22px !important;
+    background: var(--surface) !important;
+    border-radius: 999px !important;
+    box-shadow: 0 4px 14px rgba(90, 70, 140, 0.06) !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px 16px !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    color: var(--ink-muted) !important;
+  }
+
+  @media (max-width: 720px) {
+    .m5-doc {
+      padding: 20px 14px 36px !important;
+      border-radius: 18px !important;
+    }
+    .m5-doc .m5-head {
+      flex-direction: column !important;
+      text-align: center !important;
+      padding: 26px 20px !important;
+    }
+    .m5-doc .m5-sec {
+      padding: 24px 20px !important;
+      border-radius: 22px !important;
+    }
+    .m5-doc .m5-grid-2 {
+      grid-template-columns: 1fr !important;
+    }
+    .m5-doc .m5-foot {
+      border-radius: 20px !important;
+      justify-content: center !important;
+    }
+  }
+</style>
+
+<div class="m5-doc">
+  <div class="m5-wrap">
+    <div class="m5-head">
+      <div class="m5-head-art" aria-hidden="true">
+        <svg width="114" height="106" viewBox="0 0 114 106" fill="none">
+          <circle cx="57" cy="53" r="34" fill="#FFFFFF" />
+          <ellipse
+            cx="57"
+            cy="53"
+            rx="16"
+            ry="34"
+            stroke="#1D8A8A"
+            stroke-width="3.2"
+          />
+          <line
+            x1="23"
+            y1="53"
+            x2="91"
+            y2="53"
+            stroke="#1D8A8A"
+            stroke-width="3.2"
+          />
+          <circle cx="84" cy="24" r="10" fill="#FFE07D" />
+          <path
+            d="M80 24L83 27L89 21"
+            stroke="#5C3500"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+      <div class="m5-head-body">
+        <span class="m5-kicker">Modul 5 &middot; Unit 5.2</span>
+        <h1>Konfigurasi Pra-Publikasi &amp; Publikasi Web Instan</h1>
+        <p class="m5-sub">
+          Menyiapkan akun dan identitas game, lalu menerbitkannya ke
+          <b>gd.games</b> agar langsung bisa dimainkan siswa di HP maupun laptop
+          tanpa instalasi.
+        </p>
+      </div>
+    </div>
+
+    <div class="m5-lead">
+      Mengapa Jalur Web Paling Ramah untuk Sekolah? Siswa cukup mengeklik 1
+      tautan dari grup kelas (WhatsApp, Google Classroom, atau LMS) dan game
+      langsung berjalan di browser ponsel maupun laptop&mdash;tanpa perlu
+      mengunduh aplikasi. Yang Anda perlukan hanya akun GDevelop gratis dan
+      koneksi internet saat menerbitkan.
+    </div>
+
+    <section class="m5-sec">
+      <div class="m5-sec-h">
+        <span class="m5-num">01</span>
+        <h2>Siapkan Akun GDevelop (Cukup Sekali)</h2>
+      </div>
+      <p class="m5-p">
+        Menerbitkan ke <b>gd.games</b> wajib dalam keadaan masuk (<i>login</i>)
+        ke akun GDevelop. Buat akunnya <b>sebelum</b> hari praktik agar tidak
+        terhambat:
+      </p>
+      <ol class="m5-list">
+        <li>
+          Klik ikon akun/profil di pojok kanan atas GDevelop, lalu pilih membuat
+          akun baru.
+        </li>
+        <li>
+          Daftar memakai email (atau cara masuk lain yang ditawarkan), buat kata
+          sandi sendiri, lalu ikuti petunjuk konfirmasi bila diminta.
+        </li>
+        <li>
+          Pastikan nama akun Anda tampil di pojok kanan atas: artinya Anda sudah
+          masuk.
+        </li>
+      </ol>
+      <div class="m5-callout">
+        <b>Akun gratis sudah cukup</b> untuk menerbitkan game dan mengumpulkan
+        Proyek Akhir. Anda tidak perlu berlangganan paket berbayar apa pun.
+      </div>
+    </section>
+
+    <section class="m5-sec">
+      <div class="m5-sec-h">
+        <span class="m5-num">02</span>
+        <h2>Empat Pengaturan Identitas Game</h2>
+      </div>
+      <p class="m5-p">
+        Buka <b>Project Manager</b> (ikon di kiri atas) &rarr; bagian
+        <b>Game settings</b> &rarr; <b>Properties</b>, lalu rapikan empat hal
+        berikut:
+      </p>
+      <ol class="m5-list">
+        <li>
+          <b>Game name</b> dan <b>Author name</b>: judul game (misalnya
+          <code>EcoSort: Pilah Sampah</code>) dan nama Anda/sekolah.
+        </li>
+        <li>
+          <b>Device orientation</b>: pilih <b>Landscape</b> (mendatar), sesuai
+          ukuran layar 1280 &times; 720.
+        </li>
+        <li>
+          <b>Game resolution resize mode</b>: biarkan pada pilihan yang
+          <b>tidak mengubah ukuran game</b> (tertulis seperti
+          <i>No changes to the game size</i>). Di ponsel mungkin muncul
+          pinggiran hitam; itu normal dan tampilan game tidak terpotong.
+        </li>
+        <li>
+          <b>Ikon</b>: di Project Manager buka <b>Icons and thumbnail</b> &rarr;
+          klik <b>Generate Icons from a file</b> &rarr; pilih satu gambar
+          persegi berformat <b>PNG</b> (misalnya 512 &times; 512 px) &rarr;
+          <b>Apply</b>. GDevelop membuat semua ukuran ikon otomatis.
+        </li>
+      </ol>
+    </section>
+
+    <section class="m5-sec">
+      <div class="m5-sec-h">
+        <span class="m5-num">03</span>
+        <h2>Terbitkan ke gd.games (Jalur Wajib)</h2>
+      </div>
+      <ol class="m5-list">
+        <li>Klik tombol <b>Share</b> di bagian atas GDevelop.</li>
+        <li>Pilih <b>gd.games</b>, lalu klik <b>Publish game</b>.</li>
+        <li>
+          Tunggu proses unggah selesai (bisa beberapa menit). Tautan
+          <code>https://gd.games/...</code> muncul: salin dan simpan.
+        </li>
+        <li>
+          Buka tautan itu di <b>laptop dan ponsel</b> untuk memastikan game bisa
+          dimainkan.
+        </li>
+      </ol>
+      <div class="m5-grid-2">
+        <div class="m5-card">
+          <span class="m5-card-k">Memperbarui Game</span>
+          <h3>Tautan Tetap Sama</h3>
+          <p>
+            Setelah memperbaiki game, klik <b>Share &rarr; gd.games</b> lagi.
+            Tombolnya kini bertuliskan <b>Publish new version</b>. Biarkan
+            sakelar <b>Update game page</b> menyala agar siswa tetap memakai
+            tautan yang sama dan otomatis mendapat versi terbaru.
+          </p>
+        </div>
+        <div class="m5-card">
+          <span class="m5-card-k">Siapa yang Bisa Membuka?</span>
+          <h3>Pengaturan <i>Visibility</i></h3>
+          <p>
+            Lewat <b>Edit details</b>, game dapat disembunyikan dari pencarian
+            dan profil Anda, tetapi tetap bisa dibuka siapa pun yang memegang
+            tautannya. Pengaturan ini cocok untuk game kelas.
+          </p>
+        </div>
+      </div>
+      <div class="m5-callout">
+        <b>Tip melihat apakah siswa sudah bermain:</b> setelah terbit, buka
+        halaman kelola game (<i>Game dashboard</i>) dari GDevelop. Kartu
+        <b>Analytics</b> menampilkan jumlah sesi bermain secara gratis. Data
+        yang lebih rinci memerlukan langganan dan <b>tidak</b> dibutuhkan di
+        kursus ini.
+      </div>
+    </section>
+
+    <section class="m5-sec">
+      <div class="m5-sec-h">
+        <span class="m5-num">04</span>
+        <h2>Opsional: Ekspor ke Folder (Itch.io atau Server Sekolah)</h2>
+      </div>
+      <p class="m5-p">
+        Lewati bagian ini bila cukup memakai gd.games. Klik <b>Share</b> &rarr;
+        pilih <b>Web (for web gaming platforms)</b> &rarr; simpan hasil ekspor
+        ke sebuah folder di komputer. Folder itu berisi berkas
+        <code>index.html</code> beserta asetnya. Untuk Itch.io, kompres folder
+        menjadi <code>.zip</code> lalu unggah. Mengunggah ke LMS sekolah
+        biasanya perlu bantuan admin LMS.
+      </p>
+    </section>
+
+    <section class="m5-sec">
+      <div class="m5-sec-h">
+        <span class="m5-num">05</span>
+        <h2>Sekadar Mengenal: Ekspor Android</h2>
+      </div>
+      <p class="m5-p">
+        Menu <b>Share &rarr; Mobile</b> dapat membuat berkas Android untuk
+        dipasang di ponsel tanpa internet. Fitur ini hanya diperkenalkan.
+      </p>
+      <div class="m5-callout">
+        <b>Catatan Kurikulum Ramah Non-IT:</b> jalur publikasi wajib cukup
+        <b>gd.games</b>. Ekspor folder, Android, maupun Desktop
+        (Windows/macOS/Linux) tidak diwajibkan dan tidak dinilai.
+      </div>
+    </section>
+
+    <div class="m5-foot">
+      <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+      <span>Modul 5 &middot; Unit 5.2: Publikasi Web Instan</span>
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .m5-doc ============ -->

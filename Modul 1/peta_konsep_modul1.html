@@ -1,0 +1,381 @@
+<!-- ============================================================= -->
+<!-- MODUL 1 - BAGIAN 3/3: PETA KONSEP & ALUR MATERI               -->
+<!-- Desain Minimalis & Lucu terinspirasi TinyHandsPlay.           -->
+<!-- Tempel MULAI dari <style> hingga akhir <div class="th-m1">    -->
+<!-- ke editor Raw HTML Open edX Studio.                           -->
+<!-- Font px !important, murni ASCII + entitas HTML, tanpa script. -->
+<!-- ============================================================= -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  .th-m1{
+    --bg-a:#E5DCFF;
+    --bg-b:#D2EDF4;
+    --bg-c:#FFE4D4;
+    --bg-d:#D4F3E2;
+    --surface:rgba(255,255,255,0.95);
+    --tile:#F6F2FD;
+    --tip-bg:#FFF6E5;
+    --tip-bd:#FFE2AE;
+    --ink:#3D3D3D;
+    --ink-head:#4B3F9E;
+    --purple:#7C6BBF;
+    --purple-soft:#EEE8FA;
+    --purple-dark:#5A4FA3;
+    --teal-1:#1E8A7A;
+    --teal-2:#166C60;
+    --font-disp:'Fredoka','Nunito','Segoe UI',system-ui,sans-serif;
+    --font-body:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif;
+    background:linear-gradient(135deg,var(--bg-a) 0%,var(--bg-b) 35%,var(--bg-c) 70%,var(--bg-d) 100%) !important;
+    color:var(--ink) !important;
+    font-family:var(--font-body) !important;
+    font-size:16px !important;
+    line-height:1.72 !important;
+    font-weight:600 !important;
+    font-style:normal !important;
+    text-transform:none !important;
+    text-align:left !important;
+    letter-spacing:normal !important;
+    padding:32px 20px 48px !important;
+    margin:0 auto !important;
+    border-radius:24px !important;
+    box-sizing:border-box !important;
+    -webkit-font-smoothing:antialiased;
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+  }
+  .th-m1 *{ box-sizing:border-box !important; }
+  .th-m1 .th-wrap{ max-width:780px !important; margin:0 auto !important; }
+  .th-m1 p,.th-m1 h1,.th-m1 h2,.th-m1 h3{ margin:0 !important; padding:0 !important; font-style:normal !important; text-transform:none !important; }
+  .th-m1 b,.th-m1 strong{ font-weight:800 !important; color:#2D2D2D !important; font-size:inherit !important; }
+  .th-m1 i,.th-m1 em{ font-style:italic !important; font-weight:inherit !important; font-size:inherit !important; }
+
+  /* Hero Card (Playful Teal) */
+  .th-m1 .th-hero{
+    display:flex !important;
+    align-items:center !important;
+    gap:26px !important;
+    background:linear-gradient(135deg,var(--teal-1),var(--teal-2)) !important;
+    color:#FFFFFF !important;
+    border-radius:28px !important;
+    padding:30px 34px !important;
+    box-shadow:0 10px 28px rgba(22,108,96,0.24) !important;
+  }
+  .th-m1 .th-hero-art{
+    flex:none !important;
+    width:136px !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+  }
+  .th-m1 .th-hero-body{ flex:1 !important; min-width:0 !important; }
+  .th-m1 .th-pill-top{
+    display:inline-block !important;
+    background:rgba(255,255,255,0.94) !important;
+    color:var(--teal-2) !important;
+    font-family:var(--font-body) !important;
+    font-size:13px !important;
+    font-weight:900 !important;
+    padding:4px 14px !important;
+    border-radius:999px !important;
+    margin-bottom:12px !important;
+  }
+  .th-m1 .th-hero h1{
+    font-family:var(--font-disp) !important;
+    font-size:31px !important;
+    line-height:1.16 !important;
+    font-weight:700 !important;
+    color:#FFFFFF !important;
+    text-shadow:0 1px 2px rgba(0,0,0,0.12) !important;
+  }
+  .th-m1 .th-hero-sub{
+    font-family:var(--font-body) !important;
+    font-size:16px !important;
+    line-height:1.58 !important;
+    font-weight:700 !important;
+    color:rgba(255,255,255,0.94) !important;
+    margin-top:10px !important;
+  }
+
+  /* Main White Card */
+  .th-m1 .th-card{
+    margin-top:22px !important;
+    background:var(--surface) !important;
+    border-radius:28px !important;
+    padding:30px 32px !important;
+    box-shadow:0 6px 24px rgba(90,70,140,0.08) !important;
+  }
+  .th-m1 .th-card h2{
+    font-family:var(--font-disp) !important;
+    font-size:22px !important;
+    line-height:1.25 !important;
+    font-weight:700 !important;
+    color:var(--ink-head) !important;
+    margin-bottom:10px !important;
+  }
+  .th-m1 .th-p{
+    font-family:var(--font-body) !important;
+    font-size:15.5px !important;
+    line-height:1.72 !important;
+    font-weight:600 !important;
+    color:var(--ink) !important;
+  }
+
+  /* Visual Concept Map Flow Strip */
+  .th-m1 .th-map{
+    margin-top:18px !important;
+    padding:20px 18px !important;
+    background:#FAF8FF !important;
+    border:1.5px dashed rgba(124,107,191,0.32) !important;
+    border-radius:22px !important;
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:10px !important;
+  }
+  .th-m1 .th-node{
+    padding:10px 14px !important;
+    border-radius:16px !important;
+    font-family:var(--font-disp) !important;
+    font-size:14px !important;
+    line-height:1.25 !important;
+    font-weight:700 !important;
+    text-align:center !important;
+    box-shadow:0 3px 10px rgba(90,70,140,0.08) !important;
+  }
+  .th-m1 .th-node span{
+    display:block !important;
+    font-family:var(--font-body) !important;
+    font-size:11.5px !important;
+    font-weight:800 !important;
+    opacity:0.86 !important;
+    margin-top:2px !important;
+  }
+  .th-m1 .th-n1{ background:#E6F7EC !important; color:#1E6B3A !important; }
+  .th-m1 .th-n2{ background:#EFE9FF !important; color:#4B3F9E !important; }
+  .th-m1 .th-n3{ background:#E3F4FA !important; color:#1A6582 !important; }
+  .th-m1 .th-n4{ background:#FFF3D6 !important; color:#8A5200 !important; }
+  .th-m1 .th-n5{ background:#FFE7DF !important; color:#9E3A1C !important; }
+  .th-m1 .th-arr{
+    font-family:var(--font-disp) !important;
+    font-size:18px !important;
+    font-weight:700 !important;
+    color:var(--purple) !important;
+    flex:none !important;
+  }
+
+  /* Stepping-Stone Unit List */
+  .th-m1 .th-divider{
+    margin:26px 0 22px !important;
+    border-top:1.5px dashed rgba(90,70,140,0.18) !important;
+  }
+  .th-m1 .th-units{
+    display:flex !important;
+    flex-direction:column !important;
+    gap:12px !important;
+    margin-top:16px !important;
+  }
+  .th-m1 .th-unit{
+    display:flex !important;
+    align-items:flex-start !important;
+    gap:14px !important;
+    background:var(--tile) !important;
+    border-radius:20px !important;
+    padding:16px 20px !important;
+  }
+  .th-m1 .th-unit-pill{
+    font-family:var(--font-body) !important;
+    font-size:12.5px !important;
+    font-weight:900 !important;
+    padding:5px 12px !important;
+    border-radius:999px !important;
+    flex:none !important;
+    margin-top:2px !important;
+  }
+  .th-m1 .th-u1{ background:#D8F3E1 !important; color:#1E6B3A !important; }
+  .th-m1 .th-u2{ background:#E6DCFF !important; color:#4B3F9E !important; }
+  .th-m1 .th-u3{ background:#D4EEF8 !important; color:#1A6582 !important; }
+  .th-m1 .th-u4{ background:#FFEAB8 !important; color:#8A5200 !important; }
+  .th-m1 .th-u5{ background:#FFD9CC !important; color:#9E3A1C !important; }
+
+  .th-m1 .th-unit-body h3{
+    font-family:var(--font-disp) !important;
+    font-size:17px !important;
+    line-height:1.3 !important;
+    font-weight:700 !important;
+    color:var(--ink-head) !important;
+    margin-bottom:4px !important;
+  }
+  .th-m1 .th-unit-body p{
+    font-family:var(--font-body) !important;
+    font-size:14.5px !important;
+    line-height:1.64 !important;
+    font-weight:600 !important;
+    color:#4B485A !important;
+  }
+
+  /* Footer */
+  .th-m1 .th-foot{
+    margin-top:22px !important;
+    padding-top:16px !important;
+    border-top:1.5px dashed rgba(90,70,140,0.18) !important;
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:8px 14px !important;
+    font-size:13px !important;
+    font-weight:700 !important;
+    color:#716A84 !important;
+  }
+  .th-m1 .th-foot-tag{
+    background:var(--purple-soft) !important;
+    color:var(--purple-dark) !important;
+    padding:4px 12px !important;
+    border-radius:999px !important;
+    font-size:12.5px !important;
+    font-weight:800 !important;
+  }
+
+  @media (max-width:680px){
+    .th-m1{ padding:20px 14px 32px !important; border-radius:18px !important; }
+    .th-m1 .th-hero{ flex-direction:column !important; text-align:center !important; padding:26px 22px !important; gap:18px !important; }
+    .th-m1 .th-card{ padding:24px 20px !important; border-radius:22px !important; }
+    .th-m1 .th-hero h1{ font-size:26px !important; }
+    .th-m1 .th-unit{ flex-direction:column !important; gap:8px !important; }
+    .th-m1 .th-arr{ display:none !important; }
+  }
+  @media print{
+    .th-m1{ background:#FFFFFF !important; padding:0 !important; }
+    .th-m1 .th-hero,.th-m1 .th-card,.th-m1 .th-unit{ break-inside:avoid; }
+  }
+</style>
+
+<div class="th-m1">
+  <div class="th-wrap">
+    <!-- HERO FEATURE CARD -->
+    <div class="th-hero">
+      <div class="th-hero-art" aria-hidden="true">
+        <svg width="130" height="118" viewBox="0 0 130 118" fill="none">
+          <!-- Cute folded pastel treasure map -->
+          <path d="M16 30L46 20L84 32L114 22V90L84 100L46 88L16 98V30Z" fill="#FFF8E7"/>
+          <path d="M46 20L84 32V100L46 88V20Z" fill="#F4ECDA"/>
+          <!-- Dashed cute journey path -->
+          <path d="M29 76C38 62 52 68 64 56C74 46 88 58 99 42" stroke="#1E8A7A" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="5 6"/>
+          <!-- Start pin & end star -->
+          <circle cx="29" cy="76" r="6" fill="#52D17A"/>
+          <circle cx="64" cy="56" r="5" fill="#7C6BBF"/>
+          <circle cx="99" cy="42" r="8" fill="#FFB938"/>
+          <path d="M99 37L100.6 40.3L104.2 40.8L101.6 43.3L102.2 46.9L99 45.2L95.8 46.9L96.4 43.3L93.8 40.8L97.4 40.3L99 37Z" fill="#FFFFFF"/>
+          <!-- Sparkles -->
+          <circle cx="22" cy="18" r="4" fill="#FFE07D"/>
+          <circle cx="112" cy="14" r="3.5" fill="#A7F3B5"/>
+        </svg>
+      </div>
+      <div class="th-hero-body">
+        <span class="th-pill-top">Modul 1 &middot; Peta Konsep</span>
+        <h1>Peta Konsep &amp; Alur Belajar Modul 1</h1>
+        <p class="th-hero-sub">
+          Lima langkah bertahap yang saling terhubung&mdash;dari memahami
+          fondasi belajar bermain hingga menghasilkan draf GDD game edukatif
+          Anda sendiri.
+        </p>
+      </div>
+    </div>
+
+    <!-- MAIN WHITE CARD -->
+    <div class="th-card">
+      <h2>Alur Keterhubungan Konsep</h2>
+      <p class="th-p">
+        Setiap topik di Modul 1 menjadi pijakan langsung bagi topik berikutnya
+        agar proses merancang terasa ringan, runtut, dan menyenangkan:
+      </p>
+
+      <!-- VISUAL CONCEPT MAP NODES -->
+      <div class="th-map">
+        <div class="th-node th-n1">1. Fondasi GBL<span>4 Ranah &amp; Magic Circle</span></div>
+        <span class="th-arr" aria-hidden="true">&rarr;</span>
+        <div class="th-node th-n2">2. MDA &amp; DPE<span>4 Lapisan Desain</span></div>
+        <span class="th-arr" aria-hidden="true">&rarr;</span>
+        <div class="th-node th-n3">3. Alur &amp; LM&ndash;GM<span>Loop, Flow, Feedback</span></div>
+        <span class="th-arr" aria-hidden="true">&rarr;</span>
+        <div class="th-node th-n4">4. Dokumen GDD<span>One-Sheet &amp; 10-Page</span></div>
+        <span class="th-arr" aria-hidden="true">&rarr;</span>
+        <div class="th-node th-n5">5. EcoSort &amp; Tugas 1<span>Cetak Biru Siap Pakai</span></div>
+      </div>
+
+      <div class="th-divider"></div>
+
+      <h2>Rincian 5 Unit Bacaan Modul 1</h2>
+      <div class="th-units">
+        <div class="th-unit">
+          <span class="th-unit-pill th-u1">Unit 1.1</span>
+          <div class="th-unit-body">
+            <h3>Pengertian &amp; Ruang Lingkup Game Edukatif (GBL)</h3>
+            <p>
+              Definisi game edukatif, <i>playful learning</i>, empat fondasi
+              belajar (kognitif, motivasional, afektif, sosiokultural), siklus
+              <i>Magic Circle</i>, serta batas pembeda dengan gamifikasi.
+            </p>
+          </div>
+        </div>
+
+        <div class="th-unit">
+          <span class="th-unit-pill th-u2">Unit 1.2</span>
+          <div class="th-unit-body">
+            <h3>Kerangka Kerja MDA &amp; DPE (<i>Design, Play, Experience</i>)</h3>
+            <p>
+              Alasan perluasan MDA menjadi DPE, batas kendali perancang, empat
+              lapisan inti DPE, fondasi teknologi, serta hierarki penyelesaian
+              konflik desain antarlapisan.
+            </p>
+          </div>
+        </div>
+
+        <div class="th-unit">
+          <span class="th-unit-pill th-u3">Unit 1.3</span>
+          <div class="th-unit-body">
+            <h3>Metodologi Perancangan Alur Permainan Edukatif</h3>
+            <p>
+              Analisis pemain dan miskonsepsi, <i>Core Gameplay Loop</i>
+              (mikro/makro &amp; integrasi endogen), pemetaan 6 pola mekanik
+              LM&ndash;GM, <i>Flow</i>, <i>scaffolding</i>, dan <i>graceful
+              failure</i>.
+            </p>
+          </div>
+        </div>
+
+        <div class="th-unit">
+          <span class="th-unit-pill th-u4">Unit 1.4</span>
+          <div class="th-unit-body">
+            <h3>Penyusunan <i>Game Design Document</i> (GDD)</h3>
+            <p>
+              Prinsip GDD sebagai dokumen hidup (<i>living document</i>),
+              anatomi <i>One-Sheet Proposal</i>, adaptasi 10 halaman Scott
+              Rogers, dan komponen wajib GDD khusus pendidikan.
+            </p>
+          </div>
+        </div>
+
+        <div class="th-unit">
+          <span class="th-unit-pill th-u5">Unit 1.5</span>
+          <div class="th-unit-body">
+            <h3>Studi Kasus Terpadu: <i>EcoSort</i> &amp; Tugas 1</h3>
+            <p>
+              Bedah lengkap <i>One-Sheet</i>, adaptasi <i>Ten-Page</i>, matriks
+              MDA&ndash;DPE, dan <i>storyboard</i> 4 layar untuk <i>EcoSort</i>,
+              dilanjutkan penyusunan <b>Tugas 1: Draf GDD Ringkas</b>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="th-foot">
+        <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+        <span class="th-foot-tag">Modul 1 &middot; Peta Konsep (3/3)</span>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .th-m1 ============ -->

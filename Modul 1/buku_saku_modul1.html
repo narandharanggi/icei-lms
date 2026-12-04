@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buku Saku Modul 1 - Merancang Game Edukatif</title>
+  <style>
+    @page {
+      size: A5 portrait;
+      margin: 0;
+    }
+    :root {
+      --canvas: #EEF2F6;
+      --paper: #FFFFFF;
+      --soft: #F5F7FA;
+      --tint: #EDF2F8;
+      --ink: #1F2937;
+      --ink-soft: #4B5563;
+      --ink-muted: #6B7280;
+      --accent: #2B4C7E;
+      --accent-dark: #1E365C;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --font: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 10.5pt;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding: 24px 16px 48px;
+    }
+
+    /* Bar petunjuk cetak (hilang saat cetak PDF) */
+    .print-bar {
+      max-width: 148mm;
+      margin: 0 auto 18px;
+      padding: 10px 14px;
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--ink-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .print-bar strong { color: var(--ink); }
+
+    /* Halaman Buku Saku A5 (148mm x 210mm) */
+    .page {
+      width: 148mm;
+      height: 210mm;
+      margin: 0 auto 22px;
+      background: var(--paper);
+      border-radius: 6px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      padding: 11mm 12mm 10.5mm;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      page-break-after: always;
+      break-after: page;
+      overflow: hidden;
+    }
+    .page:last-of-type {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Running header & footer tiap halaman */
+    .p-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+      font-family: var(--mono);
+      font-size: 7.2pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .p-head .tag { color: var(--accent); font-weight: 600; }
+    .p-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.3pt;
+      color: var(--ink-muted);
+    }
+    .p-foot .pg {
+      font-family: var(--mono);
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Tipografi */
+    h1 {
+      font-size: 20pt;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    h2 {
+      font-size: 12.5pt;
+      line-height: 1.28;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    h3 {
+      font-size: 9.4pt;
+      line-height: 1.32;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    p {
+      font-size: 8.5pt;
+      line-height: 1.54;
+      color: var(--ink-soft);
+    }
+    p + p { margin-top: 5px; }
+    b, strong { font-weight: 600; color: var(--ink); }
+    ul, ol { padding-left: 15px; margin-top: 4px; }
+    li {
+      font-size: 8.2pt;
+      line-height: 1.48;
+      color: var(--ink-soft);
+      margin: 3px 0;
+    }
+
+    /* Komponen kartu & grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .card {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 9.5px;
+    }
+    .card.accent {
+      background: var(--tint);
+      border-color: var(--border-strong);
+      border-left: 3px solid var(--accent);
+    }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 6.7pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .callout {
+      margin-top: 8px;
+      padding: 7.5px 10px;
+      background: var(--tint);
+      border-left: 3px solid var(--accent);
+      border-radius: 5px;
+      font-size: 8.2pt;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+
+    /* Tabel ringkas buku saku */
+    table.mini {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 7px;
+      font-size: 7.8pt;
+      line-height: 1.42;
+      border: 1px solid var(--border);
+    }
+    table.mini th {
+      background: var(--soft);
+      color: var(--ink);
+      font-weight: 600;
+      text-align: left;
+      padding: 5px 6.5px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+    table.mini td {
+      color: var(--ink-soft);
+      padding: 5px 6.5px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.mini tr:last-child td { border-bottom: none; }
+    table.mini td:first-child { font-weight: 600; color: var(--ink); }
+
+    /* Slot rekomendasi gambar */
+    .img-slot {
+      margin-top: 8px;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 7px;
+      background: var(--soft);
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .img-slot .slot-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 6.7pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 2px 8px;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .img-slot p {
+      font-size: 7.6pt;
+      line-height: 1.42;
+      color: var(--ink-muted);
+    }
+
+    /* Sampul */
+    .cover {
+      padding: 15mm 13mm 12mm;
+      border-top: 6px solid var(--accent);
+    }
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 8pt;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .cover-title { margin-top: 18px; }
+    .cover-sub {
+      margin-top: 10px;
+      font-size: 9.5pt;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+    .cover-slot {
+      margin-top: 20px;
+      min-height: 58mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .cover-toc {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+      margin-top: 8px;
+      font-size: 8.2pt;
+      color: var(--ink-soft);
+    }
+    .toc-item span {
+      font-family: var(--mono);
+      color: var(--accent);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    /* Diagram SVG */
+    .svg-box {
+      margin-top: 8px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 9px;
+    }
+    .svg-box svg { width: 100%; height: auto; display: block; }
+
+    /* Lembar kerja siap tulis */
+    .ws-box {
+      margin-top: 7px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 6.5px 9px;
+      background: var(--paper);
+    }
+    .ws-line {
+      border-bottom: 1px dotted var(--border-strong);
+      height: 15px;
+      margin-top: 2px;
+    }
+    .sb-canvas {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 6px;
+    }
+    .sb-frame {
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 6px 8px;
+      min-height: 22mm;
+      background: var(--soft);
+    }
+    .sb-frame span {
+      font-family: var(--mono);
+      font-size: 6.8pt;
+      color: var(--accent);
+      font-weight: 600;
+      display: block;
+    }
+
+    /* Checklist self-check */
+    .chk-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 6px;
+    }
+    .chk-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      padding: 5.5px 8px;
+      margin: 4.5px 0;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 8pt;
+      line-height: 1.44;
+    }
+    .chk-box {
+      width: 12px;
+      height: 12px;
+      border: 1.5px solid var(--accent);
+      border-radius: 3px;
+      flex: none;
+      margin-top: 2px;
+      background: var(--paper);
+    }
+
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .print-bar { display: none; }
+      .page {
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+        width: 148mm;
+        height: 210mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="print-bar">
+    <span><strong>Pratinjau Buku Saku Modul 1 (A5 &middot; 8 Halaman)</strong> &mdash; Siap disimpan ke PDF.</span>
+    <span>Tekan <strong>Ctrl + P</strong> &rarr; Paper: <strong>A5</strong> &rarr; Margins: <strong>None</strong></span>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- HALAMAN 1: SAMPUL BUKU SAKU                               -->
+  <!-- ========================================================= -->
+  <section class="page cover">
+    <div class="cover-top">
+      <span>Buku Saku &middot; Modul 1</span>
+      <span>Microcredential 2026</span>
+    </div>
+
+    <div class="cover-title">
+      <h1>Merancang Game Edukatif:<br>Dari Tujuan Belajar ke Cetak Biru GDD</h1>
+      <p class="cover-sub">
+        Panduan saku pendamping LMS (Unit 1.1&ndash;1.5) berisi peta konsep
+        cepat, katalog mekanik belajar, contoh jadi <i>EcoSort</i>, lembar kerja
+        Tugas 1, dan daftar periksa kualitas rancangan.
+      </p>
+    </div>
+
+    <div class="img-slot cover-slot">
+      <span class="slot-tag">Slot Gambar 1 &middot; Ilustrasi Sampul (Rasio 4:3)</span>
+      <p>
+        <b>Saran Visual:</b> Ilustrasi vektor modern bergaya editorial tenang
+        (palet biru-slate, putih, dan aksen hijau lembut) menampilkan meja
+        perancangan guru: kartu ide, sketsa layar game sederhana, dan ikon
+        pembelajaran yang menyatu.
+      </p>
+    </div>
+
+    <div class="cover-toc">
+      <span class="kicker">Isi Buku Saku Ini</span>
+      <div class="toc-grid">
+        <div class="toc-item"><span>02</span> GBL vs. Gamifikasi &amp; 4 Fondasi</div>
+        <div class="toc-item"><span>03</span> Peta Cepat MDA &amp; 4 Lapisan DPE</div>
+        <div class="toc-item"><span>04</span> Katalog 6 Mekanik LM&ndash;GM &amp; Flow</div>
+        <div class="toc-item"><span>05</span> Panduan Ringkas One-Sheet &amp; GDD</div>
+        <div class="toc-item"><span>06</span> Contoh Jadi: Studi Kasus EcoSort</div>
+        <div class="toc-item"><span>07</span> Lembar Kerja Siap Isi (Tugas 1)</div>
+        <div class="toc-item"><span>08</span> Daftar Periksa Mandiri &amp; Referensi</div>
+      </div>
+    </div>
+
+    <div class="p-foot">
+      <span>Pengembangan Game Edukatif Berbasis GDevelop</span>
+      <span class="pg">01</span>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- HALAMAN 2: GBL VS GAMIFIKASI & 4 FONDASI                  -->
+  <!-- ========================================================= -->
+  <section class="page">
+    <div class="p-head">
+      <span class="tag">Peta Cepat 01</span>
+      <span>Fondasi Game-Based Learning</span>
+    </div>
+
+    <h2>Game Edukatif (Endogen) vs. Gamifikasi (Eksogen)</h2>
+    <p>
+      Tujuan utama Modul 1 adalah memastikan permainan Anda tidak terjebak pada
+      <i>Chocolate-Coated Cabbage</i> (kuis teks biasa yang sekadar ditempeli
+      poin), melainkan menyatukan materi langsung ke dalam aturan bermain.
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="kicker">Hindari Sebagai Produk Akhir</span>
+        <h3>Gamifikasi (Eksogen)</h3>
+        <ul>
+          <li>Menempelkan skor, bintang, atau <i>leaderboard</i> di atas soal biasa.</li>
+          <li>Esensi tugas belajar tidak berubah.</li>
+          <li>Rentan memicu siswa menebak cepat demi poin (<i>gaming the system</i>).</li>
+        </ul>
+      </div>
+      <div class="card accent">
+        <span class="kicker">Target Rancangan Anda</span>
+        <h3>Game Edukatif (Endogen)</h3>
+        <ul>
+          <li>Konsep materi menyatu menjadi aturan dan konflik permainan.</li>
+          <li>Siswa menang <b>karena menerapkan pemahaman materi</b>.</li>
+          <li>Umpan balik menjelaskan sebab-akibat konsep secara alami.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="img-slot">
+      <span class="slot-tag">Slot Gambar 2 &middot; Ilustrasi Perbandingan (Rasio 16:7)</span>
+      <p>
+        <b>Saran Visual:</b> Infografik dua panel berdampingan &mdash; Kiri:
+        layar kuis pilihan ganda dengan stiker bintang (label <i>Eksogen</i>);
+        Kanan: layar siswa menyeret sampah ke tong warna atau memotong balok
+        pecahan (label <i>Endogen</i>).
+      </p>
+    </div>
+
+    <h3 style="margin-top:12px;">Empat Fondasi Belajar dalam Game (Plass dkk., 2015)</h3>
+    <div class="grid-2">
+      <div class="card">
+        <span class="kicker">1. Kognitif</span>
+        <p>Membangun model mental lewat <i>scaffolding</i>, informasi tepat waktu, dan <i>graceful failure</i>.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">2. Motivasional</span>
+        <p>Menjaga tantangan optimal (<i>Flow</i>) agar minat sesaat tumbuh menjadi minat belajar jangka panjang.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">3. Afektif</span>
+        <p>Desain visual ramah (bentuk lembut, warna nyaman) yang memicu emosi positif bagi kognisi.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">4. Sosiokultural</span>
+        <p>Belajar melalui kolaborasi, diskusi strategi, pengamatan rekan, dan penghayatan peran.</p>
+      </div>
+    </div>
+
+    <div class="svg-box">
+      <svg viewBox="0 0 460 58" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Siklus Magic Circle">
+        <rect x="4" y="8" width="130" height="42" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+        <text x="69" y="25" text-anchor="middle" font-size="9" font-weight="700" fill="#2B4C7E" font-family="sans-serif">1. CHALLENGE</text>
+        <text x="69" y="39" text-anchor="middle" font-size="8" fill="#4B5563" font-family="sans-serif">Tantangan &amp; aturan</text>
+        <path d="M138 29 L160 29" stroke="#2B4C7E" stroke-width="1.5" marker-end="url(#arr)"/>
+        <rect x="165" y="8" width="130" height="42" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+        <text x="230" y="25" text-anchor="middle" font-size="9" font-weight="700" fill="#2B4C7E" font-family="sans-serif">2. RESPONSE</text>
+        <text x="230" y="39" text-anchor="middle" font-size="8" fill="#4B5563" font-family="sans-serif">Aksi &amp; strategi siswa</text>
+        <path d="M299 29 L321 29" stroke="#2B4C7E" stroke-width="1.5"/>
+        <polygon points="321,25 327,29 321,33" fill="#2B4C7E"/>
+        <polygon points="160,25 166,29 160,33" fill="#2B4C7E"/>
+        <rect x="326" y="8" width="130" height="42" rx="6" fill="#EDF2F8" stroke="#2B4C7E" stroke-width="1.2"/>
+        <text x="391" y="25" text-anchor="middle" font-size="9" font-weight="700" fill="#2B4C7E" font-family="sans-serif">3. FEEDBACK</text>
+        <text x="391" y="39" text-anchor="middle" font-size="8" fill="#4B5563" font-family="sans-serif">Umpan balik &amp; refleksi</text>
+      </svg>
+    </div>
+
+    <div class="p-foot">
+      <span>Buku Saku Modul 1 &middot; Pengertian &amp; Fondasi GBL</span>
+      <span class="pg">02</span>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- HALAMAN 3: KERANGKA MDA & 4 LAPISAN DPE                   -->
+  <!-- ========================================================= -->
+  <section class="page">
+    <div class="p-head">
+      <span class="tag">Peta Cepat 02</span>
+      <span>Kerangka Kerja MDA &amp; DPE</span>
+    </div>
+
+    <h2>Menyatukan Pedagogi &amp; Permainan dengan DPE</h2>
+    <p>
+      Kerangka <b>MDA</b> (<i>Mechanics&ndash;Dynamics&ndash;Aesthetics</i>)
+      ideal untuk membedah aturan main, sedangkan <b>DPE</b>
+      (<i>Design&ndash;Play&ndash;Experience</i>; Winn, 2009) melengkapinya
+      dengan dimensi pembelajaran, cerita, dan antarmuka.
+    </p>
+
+    <div class="svg-box">
+      <svg viewBox="0 0 460 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hierarki 4 Lapisan DPE">
+        <text x="8" y="13" font-size="8.5" font-weight="700" fill="#2B4C7E" font-family="sans-serif">HIERARKI PRIORITAS DPE SAAT TERJADI BENTURAN DESAIN (ATAS &rarr; BAWAH)</text>
+        <rect x="8" y="21" width="290" height="21" rx="4" fill="#2B4C7E"/>
+        <text x="18" y="35" font-size="8.5" font-weight="700" fill="#FFFFFF" font-family="sans-serif">1. LEARNING LAYER (Konten &amp; Pedagogi &rarr; Learning)</text>
+        <text x="308" y="35" font-size="8" font-weight="600" fill="#2B4C7E" font-family="sans-serif">Prioritas utama (kaku)</text>
+
+        <rect x="8" y="46" width="290" height="20" rx="4" fill="#FFFFFF" stroke="#2B4C7E" stroke-width="1"/>
+        <text x="18" y="59" font-size="8.5" font-weight="600" fill="#1F2937" font-family="sans-serif">2. STORYTELLING LAYER (Narasi &amp; Tokoh &rarr; Story)</text>
+        <text x="308" y="59" font-size="8" fill="#4B5563" font-family="sans-serif">Menopang materi</text>
+
+        <rect x="8" y="70" width="290" height="20" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+        <text x="18" y="83" font-size="8.5" font-weight="600" fill="#1F2937" font-family="sans-serif">3. GAMEPLAY LAYER (Mechanics &rarr; Dynamics &rarr; Affect)</text>
+        <text x="308" y="83" font-size="8" fill="#4B5563" font-family="sans-serif">Lentur (diubah bila konflik)</text>
+
+        <rect x="8" y="94" width="290" height="20" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+        <text x="18" y="107" font-size="8.5" font-weight="600" fill="#1F2937" font-family="sans-serif">4. USER EXPERIENCE (UI &rarr; Interactivity &rarr; Engagement)</text>
+        <text x="308" y="107" font-size="8" fill="#4B5563" font-family="sans-serif">Paling lentur (transparan)</text>
+
+        <line x1="8" y1="122" x2="452" y2="122" stroke="#2B4C7E" stroke-width="2" stroke-dasharray="4 3"/>
+      </svg>
+    </div>
+
+    <table class="mini">
+      <thead>
+        <tr>
+          <th style="width:24%;">Lapisan DPE</th>
+          <th style="width:26%;"><i>Design</i> (Guru)</th>
+          <th style="width:25%;"><i>Play</i> (Siswa)</th>
+          <th style="width:25%;"><i>Experience</i></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1. Learning</td>
+          <td>Materi, CP Bloom, metode ajar</td>
+          <td>Aktivitas belajar langsung</td>
+          <td>Pemahaman &amp; keterampilan</td>
+        </tr>
+        <tr>
+          <td>2. Storytelling</td>
+          <td>Tokoh, latar, konflik cerita</td>
+          <td>Pilihan alur oleh pemain</td>
+          <td>Empati &amp; penghayatan</td>
+        </tr>
+        <tr>
+          <td>3. Gameplay</td>
+          <td>Aturan, skor, nyawa (<i>Mechanics</i>)</td>
+          <td>Strategi &amp; ritme (<i>Dynamics</i>)</td>
+          <td>Emosi bermain (<i>Affect</i>)</td>
+        </tr>
+        <tr>
+          <td>4. UX</td>
+          <td>Tata letak, warna, tombol (<i>UI</i>)</td>
+          <td>Kemudahan interaksi</td>
+          <td>Keterlibatan penuh (<i>Flow</i>)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <b>Batas Kendali Guru:</b> Perancang <b>hanya mengendalikan lapisan
+      <i>Design</i></b>. Karena cara bermain (<i>Play</i>) dipengaruhi latar
+      belakang tiap siswa, pengalaman akhir (<i>Experience</i>) wajib divalidasi
+      lewat uji coba (<i>playtesting</i>) secara berulang.
+    </div>
+
+    <div class="grid-2" style="margin-top:10px;">
+      <div class="card">
+        <span class="kicker">Skala Mikro</span>
+        <h3>Gunakan MDA Saat...</h3>
+        <p>Menyetel aturan main yang terlalu sulit, terlalu lambat, atau kurang menantang saat uji prototipe.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">Skala Makro</span>
+        <h3>Gunakan DPE Saat...</h3>
+        <p>Menyusun cetak biru awal agar kurikulum, narasi, mekanika, antarmuka, dan perangkat sekolah selaras.</p>
+      </div>
+    </div>
+
+    <div class="p-foot">
+      <span>Buku Saku Modul 1 &middot; Kerangka MDA &amp; DPE</span>
+      <span class="pg">03</span>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- HALAMAN 4: KATALOG 6 POLA MEKANIK LM-GM & FLOW            -->
+  <!-- ========================================================= -->
+  <section class="page">
+    <div class="p-head">
+      <span class="tag">Katalog Praktis</span>
+      <span>6 Pola Mekanik LM&ndash;GM &amp; Flow</span>
+    </div>
+
+    <h2>Memilih Mekanik yang Cocok untuk Tujuan Belajar</h2>
+    <p>
+      Gunakan katalog berikut untuk menerjemahkan kata kerja kompetensi
+      (<i>Learning Mechanics</i>) menjadi aksi bermain (<i>Game Mechanics</i>)
+      secara endogen:
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="kicker">Pola 1 &middot; Mengklasifikasi</span>
+        <h3>Seret &amp; Pilah (<i>Drag &amp; Sort</i>)</h3>
+        <p><b>Cocok untuk:</b> IPA, Bahasa, Biologi. Siswa mengelompokkan objek sesuai ciri esensial (contoh: Organik vs. Anorganik).</p>
+      </div>
+      <div class="card">
+        <span class="kicker">Pola 2 &middot; Mengurutkan</span>
+        <h3>Susun Jalur (<i>Sequencing</i>)</h3>
+        <p><b>Cocok untuk:</b> Sejarah, Algoritma, Prosedur. Siswa menata kronologi peristiwa atau tahapan proses agar sistem berjalan.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">Pola 3 &middot; Memasangkan</span>
+        <h3>Cocokkan Pasangan (<i>Matching</i>)</h3>
+        <p><b>Cocok untuk:</b> Matematika, Kosakata, Seni. Menghubungkan nilai ekuivalen, simbol notasi, atau pasangan definisi.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">Pola 4 &middot; Teka-Teki</span>
+        <h3>Manipulasi Spasial (<i>Puzzle</i>)</h3>
+        <p><b>Cocok untuk:</b> Fisika, Geometri, Pecahan. Memotong, memutar, atau menyeimbangkan objek untuk memecahkan rintangan.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">Pola 5 &middot; Simulasi</span>
+        <h3>Atur Variabel (<i>Simulation</i>)</h3>
+        <p><b>Cocok untuk:</b> Ekonomi, Ekologi, Kimia. Menggeser parameter untuk mengamati dampak sebab-akibat secara langsung.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">Pola 6 &middot; Dilema</span>
+        <h3>Pilihan Bercabang (<i>Role-Play</i>)</h3>
+        <p><b>Cocok untuk:</b> PPKn, Sosiologi, Kesehatan. Mengevaluasi etika dan konsekuensi keputusan dalam skenario nyata.</p>
+      </div>
+    </div>
+
+    <div class="svg-box" style="margin-top:11px;">
+      <svg viewBox="0 0 460 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafik Flow Channel">
+        <line x1="42" y1="72" x2="210" y2="72" stroke="#6B7280" stroke-width="1.2"/>
+        <line x1="42" y1="72" x2="42" y2="10" stroke="#6B7280" stroke-width="1.2"/>
+        <polygon points="42,72 175,14 205,36 72,72" fill="#EDF2F8"/>
+        <line x1="42" y1="54" x2="180" y2="12" stroke="#2B4C7E" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <line x1="65" y1="72" x2="205" y2="34" stroke="#2B4C7E" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <text x="122" y="45" text-anchor="middle" font-size="8.5" font-weight="700" fill="#2B4C7E" font-family="sans-serif" transform="rotate(-17 122 45)">FLOW CHANNEL</text>
+        <text x="50" y="18" font-size="7.5" fill="#6B7280" font-family="sans-serif">Cemas (Terlalu sulit)</text>
+        <text x="148" y="66" font-size="7.5" fill="#6B7280" font-family="sans-serif">Bosan (Terlalu mudah)</text>
+        <text x="18" y="42" font-size="7.5" fill="#1F2937" font-family="sans-serif" transform="rotate(-90 18 42)">Tantangan</text>
+        <text x="125" y="84" text-anchor="middle" font-size="7.5" fill="#1F2937" font-family="sans-serif">Keterampilan Siswa &rarr;</text>
+
+        <text x="232" y="20" font-size="8.5" font-weight="700" fill="#1F2937" font-family="sans-serif">3 Prinsip Menjaga Kenyamanan Belajar:</text>
+        <text x="232" y="36" font-size="8" fill="#4B5563" font-family="sans-serif">&bull; Scaffolding &rarr; Fading: bantu di awal, lepas bertahap.</text>
+        <text x="232" y="52" font-size="8" fill="#4B5563" font-family="sans-serif">&bull; Graceful Failure: salah = umpan balik + coba lagi.</text>
+        <text x="232" y="68" font-size="8" fill="#4B5563" font-family="sans-serif">&bull; Kontrol Transparan: hindari tombol rumit.</text>
+      </svg>
+    </div>
+
+    <div class="p-foot">
+      <span>Buku Saku Modul 1 &middot; Katalog LM&ndash;GM &amp; Progresi</span>
+      <span class="pg">04</span>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- HALAMAN 5: PANDUAN RINGKAS ONE-SHEET & GDD                -->
+  <!-- ========================================================= -->
+  <section class="page">
+    <div class="p-head">
+      <span class="tag">Peta Cepat 03</span>
+      <span>Penyusunan Dokumen Desain (GDD)</span>
+    </div>
+
+    <h2>GDD sebagai <i>Living Document</i> (Dokumen Hidup)</h2>
+    <p>
+      Hindari <i>Doorstop Syndrome</i> (dokumen ratusan halaman yang tidak
+      dibaca). Menurut Scott Rogers (2010) dan Kalmpourtzis (2018), GDD yang
+      efektif bersifat <b>sederhana, jelas, komunikatif secara visual, dan mudah
+      direvisi</b> setelah uji main.
+    </p>
+
+    <div class="card accent" style="margin-top:10px;">
+      <span class="kicker">8 Komponen Wajib One-Sheet Proposal (1 Halaman)</span>
+      <div class="grid-2" style="margin-top:4px; gap:4px 12px;">
+        <p><b>1.</b> Judul Game &amp; Sketsa Tema</p>
+        <p><b>5.</b> <i>Game Summary</i> &amp; <i>Elevator Pitch</i></p>
+        <p><b>2.</b> Platform Sasaran (Web/Android)</p>
+        <p><b>6.</b> <i>Game Outline</i> (Alur 3 Babak)</p>
+        <p><b>3.</b> Sasaran Siswa &amp; Rentang Usia</p>
+        <p><b>7.</b> 5&ndash;7 Poin Keunggulan Unik (USP)</p>
+        <p><b>4.</b> Peringkat Usia (<i>Everyone</i>)</p>
+        <p><b>8.</b> 2&ndash;3 Game Pembanding (<i>Comps</i>)</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>Rumus <i>Elevator Pitch</i> 30 Detik (&ldquo;X bertemu Y&rdquo;):</b>
+      <i>&ldquo;[Game Populer X] bertemu [Topik Pelajaran Y]; siswa melakukan
+      [aksi inti] untuk mencapai [tujuan belajar].&rdquo;</i>
+    </div>
+
+    <h3 style="margin-top:12px;">Adaptasi Elemen <i>Ten-Page Document</i> ke Game Edukatif</h3>
+    <table class="mini">
+      <thead>
+        <tr>
+          <th style="width:32%;">Istilah Game Komersial</th>
+          <th style="width:68%;">Adaptasi Pedagogis (Game Edukatif)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Game Flow (Hal. 3)</td>
+          <td>Progresi kompetensi mengikuti ZPD dan tingkat kognitif Bloom.</td>
+        </tr>
+        <tr>
+          <td>Power-ups (Hal. 8)</td>
+          <td>Bantuan belajar (<i>scaffolding</i>): petunjuk konsep, kamus, atau jeda waktu.</td>
+        </tr>
+        <tr>
+          <td>Enemies &amp; Bosses (Hal. 9)</td>
+          <td>Jebakan miskonsepsi umum siswa &amp; tantangan proyek integratif bab.</td>
+        </tr>
+        <tr>
+          <td>Cutscenes &amp; Bonus (Hal. 10)</td>
+          <td>Refleksi pasca-main (<i>debriefing</i>), fakta sains, dan bukti belajar.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="img-slot">
+      <span class="slot-tag">Slot Gambar 3 &middot; Diagram Visual (Rasio 16:6)</span>
+      <p>
+        <b>Saran Visual:</b> Ikonografi transformasi 3 pasangan simbol &mdash;
+        <i>Ramuan/Perisai &rarr; Kaca Pembesar Petunjuk</i>; <i>Monster &rarr;
+        Kartu Miskonsepsi</i>; <i>Piala &rarr; Piagam Refleksi Belajar</i>.
+      </p>
+    </div>
+
+    <div class="p-foot">
+      <span>Buku Saku Modul 1 &middot; Dokumen Desain Game</span>
+      <span class="pg">05</span>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- HALAMAN 6: CONTOH JADI - STUDI KASUS ECOSORT               -->
+  <!-- ========================================================= -->
+  <section class="page">
+    <div class="p-head">
+      <span class="tag">Contoh Teladan</span>
+      <span>Studi Kasus: EcoSort 2D</span>
+    </div>
+
+    <h2><i>EcoSort: Petualangan Pilah Sampah</i></h2>
+    <p>
+      <b>Platform:</b> Web HTML5 &amp; Android &middot; <b>Sasaran:</b> Siswa SD
+      (7&ndash;12 tahun) &middot; <b>Tujuan:</b> Mengklasifikasikan sampah
+      Organik vs. Anorganik secara tangkas melalui aksi langsung.
+    </p>
+
+    <div class="callout" style="margin-top:8px;">
+      <b>Elevator Pitch:</b> <i>&ldquo;Fruit Ninja bertemu Pemilahan Sampah
+      Nyata; siswa menyeret sampah jatuh ke Tong Hijau (Organik) atau Tong
+      Kuning (Anorganik) untuk menyelamatkan Taman Kota.&rdquo;</i>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="kicker">Core Loop &amp; Aturan</span>
+        <p>
+          Sampah jatuh &rarr; siswa identifikasi &amp; seret ke tong &rarr;
+          <b>benar (+10)</b> taman makin asri; <b>salah (&minus;1 nyawa)</b>
+          sampah membal dengan balon fakta sains (<i>graceful failure</i>).
+        </p>
+      </div>
+      <div class="card">
+        <span class="kicker">Progresi 3 Level</span>
+        <p>
+          <b>Lv 1:</b> Apel &amp; botol (petunjuk aktif).<br>
+          <b>Lv 2:</b> Kertas &amp; kayu (uji miskonsepsi, <i>fading</i>).<br>
+          <b>Lv 3:</b> Baterai, styrofoam, &amp; kaca (ritme cepat).
+        </p>
+      </div>
+    </div>
+
+    <div class="img-slot">
+      <span class="slot-tag">Slot Gambar 4 &middot; Mockup Layar EcoSort (Rasio 16:8)</span>
+      <p>
+        <b>Saran Visual:</b> Sketsa antarmuka Layar Arena <i>EcoSort</i>:
+        3 Daun Nyawa (kiri atas), Skor (tengah atas), Jeda/Audio (kanan atas),
+        botol plastik jatuh di tengah, Tong Hijau &amp; Kuning di bawah, serta
+        balon teks <i>graceful failure</i> yang ramah anak.
+      </p>
+    </div>
+
+    <h3 style="margin-top:11px;">Ringkasan Storyboard 4 Layar</h3>
+    <div class="grid-2" style="margin-top:6px;">
+      <div class="card">
+        <span class="kicker">Layar 1 &middot; Judul</span>
+        <p>Logo kayu <i>EcoSort</i>, maskot Kiko, tombol <b>Mulai Petualangan</b>, Pengaturan, dan Cara Bermain.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">Layar 2 &middot; Tutorial</span>
+        <p>Kiko mengenalkan 2 tong warna + latihan aman menyeret 1 kulit pisang sebelum mulai.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">Layar 3 &middot; Arena</span>
+        <p>HUD bersih di atas; aksi <i>drag-and-drop</i> di tengah; bintang (+10) atau pantulan korektif.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">Layar 4 &middot; Refleksi</span>
+        <p>Piagam bintang, akurasi pemilahan (%), dan kartu fakta dampak daur ulang untuk diskusi kelas.</p>
+      </div>
+    </div>
+
+    <div class="p-foot">
+      <span>Buku Saku Modul 1 &middot; Studi Kasus EcoSort</span>
+      <span class="pg">06</span>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- HALAMAN 7: LEMBAR KERJA SIAP ISI (TUGAS 1)                -->
+  <!-- ========================================================= -->
+  <section class="page">
+    <div class="p-head">
+      <span class="tag">Lembar Kerja</span>
+      <span>Kanvas Draf GDD Ringkas (Tugas 1)</span>
+    </div>
+
+    <h2>Kanvas Perancangan Game Edukatif Anda</h2>
+    <p>
+      Gunakan kanvas ini untuk merangkum ide sebelum mengetiknya ke dokumen
+      Tugas 1 (maksimal 2 halaman).
+    </p>
+
+    <div class="ws-box">
+      <span class="kicker">1. Identitas &amp; Elevator Pitch</span>
+      <p><b>Judul &amp; Mapel / Usia:</b></p>
+      <div class="ws-line"></div>
+      <p style="margin-top:5px;"><b>Elevator Pitch (&ldquo;___ bertemu ___&rdquo;):</b></p>
+      <div class="ws-line"></div>
+      <div class="ws-line"></div>
+    </div>
+
+    <div class="ws-box">
+      <span class="kicker">2. Core Gameplay Loop (Endogen)</span>
+      <p><b>Tantangan &rarr; Tindakan Siswa &rarr; Umpan Balik:</b></p>
+      <div class="ws-line"></div>
+      <div class="ws-line"></div>
+    </div>
+
+    <div class="ws-box">
+      <span class="kicker">3. Matriks Singkat 4 Lapisan DPE &amp; Graceful Failure</span>
+      <table class="mini" style="margin-top:5px;">
+        <tbody>
+          <tr><td style="width:28%;">Learning (CP Bloom)</td><td style="height:22px;"></td></tr>
+          <tr><td>Storytelling (Peran)</td><td style="height:22px;"></td></tr>
+          <tr><td>Gameplay &amp; Graceful Failure</td><td style="height:28px;"></td></tr>
+          <tr><td>UX &amp; Skema Kontrol</td><td style="height:22px;"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:9px;">
+      <span class="kicker">4. Sketsa Cepat Storyboard 4 Layar</span>
+      <div class="sb-canvas">
+        <div class="sb-frame"><span>Layar 1 &middot; Judul</span></div>
+        <div class="sb-frame"><span>Layar 2 &middot; Tutorial</span></div>
+        <div class="sb-frame"><span>Layar 3 &middot; Arena &amp; Umpan Balik</span></div>
+        <div class="sb-frame"><span>Layar 4 &middot; Hasil &amp; Refleksi</span></div>
+      </div>
+    </div>
+
+    <div class="p-foot">
+      <span>Buku Saku Modul 1 &middot; Lembar Kerja Tugas 1</span>
+      <span class="pg">07</span>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- HALAMAN 8: SELF-CHECK MANDIRI & REFERENSI                 -->
+  <!-- ========================================================= -->
+  <section class="page">
+    <div class="p-head">
+      <span class="tag">Cek Kualitas</span>
+      <span>Daftar Periksa Mandiri &amp; Referensi</span>
+    </div>
+
+    <h2>Cek Mandiri Sebelum Mengunggah Tugas 1</h2>
+    <p>
+      Pastikan seluruh butir berikut terpenuhi (selaras dengan bobot rubrik
+      penilaian Tugas 1 skala 100 poin):
+    </p>
+
+    <ul class="chk-list">
+      <li><span class="chk-box"></span><span><b>Tujuan &amp; Mekanik Endogen (30%):</b> Aksi bermain siswa mencerminkan konsep materi, bukan soal pilihan ganda tempelan.</span></li>
+      <li><span class="chk-box"></span><span><b>Kelengkapan <i>One-Sheet</i> (20%):</b> 8 komponen lengkap, <i>elevator pitch</i> &ldquo;X bertemu Y&rdquo; jelas, dan memuat 5 USP edukatif.</span></li>
+      <li><span class="chk-box"></span><span><b><i>Core Loop</i> &amp; <i>Flow</i> (20%):</b> Siklus mikro dan progresi makro/level berjenjang dari mudah ke menantang.</span></li>
+      <li><span class="chk-box"></span><span><b>4 Lapisan DPE &amp; <i>Graceful Failure</i> (20%):</b> Saat siswa salah, sistem memberi umpan balik konsep dan kesempatan mencoba lagi.</span></li>
+      <li><span class="chk-box"></span><span><b>Ringkas &amp; Layak Teknis (10%):</b> Maksimal 2 halaman, kontrol sederhana, dan realistis untuk perangkat sekolah.</span></li>
+    </ul>
+
+    <div class="img-slot">
+      <span class="slot-tag">Slot Gambar 5 &middot; Ilustrasi Penutup (Rasio 16:5)</span>
+      <p>
+        <b>Saran Visual:</b> Ilustrasi hangat guru mendampingi dua siswa
+        menguji prototipe game di tablet dengan catatan umpan balik (ikon
+        <i>Playtest &amp; Iterasi</i> menuju Modul 2).
+      </p>
+    </div>
+
+    <h3 style="margin-top:12px;">Referensi Utama Modul 1</h3>
+    <ul>
+      <li><b>Plass, J. L., Homer, B. D., &amp; Kinzer, C. K. (2015).</b> Foundations of game-based learning. <i>Educational Psychologist, 50</i>(4), 258&ndash;283.</li>
+      <li><b>Hunicke, R., LeBlanc, M., &amp; Zubek, R. (2004).</b> MDA: A formal approach to game design and game research. <i>AAAI Workshop</i>.</li>
+      <li><b>Winn, B. M. (2009).</b> The Design, Play, and Experience Framework. Dalam R. E. Ferdig (Ed.), <i>Handbook of Research on Effective Electronic Gaming in Education</i> (hlm. 1010&ndash;1024). IGI Global.</li>
+      <li><b>Rogers, S. (2010).</b> <i>Level Up! The Guide to Great Video Game Design.</i> John Wiley &amp; Sons.</li>
+      <li><b>Kalmpourtzis, G. (2018).</b> <i>Educational Game Design Fundamentals.</i> CRC Press.</li>
+    </ul>
+
+    <div class="p-foot">
+      <span>Siap melangkah ke Modul 2: Arsitektur &amp; Objek Game</span>
+      <span class="pg">08</span>
+    </div>
+  </section>
+
+</body>
+</html>

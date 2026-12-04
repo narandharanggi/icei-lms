@@ -1,0 +1,501 @@
+<!-- ============================================================= -->
+<!-- MATERI UNIT 3.3: GERAK OBJEK, KAMERA DASAR, & KERAPIAN SHEET  -->
+<!-- Versi 4 Unit Ramah Pemula (Non-IT) - Modul 3.                 -->
+<!-- Tempel MULAI dari <style> hingga akhir <div class="m3-doc">   -->
+<!-- ke editor Raw HTML Open edX Studio.                           -->
+<!-- Tema Minimalis & Lucu (TinyHandsPlay), font px !important,    -->
+<!-- murni ASCII + entitas HTML, tanpa script.                     -->
+<!-- ============================================================= -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  .m3-doc{
+    --bg-a:#E5DCFF;
+    --bg-b:#D2EDF4;
+    --bg-c:#FFE4D4;
+    --bg-d:#D4F3E2;
+    --surface:rgba(255,255,255,0.95);
+    --surface-soft:#F6F2FD;
+    --ink:#3D3D3D;
+    --ink-head:#4B3F9E;
+    --ink-soft:#4B485A;
+    --ink-muted:#716A84;
+    --accent:#7C6BBF;
+    --accent-dark:#5A4FA3;
+    --accent-soft:#EEE8FA;
+    --hero-1:#C86428;
+    --hero-2:#A94E1B;
+    --tip-bg:#FFF6E5;
+    --tip-bd:#FFE2AE;
+    --border:#E9E3F8;
+    --border-strong:#D8CEF0;
+    --font-disp:'Fredoka','Nunito','Segoe UI',system-ui,sans-serif;
+    --font-body:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Consolas,monospace;
+    background:linear-gradient(135deg,var(--bg-a) 0%,var(--bg-b) 35%,var(--bg-c) 70%,var(--bg-d) 100%) !important;
+    color:var(--ink) !important;
+    font-family:var(--font-body) !important;
+    font-size:16px !important;
+    line-height:1.74 !important;
+    font-weight:600 !important;
+    font-style:normal !important;
+    text-transform:none !important;
+    text-align:left !important;
+    letter-spacing:normal !important;
+    padding:34px 20px 52px !important;
+    margin:0 auto !important;
+    border-radius:24px !important;
+    box-sizing:border-box !important;
+    -webkit-font-smoothing:antialiased;
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+  }
+  .m3-doc *{ box-sizing:border-box !important; }
+  .m3-doc .m3-wrap{ max-width:780px !important; margin:0 auto !important; }
+  .m3-doc p,.m3-doc h1,.m3-doc h2,.m3-doc h3,.m3-doc h4{ margin:0 !important; padding:0 !important; font-style:normal !important; text-transform:none !important; }
+  .m3-doc b,.m3-doc strong{ font-weight:800 !important; color:#2D2D2D !important; font-size:inherit !important; }
+  .m3-doc i,.m3-doc em{ font-style:italic !important; font-weight:inherit !important; font-size:inherit !important; }
+  .m3-doc code{ font-family:var(--font-mono) !important; font-size:13px !important; background:var(--accent-soft) !important; border:1px solid var(--border-strong) !important; border-radius:7px !important; padding:1px 6px !important; color:var(--ink-head) !important; font-weight:700 !important; }
+
+  .m3-doc .m3-head{
+    display:flex !important;
+    align-items:center !important;
+    gap:26px !important;
+    background:linear-gradient(135deg,var(--hero-1),var(--hero-2)) !important;
+    color:#FFFFFF !important;
+    border:none !important;
+    border-radius:28px !important;
+    padding:30px 34px !important;
+    box-shadow:0 10px 28px rgba(169,78,27,0.24) !important;
+  }
+  .m3-doc .m3-head-art{ flex:none !important; width:128px !important; display:flex !important; align-items:center !important; justify-content:center !important; }
+  .m3-doc .m3-head-body{ flex:1 !important; min-width:0 !important; }
+  .m3-doc .m3-kicker{
+    display:inline-block !important;
+    background:rgba(255,255,255,0.94) !important;
+    color:var(--hero-2) !important;
+    font-family:var(--font-body) !important;
+    font-size:13px !important;
+    font-weight:900 !important;
+    padding:4px 14px !important;
+    border-radius:999px !important;
+    margin-bottom:12px !important;
+  }
+  .m3-doc .m3-head h1{ font-family:var(--font-disp) !important; font-size:30px !important; line-height:1.18 !important; font-weight:700 !important; color:#FFFFFF !important; text-shadow:0 1px 2px rgba(0,0,0,0.12) !important; }
+  .m3-doc .m3-sub{ font-family:var(--font-body) !important; font-size:15.5px !important; line-height:1.62 !important; font-weight:700 !important; color:rgba(255,255,255,0.94) !important; margin-top:10px !important; }
+  .m3-doc .m3-head b{ color:#FFE8B8 !important; }
+  .m3-doc .m3-head code{ background:rgba(255,255,255,0.2) !important; border-color:rgba(255,255,255,0.42) !important; color:#FFFFFF !important; }
+
+  .m3-doc .m3-lead{
+    margin-top:20px !important;
+    padding:20px 26px !important;
+    background:var(--surface) !important;
+    border:none !important;
+    border-radius:22px !important;
+    box-shadow:0 6px 20px rgba(90,70,140,0.07) !important;
+    font-size:15.5px !important;
+    line-height:1.75 !important;
+    color:var(--ink) !important;
+  }
+
+  .m3-doc .m3-sec{
+    margin-top:24px !important;
+    background:var(--surface) !important;
+    border:none !important;
+    border-radius:28px !important;
+    padding:30px 32px !important;
+    box-shadow:0 6px 24px rgba(90,70,140,0.08) !important;
+  }
+  .m3-doc .m3-sec-h{
+    display:flex !important;
+    align-items:center !important;
+    gap:12px !important;
+    padding-bottom:14px !important;
+    border-bottom:1.5px dashed rgba(90,70,140,0.18) !important;
+    margin-bottom:20px !important;
+  }
+  .m3-doc .m3-num{
+    font-family:var(--font-body) !important;
+    font-size:12.5px !important;
+    font-weight:900 !important;
+    color:var(--accent-dark) !important;
+    background:var(--accent-soft) !important;
+    padding:4px 12px !important;
+    border-radius:999px !important;
+    flex:none !important;
+  }
+  .m3-doc .m3-sec-h h2{ font-family:var(--font-disp) !important; font-size:22px !important; line-height:1.28 !important; font-weight:700 !important; color:var(--ink-head) !important; }
+  .m3-doc .m3-p{ font-size:16px !important; line-height:1.75 !important; color:var(--ink) !important; }
+  .m3-doc .m3-p + .m3-p{ margin-top:16px !important; }
+
+  .m3-doc .m3-subblock{ margin-top:24px !important; padding-top:22px !important; border-top:1.5px dashed rgba(90,70,140,0.15) !important; }
+  .m3-doc .m3-subblock:first-of-type{ margin-top:20px !important; padding-top:0 !important; border-top:none !important; }
+  .m3-doc .m3-subblock h3{ font-family:var(--font-disp) !important; font-size:18.5px !important; line-height:1.35 !important; font-weight:700 !important; color:var(--ink-head) !important; margin-bottom:10px !important; }
+
+  .m3-doc ul.m3-list,.m3-doc ol.m3-list{ margin:14px 0 0 !important; padding:0 0 0 22px !important; }
+  .m3-doc ul.m3-list{ list-style:disc !important; }
+  .m3-doc ol.m3-list{ list-style:decimal !important; }
+  .m3-doc ul.m3-list li,.m3-doc ol.m3-list li{ font-size:15.5px !important; line-height:1.74 !important; color:var(--ink) !important; margin:12px 0 !important; padding-left:4px !important; list-style:inherit !important; }
+
+  .m3-doc .m3-grid-2{ display:grid !important; grid-template-columns:1fr 1fr !important; gap:14px !important; margin-top:18px !important; }
+  .m3-doc .m3-card{ background:var(--surface-soft) !important; border:none !important; border-radius:20px !important; padding:18px 20px !important; }
+  .m3-doc .m3-card-k{ display:inline-block !important; font-family:var(--font-body) !important; font-size:11.5px !important; font-weight:900 !important; color:var(--accent-dark) !important; background:var(--accent-soft) !important; padding:3px 10px !important; border-radius:999px !important; margin-bottom:8px !important; }
+  .m3-doc .m3-card-title{ font-family:var(--font-disp) !important; font-size:16.5px !important; font-weight:700 !important; color:var(--ink-head) !important; margin-bottom:6px !important; display:block !important; }
+  .m3-doc .m3-card p{ font-size:14.5px !important; line-height:1.66 !important; color:var(--ink-soft) !important; }
+
+  .m3-doc .m3-fig{
+    margin:18px 0 0 !important;
+    padding:12px !important;
+    background:var(--surface-soft) !important;
+    border:1.5px solid var(--border-strong) !important;
+    border-radius:20px !important;
+  }
+  .m3-doc .m3-fig img{
+    display:block !important;
+    width:100% !important;
+    height:auto !important;
+    border-radius:12px !important;
+    border:1px solid var(--border) !important;
+    background:#FFFFFF !important;
+  }
+  .m3-doc .m3-figcap{
+    margin-top:10px !important;
+    font-size:13px !important;
+    line-height:1.58 !important;
+    color:var(--ink-muted) !important;
+    text-align:center !important;
+  }
+
+  .m3-doc .m3-callout{
+    margin-top:20px !important;
+    padding:18px 22px !important;
+    background:var(--tip-bg) !important;
+    border:none !important;
+    box-shadow:inset 0 0 0 1.5px var(--tip-bd) !important;
+    border-radius:20px !important;
+    font-size:15px !important;
+    line-height:1.72 !important;
+    color:#5C4626 !important;
+  }
+  .m3-doc .m3-callout b{ color:#5C3500 !important; }
+  .m3-doc .m3-callout code{ background:rgba(255,255,255,0.75) !important; border-color:var(--tip-bd) !important; color:#5C3500 !important; }
+  .m3-doc .m3-pre{
+    margin:16px 0 0 !important;
+    padding:16px 18px !important;
+    background:var(--surface-soft) !important;
+    border:1.5px dashed rgba(124,107,191,0.34) !important;
+    border-radius:18px !important;
+    font-family:var(--font-mono) !important;
+    font-size:12.5px !important;
+    line-height:1.6 !important;
+    color:#2D2A3E !important;
+    overflow-x:auto !important;
+    white-space:pre !important;
+  }
+
+  .m3-doc .m3-tbl-wrap{ margin-top:18px !important; overflow-x:auto !important; border:1.5px solid var(--border) !important; border-radius:18px !important; }
+  .m3-doc table.m3-tbl{ width:100% !important; border-collapse:collapse !important; background:#FFFFFF !important; font-size:14px !important; line-height:1.66 !important; }
+  .m3-doc table.m3-tbl th{ background:var(--surface-soft) !important; color:var(--ink-head) !important; font-family:var(--font-disp) !important; font-weight:700 !important; text-align:left !important; padding:13px 14px !important; border-bottom:1.5px solid var(--border-strong) !important; vertical-align:top !important; }
+  .m3-doc table.m3-tbl td{ color:var(--ink) !important; padding:13px 14px !important; border-bottom:1px solid var(--border) !important; vertical-align:top !important; }
+  .m3-doc table.m3-tbl tbody tr:last-child td{ border-bottom:none !important; }
+  .m3-doc table.m3-tbl td:first-child{ font-weight:800 !important; color:var(--ink-head) !important; }
+
+  .m3-doc .m3-meta-note{
+    margin-top:22px !important;
+    padding:16px 20px !important;
+    background:var(--surface-soft) !important;
+    border:1.5px dashed rgba(124,107,191,0.28) !important;
+    border-radius:18px !important;
+    font-size:14px !important;
+    line-height:1.68 !important;
+    color:var(--ink-muted) !important;
+  }
+  .m3-doc .m3-foot{
+    margin-top:26px !important;
+    padding:16px 22px !important;
+    background:var(--surface) !important;
+    border-top:none !important;
+    border-radius:999px !important;
+    box-shadow:0 4px 14px rgba(90,70,140,0.06) !important;
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:8px 16px !important;
+    font-size:13px !important;
+    font-weight:800 !important;
+    color:var(--ink-muted) !important;
+  }
+
+  @media (max-width:720px){
+    .m3-doc{ padding:20px 14px 36px !important; border-radius:18px !important; }
+    .m3-doc .m3-head{ flex-direction:column !important; text-align:center !important; padding:26px 20px !important; gap:16px !important; }
+    .m3-doc .m3-sec{ padding:24px 20px !important; border-radius:22px !important; }
+    .m3-doc .m3-head h1{ font-size:25px !important; }
+    .m3-doc .m3-grid-2{ grid-template-columns:1fr !important; }
+    .m3-doc .m3-foot{ border-radius:20px !important; justify-content:center !important; text-align:center !important; }
+  }
+  @media print{
+    .m3-doc{ background:#FFFFFF !important; padding:0 !important; }
+    .m3-doc .m3-head,.m3-doc .m3-sec,.m3-doc .m3-card,.m3-doc .m3-fig{ break-inside:avoid; }
+  }
+</style>
+
+<div class="m3-doc">
+  <div class="m3-wrap">
+    <!-- HEADER -->
+    <div class="m3-head">
+      <div class="m3-head-art" aria-hidden="true">
+        <svg width="124" height="114" viewBox="0 0 124 114" fill="none">
+          <circle cx="18" cy="20" r="4.5" fill="#FFE07D"/>
+          <circle cx="106" cy="22" r="4" fill="#9EE6FF"/>
+          <!-- Motion Arrow & Object -->
+          <path d="M18 44H42M36 37L44 44L36 51" stroke="#FFE07D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="48" y="24" width="44" height="40" rx="14" fill="#FFFDF7"/>
+          <circle cx="63" cy="42" r="2.4" fill="#4B3F9E"/>
+          <circle cx="77" cy="42" r="2.4" fill="#4B3F9E"/>
+          <path d="M66 49C68.5 51.5 72.5 51.5 75 49" stroke="#4B3F9E" stroke-width="2" stroke-linecap="round"/>
+          <!-- Tidy Folder Bar -->
+          <rect x="20" y="74" width="84" height="22" rx="11" fill="#88ECA6"/>
+          <rect x="30" y="81" width="24" height="8" rx="4" fill="#FFFFFF"/>
+          <rect x="60" y="81" width="34" height="8" rx="4" fill="#1D5C34"/>
+        </svg>
+      </div>
+      <div class="m3-head-body">
+        <span class="m3-kicker">Modul 3 &middot; Unit 3.3</span>
+        <h1>Gerak Objek, Kamera Dasar, &amp; Kerapian <i>Event Sheet</i></h1>
+        <p class="m3-sub">
+          Menggerakkan dan memutar objek dengan <i>Forces</i>, menjaga tampilan
+          kamera pada <code>BaseLayer</code>, serta menata lembar kerja memakai
+          <i>Event Groups</i>, <i>Comments</i>, dan <i>External Events</i>.
+        </p>
+      </div>
+    </div>
+
+    <div class="m3-lead">
+      Permainan edukatif terasa hidup ketika objek bergerak mulus dan kamera
+      fokus pada aksi siswa. Di saat yang sama, semakin banyak aturan yang Anda
+      buat, semakin penting menjaga kerapian <i>Event Sheet</i> agar mudah
+      dibaca dan diedit kapan saja.
+    </div>
+
+    <!-- 01. GERAK OBJEK (FORCES) -->
+    <section class="m3-sec">
+      <div class="m3-sec-h">
+        <span class="m3-num">01</span>
+        <h2>Menggerakkan Objek: <i>Instant Force</i> vs. <i>Permanent Force</i></h2>
+      </div>
+
+      <p class="m3-p">
+        Untuk menggerakkan objek (seperti sampah yang jatuh atau karakter yang
+        berjalan), GDevelop menyediakan aksi <b>Add a force</b> dalam piksel per
+        detik (<code>px/s</code>). Cukup bedakan dua jenis gaya berikut:
+      </p>
+
+      <div class="m3-grid-2">
+        <div class="m3-card">
+          <span class="m3-card-k">Dorong Terus-Menerus</span>
+          <span class="m3-card-title"><i>Instant Force</i></span>
+          <p>
+            Seperti <b>menekan troli sambil berjalan</b>: objek hanya bergerak
+            selama syaratnya aktif (misal tombol panah ditekan atau event tanpa
+            kondisi). Begitu tombol dilepas, objek langsung berhenti.
+          </p>
+        </div>
+        <div class="m3-card">
+          <span class="m3-card-k">Dorong Sekali Lalu Meluncur</span>
+          <span class="m3-card-title"><i>Permanent Force</i></span>
+          <p>
+            Seperti <b>mendorong bola di lantai licin</b>: cukup dipicu 1 kali
+            (wajib disertai <code>Trigger once</code> atau klik), objek terus
+            melaju sampai dihentikan memakai aksi <b><code>Stop the object</code></b>.
+          </p>
+        </div>
+      </div>
+
+      <div class="m3-callout">
+        <b>Aturan Arah Koordinat (X &amp; Y):</b> Nilai <b>X positif (+)</b>
+        mendorong ke <b>kanan</b>, <b>X negatif (&minus;)</b> ke <b>kiri</b>.
+        Nilai <b>Y positif (+)</b> mendorong ke <b>bawah</b> (untuk efek jatuh),
+        dan <b>Y negatif (&minus;)</b> ke <b>atas</b>.
+      </div>
+    </section>
+
+    <!-- 02. ARAH SUDUT, ROTASI, & KAMERA DASAR -->
+    <section class="m3-sec">
+      <div class="m3-sec-h">
+        <span class="m3-num">02</span>
+        <h2>Arah Sudut, Rotasi Dasar, &amp; Kamera pada <code>BaseLayer</code></h2>
+      </div>
+
+      <div class="m3-subblock">
+        <h3>2.1 Arah Sudut &amp; Putaran Objek</h3>
+        <p class="m3-p">
+          Di GDevelop, sudut berputar <b>searah jarum jam</b>: <b>0&deg;</b>
+          (kanan), <b>90&deg;</b> (bawah), <b>180&deg;</b> (kiri), dan
+          <b>270&deg;</b> (atas). Anda bisa memberi efek melayang lembut dengan
+          aksi <code>Rotate [Objek] at speed 20 deg/second</code>. Agar putaran
+          seimbang di tengah, pastikan titik poros <code>Center</code> sudah
+          berada di tengah gambar (seperti di Modul 2).
+        </p>
+      </div>
+
+      <div class="m3-subblock">
+        <h3>2.2 Kamera Dasar: Selalu Pilih <code>BaseLayer</code></h3>
+        <p class="m3-p">
+          Bila panggung Anda lebih lebar dari layar atau ingin memusatkan layar
+          di tengah saat mulai, gunakan aksi di kategori <b>Layers and cameras</b>:
+          <code>Center the camera on an object</code> (ikuti karakter) atau
+          <code>Center camera on X: 640, Y: 360</code>.
+        </p>
+        <p class="m3-p">
+          <b>Ingat pemisahan lapisan Modul 2:</b> selalu arahkan kamera ke
+          <b><code>BaseLayer</code></b> agar teks skor dan tombol pada
+          <b><code>UILayer</code></b> tetap diam di tempatnya dan mudah dibaca
+          siswa.
+        </p>
+        <figure class="m3-fig">
+          <img src="https://wiki.gdevelop.io/gdevelop5/interface/scene-editor/layers-and-cameras/pasted/20230310-202341.png" alt="Pencarian aksi kamera pada kategori Layers and cameras di GDevelop 5" loading="lazy" />
+          <figcaption class="m3-figcap">
+            <b>Gambar 3.7.</b> Kategori <b>Layers and cameras</b> pada dialog
+            aksi GDevelop 5 untuk mengatur posisi dan pusat kamera.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 03. MERAPIKAN EVENT SHEET -->
+    <section class="m3-sec">
+      <div class="m3-sec-h">
+        <span class="m3-num">03</span>
+        <h2>Merapikan <i>Event Sheet</i>: <i>Groups</i> &amp; <i>Comments</i></h2>
+      </div>
+
+      <p class="m3-p">
+        Bayangkan RPP atau buku catatan tanpa judul bab&mdash;tentu sulit dicari
+        saat perlu direvisi. Melalui menu <b><code>+</code></b>
+        (<code>Shift + W</code>), gunakan dua alat kerapian berikut sejak
+        baris pertama:
+      </p>
+
+      <div class="m3-grid-2">
+        <div class="m3-card">
+          <span class="m3-card-k">Folder Bab Warna-Warni</span>
+          <span class="m3-card-title"><i>Event Groups</i></span>
+          <p>
+            Kelompokkan aturan sejenis ke dalam wadah berlabel, misalnya
+            <code>Inisialisasi Scene</code> (biru), <code>Gerak &amp;
+            Kontrol</code> (hijau), dan <code>Logika Pemilahan</code> (kuning).
+            Grup dapat dilipat (<i>collapse</i>) agar layar bersih atau
+            dinonaktifkan sementara saat mencari penyebab bug.
+          </p>
+        </div>
+        <div class="m3-card">
+          <span class="m3-card-k">Catatan Kecil Guru</span>
+          <span class="m3-card-title"><i>Comments</i></span>
+          <p>
+            Teks catatan pendek yang <b>diabaikan komputer</b>, tetapi sangat
+            menolong manusia. Tulis tujuan pedagogisnya, misal:
+            <i>&ldquo;Jika salah masuk tong, beri petunjuk warna tong tanpa
+            mematikan game.&rdquo;</i>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. EXTERNAL EVENTS + LINK -->
+    <section class="m3-sec">
+      <div class="m3-sec-h">
+        <span class="m3-num">04</span>
+        <h2>Berbagi Logika Lintas Level: <i>External Events</i> + <i>Link</i></h2>
+      </div>
+
+      <p class="m3-p">
+        Jika game Anda kelak memiliki 3 level (Level 1, Level 2, Level 3) dengan
+        aturan pemilahan yang sama, Anda <b>tidak perlu menyalin ulang</b>
+        puluhan baris aturan di setiap level. Gunakan analogi <b>lembar aturan
+        master</b>:
+      </p>
+      <ol class="m3-list">
+        <li>Buka <b>Project Manager &rarr; External events</b> &rarr; klik <b>Add external events</b> &rarr; beri nama (misal <code>LogikaPemilahanEcoSort</code>).</li>
+        <li>Pilih <i>Associated scene</i>: <code>GameplayScene</code> agar nama objek dikenali otomatis.</li>
+        <li>Pindahkan aturan inti (misalnya grup pemilahan sampah) ke lembar tersebut.</li>
+        <li>Di setiap <i>Event Sheet</i> level, cukup sisipkan 1 blok <b>Link</b> (menu <code>+</code> / <code>Shift + W</code>) yang menunjuk ke <code>LogikaPemilahanEcoSort</code>.</li>
+      </ol>
+      <div class="m3-callout">
+        <b>Keuntungan bagi Guru:</b> Jika nanti Anda ingin mengubah teks umpan
+        balik atau suara, cukup edit <b>di satu tempat</b>
+        (<code>LogikaPemilahanEcoSort</code>) dan seluruh level otomatis ikut
+        diperbarui.
+      </div>
+    </section>
+
+    <!-- 05. TROUBLESHOOTING & RINGKASAN -->
+    <section class="m3-sec">
+      <div class="m3-sec-h">
+        <span class="m3-num">05</span>
+        <h2>4 <i>Troubleshooting</i> &amp; Tabel Ringkasan Cepat</h2>
+      </div>
+
+      <ol class="m3-list">
+        <li><b>Objek melesat makin lama makin kencang:</b> Anda memasang <i>Permanent Force</i> di event tanpa kondisi &rarr; ganti menjadi <b><i>Instant Force</i></b>.</li>
+        <li><b>Teks skor (HUD) ikut menghilang saat kamera bergerak:</b> Pastikan aksi kamera memilih <code>BaseLayer</code>, dan objek teks skor berada di <code>UILayer</code>.</li>
+        <li><b>Aturan di dalam <i>Event Group</i> tidak berjalan:</b> Cek apakah grup sedang dalam status <i>disabled</i> (tampak dicoret/abu-abu) &rarr; klik kanan lalu aktifkan kembali.</li>
+        <li><b>Isi <i>External Events</i> tidak berjalan di level:</b> Pastikan Anda sudah menambahkan blok <b>Link</b> di <i>Event Sheet</i> level yang bersangkutan.</li>
+      </ol>
+
+      <div class="m3-tbl-wrap">
+        <table class="m3-tbl">
+          <thead>
+            <tr>
+              <th>Fitur</th>
+              <th>Analogi Sederhana</th>
+              <th>Fungsi Utama</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Instant Force</b></td>
+              <td>Mendorong troli sambil jalan</td>
+              <td>Gerak jatuh konstan &amp; kontrol panah kiri/kanan.</td>
+            </tr>
+            <tr>
+              <td><b>Permanent Force</b></td>
+              <td>Mendorong bola lalu dilepas</td>
+              <td>Proyektil meluncur sekali dorong (+ <code>Stop the object</code>).</td>
+            </tr>
+            <tr>
+              <td><b>Kamera (<code>BaseLayer</code>)</b></td>
+              <td>Juru kamera mengikuti siswa</td>
+              <td>Memusatkan layar tanpa menggeser teks <code>UILayer</code>.</td>
+            </tr>
+            <tr>
+              <td><b>Event Groups &amp; Comments</b></td>
+              <td>Bab folder &amp; catatan pinggir</td>
+              <td>Menjaga <i>Event Sheet</i> tetap rapi dan mudah direvisi.</td>
+            </tr>
+            <tr>
+              <td><b>External Events + Link</b></td>
+              <td>Lembar aturan master</td>
+              <td>Memakai ulang logika inti di banyak level sekaligus.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="m3-meta-note">
+        <b>Catatan Sumber (Unit 3.3):</b> Konsep <i>Forces</i>, konvensi sudut,
+        kamera lapisan, <i>Event Groups</i>, <i>Comments</i>, dan <i>External
+        Events / Link</i> merujuk pada dokumentasi resmi <b>GDevelop 5</b>.
+        Analogi non-IT dan panduan kerapian merupakan adaptasi instruksional.
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="m3-foot">
+      <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+      <span>Modul 3 &middot; Unit 3.3</span>
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .m3-doc ============ -->

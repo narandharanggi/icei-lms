@@ -1,0 +1,770 @@
+<!-- ============================================================= -->
+<!-- MATERI UNIT 4.4: PRAKTIKUM ECOSORT 2D (SELF-CHECK MODUL 4)    -->
+<!-- Versi 4 Unit Ramah Non-IT - Modul 4.                          -->
+<!-- Font px !important, murni ASCII + entitas HTML, tanpa script. -->
+<!-- ============================================================= -->
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap");
+
+  .m4-doc {
+    --bg-a: #e5dcff;
+    --bg-b: #d2edf4;
+    --bg-c: #ffe4d4;
+    --bg-d: #d4f3e2;
+    --surface: rgba(255, 255, 255, 0.95);
+    --surface-soft: #f6f2fd;
+    --ink: #3d3d3d;
+    --ink-head: #4b3f9e;
+    --ink-soft: #4b485a;
+    --ink-muted: #716a84;
+    --accent-dark: #5a4fa3;
+    --accent-soft: #eee8fa;
+    --hero-1: #2b8445;
+    --hero-2: #246f3a;
+    --tip-bg: #fff6e5;
+    --tip-bd: #ffe2ae;
+    --border: #e9e3f8;
+    --border-strong: #d8cef0;
+    --font-disp: "Fredoka", "Nunito", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-mono:
+      "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+    background: linear-gradient(
+      135deg,
+      var(--bg-a) 0%,
+      var(--bg-b) 35%,
+      var(--bg-c) 70%,
+      var(--bg-d) 100%
+    ) !important;
+    color: var(--ink) !important;
+    font-family: var(--font-body) !important;
+    font-size: 16px !important;
+    line-height: 1.74 !important;
+    font-weight: 600 !important;
+    font-style: normal !important;
+    text-transform: none !important;
+    text-align: left !important;
+    padding: 34px 20px 52px !important;
+    margin: 0 auto !important;
+    border-radius: 24px !important;
+    box-sizing: border-box !important;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  .m4-doc * {
+    box-sizing: border-box !important;
+  }
+  .m4-doc .m4-wrap {
+    max-width: 780px !important;
+    margin: 0 auto !important;
+  }
+  .m4-doc p,
+  .m4-doc h1,
+  .m4-doc h2,
+  .m4-doc h3 {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-style: normal !important;
+    text-transform: none !important;
+  }
+  .m4-doc b,
+  .m4-doc strong {
+    font-weight: 800 !important;
+    color: #2d2d2d !important;
+    font-size: inherit !important;
+  }
+  .m4-doc i,
+  .m4-doc em {
+    font-style: italic !important;
+    font-weight: inherit !important;
+    font-size: inherit !important;
+  }
+  .m4-doc code {
+    font-family: var(--font-mono) !important;
+    font-size: 13px !important;
+    background: var(--accent-soft) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 7px !important;
+    padding: 1px 6px !important;
+    color: var(--ink-head) !important;
+    font-weight: 700 !important;
+  }
+
+  .m4-doc .m4-head {
+    display: flex !important;
+    align-items: center !important;
+    gap: 26px !important;
+    background: linear-gradient(
+      135deg,
+      var(--hero-1),
+      var(--hero-2)
+    ) !important;
+    color: #ffffff !important;
+    border-radius: 28px !important;
+    padding: 30px 34px !important;
+    box-shadow: 0 10px 28px rgba(36, 111, 58, 0.25) !important;
+  }
+  .m4-doc .m4-head-art {
+    flex: none !important;
+    width: 124px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .m4-doc .m4-head-body {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+  .m4-doc .m4-kicker {
+    display: inline-block !important;
+    background: rgba(255, 255, 255, 0.94) !important;
+    color: var(--hero-2) !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    padding: 4px 14px !important;
+    border-radius: 999px !important;
+    margin-bottom: 12px !important;
+  }
+  .m4-doc .m4-head h1 {
+    font-family: var(--font-disp) !important;
+    font-size: 29px !important;
+    line-height: 1.18 !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+  }
+  .m4-doc .m4-sub {
+    font-size: 15.5px !important;
+    line-height: 1.62 !important;
+    font-weight: 700 !important;
+    color: rgba(255, 255, 255, 0.94) !important;
+    margin-top: 10px !important;
+  }
+  .m4-doc .m4-head b {
+    color: #ffe8b8 !important;
+  }
+  .m4-doc .m4-head code {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border-color: rgba(255, 255, 255, 0.42) !important;
+    color: #ffffff !important;
+  }
+
+  .m4-doc .m4-lead {
+    margin-top: 20px !important;
+    padding: 20px 26px !important;
+    background: var(--surface) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 6px 20px rgba(90, 70, 140, 0.07) !important;
+    font-size: 15.5px !important;
+    line-height: 1.75 !important;
+  }
+  .m4-doc .m4-sec {
+    margin-top: 24px !important;
+    background: var(--surface) !important;
+    border-radius: 28px !important;
+    padding: 30px 32px !important;
+    box-shadow: 0 6px 24px rgba(90, 70, 140, 0.08) !important;
+  }
+  .m4-doc .m4-sec-h {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding-bottom: 14px !important;
+    border-bottom: 1.5px dashed rgba(90, 70, 140, 0.18) !important;
+    margin-bottom: 20px !important;
+  }
+  .m4-doc .m4-num {
+    font-size: 12.5px !important;
+    font-weight: 900 !important;
+    color: var(--accent-dark) !important;
+    background: var(--accent-soft) !important;
+    padding: 4px 12px !important;
+    border-radius: 999px !important;
+    flex: none !important;
+  }
+  .m4-doc .m4-sec-h h2 {
+    font-family: var(--font-disp) !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+  }
+  .m4-doc .m4-p {
+    font-size: 16px !important;
+    line-height: 1.75 !important;
+    color: var(--ink) !important;
+  }
+
+  .m4-doc ul.m4-list,
+  .m4-doc ol.m4-list {
+    margin: 14px 0 0 !important;
+    padding: 0 0 0 22px !important;
+  }
+  .m4-doc ul.m4-list {
+    list-style: disc !important;
+  }
+  .m4-doc ol.m4-list {
+    list-style: decimal !important;
+  }
+  .m4-doc ul.m4-list li,
+  .m4-doc ol.m4-list li {
+    font-size: 15.5px !important;
+    line-height: 1.74 !important;
+    margin: 10px 0 !important;
+  }
+
+  .m4-doc .m4-pre {
+    margin: 16px 0 0 !important;
+    padding: 16px 18px !important;
+    background: var(--surface-soft) !important;
+    border: 1.5px dashed rgba(124, 107, 191, 0.34) !important;
+    border-radius: 18px !important;
+    font-family: var(--font-mono) !important;
+    font-size: 12.5px !important;
+    line-height: 1.6 !important;
+    color: #2d2a3e !important;
+    overflow-x: auto !important;
+    white-space: pre !important;
+  }
+
+  .m4-doc .m4-tbl-wrap {
+    margin-top: 16px !important;
+    overflow-x: auto !important;
+    border: 1.5px solid var(--border) !important;
+    border-radius: 18px !important;
+  }
+  .m4-doc table.m4-tbl {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    background: #ffffff !important;
+    font-size: 14px !important;
+    line-height: 1.66 !important;
+  }
+  .m4-doc table.m4-tbl th {
+    background: var(--surface-soft) !important;
+    color: var(--ink-head) !important;
+    font-family: var(--font-disp) !important;
+    font-weight: 700 !important;
+    text-align: left !important;
+    padding: 12px 14px !important;
+    border-bottom: 1.5px solid var(--border-strong) !important;
+  }
+  .m4-doc table.m4-tbl td {
+    color: var(--ink) !important;
+    padding: 12px 14px !important;
+    border-bottom: 1px solid var(--border) !important;
+    vertical-align: top !important;
+  }
+  .m4-doc table.m4-tbl tbody tr:last-child td {
+    border-bottom: none !important;
+  }
+  .m4-doc table.m4-tbl td:first-child {
+    font-weight: 800 !important;
+    color: var(--ink-head) !important;
+  }
+
+  .m4-doc .m4-callout {
+    margin-top: 18px !important;
+    padding: 18px 22px !important;
+    background: var(--tip-bg) !important;
+    box-shadow: inset 0 0 0 1.5px var(--tip-bd) !important;
+    border-radius: 20px !important;
+    font-size: 15px !important;
+    line-height: 1.72 !important;
+    color: #5c4626 !important;
+  }
+  .m4-doc .m4-callout b {
+    color: #5c3500 !important;
+  }
+  .m4-doc .m4-callout code {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border-color: var(--tip-bd) !important;
+    color: #5c3500 !important;
+  }
+  .m4-doc .m4-subh {
+    font-family: var(--font-disp) !important;
+    font-size: 17.5px !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+    margin: 22px 0 8px !important;
+  }
+
+  .m4-doc .m4-foot {
+    margin-top: 26px !important;
+    padding: 16px 22px !important;
+    background: var(--surface) !important;
+    border-radius: 999px !important;
+    box-shadow: 0 4px 14px rgba(90, 70, 140, 0.06) !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px 16px !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    color: var(--ink-muted) !important;
+  }
+
+  @media (max-width: 720px) {
+    .m4-doc {
+      padding: 20px 14px 36px !important;
+      border-radius: 18px !important;
+    }
+    .m4-doc .m4-head {
+      flex-direction: column !important;
+      text-align: center !important;
+      padding: 26px 20px !important;
+    }
+    .m4-doc .m4-sec {
+      padding: 24px 20px !important;
+      border-radius: 22px !important;
+    }
+    .m4-doc .m4-foot {
+      border-radius: 20px !important;
+      justify-content: center !important;
+    }
+  }
+</style>
+
+<div class="m4-doc">
+  <div class="m4-wrap">
+    <div class="m4-head">
+      <div class="m4-head-art" aria-hidden="true">
+        <svg width="118" height="110" viewBox="0 0 118 110" fill="none">
+          <rect x="20" y="24" width="78" height="64" rx="16" fill="#FFFFFF" />
+          <rect x="30" y="34" width="58" height="36" rx="10" fill="#D4F3E2" />
+          <path d="M51 44L68 52L51 60V44Z" fill="#2B8445" />
+          <circle cx="88" cy="24" r="10" fill="#FFE07D" />
+          <path
+            d="M84 24L87 27L93 21"
+            stroke="#5C3500"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+      <div class="m4-head-body">
+        <span class="m4-kicker"
+          >Modul 4 &middot; Unit 4.4 &middot; Hands-On Lab</span
+        >
+        <h1>
+          Praktikum <i>EcoSort 2D</i>: Skor, Nyawa, <i>Draggable</i>, Audio,
+          &amp; Kuis
+        </h1>
+        <p class="m4-sub">
+          Menyatukan seluruh materi Modul 4 ke proyek berjalan
+          <code>EcoSort2D</code> dalam 6 langkah bertahap hingga dapat dimainkan
+          1 putaran penuh dari <code>MenuScene</code> hingga
+          <code>GameOverScene</code>.
+        </p>
+      </div>
+    </div>
+
+    <div class="m4-lead">
+      Praktikum ini melanjutkan proyek
+      <code>EcoSort2D</code> hasil Modul 3 dalam 6 langkah. Kerjakan satu
+      langkah, tekan Preview, pastikan berjalan, baru lanjut. Hasil akhirnya:
+      game bisa dimainkan satu putaran penuh dari <code>MenuScene</code> sampai
+      <code>GameOverScene</code>. Praktikum ini bersifat
+      <i>self-check</i> (tidak diunggah); simpan proyeknya karena akan
+      diterbitkan pada Modul 5.
+    </div>
+
+    <section class="m4-sec">
+      <div class="m4-sec-h">
+        <span class="m4-num">01</span>
+        <h2>
+          Langkah 1 &mdash; Siapkan &ldquo;Kotak Penyimpanan&rdquo; (Variabel)
+        </h2>
+      </div>
+      <p class="m4-p">
+        Buat variabel berikut persis dengan nama dan huruf besar/kecilnya (cara
+        membuatnya ada di Unit 4.1 bagian 03):
+      </p>
+      <div class="m4-tbl-wrap">
+        <table class="m4-tbl">
+          <thead>
+            <tr>
+              <th>Di Mana Dibuat</th>
+              <th>Nama &amp; Nilai Awal</th>
+              <th>Gunanya</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><i>Project Manager</i> &rarr; <i>Global variables</i></td>
+              <td>
+                <code>SkorAkhir</code> (Number, <code>0</code>)<br /><code
+                  >GlobalHighScore</code
+                >
+                (Number, <code>0</code>)
+              </td>
+              <td>
+                Membawa skor ke <code>GameOverScene</code> dan menyimpan rekor.
+              </td>
+            </tr>
+            <tr>
+              <td><i>Scene variables</i> milik <code>GameplayScene</code></td>
+              <td>
+                <code>Score</code> (Number, <code>0</code>)<br /><code
+                  >Life</code
+                >
+                (Number, <code>3</code>)<br /><code>SisaWaktu</code> (Number,
+                <code>60</code>)<br /><code>AcakKategori</code> (Number,
+                <code>0</code>)
+              </td>
+              <td>
+                Skor, nyawa, hitung mundur, dan hasil &ldquo;kocok koin&rdquo;
+                saat sampah muncul.
+              </td>
+            </tr>
+            <tr>
+              <td>Variabel objek <code>ItemSampah</code></td>
+              <td><code>Jenis</code> (Text, <code>"Organik"</code>)</td>
+              <td>Label jenis yang ditempel pada setiap sampah.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ol class="m4-list">
+        <li>
+          Di kanvas <code>GameplayScene</code>, klik sampah <b>Apel</b> dan
+          <b>BotolPlastik</b> hasil Modul 3 lalu tekan <b>Delete</b>. Objek
+          <code>ItemSampah</code> tetap ada di <i>Objects Panel</i>; mulai
+          sekarang sampah dimunculkan otomatis (Langkah 3).
+        </li>
+      </ol>
+      <div class="m4-callout">
+        <b>Kenapa sekarang memakai label <code>Jenis</code>?</b> Di Modul 3, cek
+        &ldquo;bukan Apel&rdquo; hanya tepat karena ada dua sampah. Dengan label
+        <code>Jenis</code>, nanti Anda bisa menambah Daun, Roti, atau Kardus
+        cukup dengan memberi label <code>"Organik"</code> atau
+        <code>"Anorganik"</code>, tanpa mengubah aturan pemilahan.
+      </div>
+    </section>
+
+    <section class="m4-sec">
+      <div class="m4-sec-h">
+        <span class="m4-num">02</span>
+        <h2>Langkah 2 &mdash; Ganti Aturan Seret dengan <i>Draggable</i></h2>
+      </div>
+      <ol class="m4-list">
+        <li>
+          Dobel-klik <code>ItemSampah</code> &rarr; tab <b>Behaviors</b> &rarr;
+          <b>Add a behavior</b> &rarr; pilih <b>Draggable</b> &rarr;
+          <b>Apply</b>.
+        </li>
+        <li>
+          Buka <code>GameplayScene (Events)</code>, Grup 2
+          <code>Gerak Jatuh &amp; Seret</code>. <b>Hapus Aturan B</b> (seret
+          manual dengan <code>CursorX()</code>); tugasnya kini diambil alih
+          <i>Draggable</i>.
+        </li>
+        <li>
+          Pada <b>Aturan A</b> (gerak jatuh), klik <b>Add condition</b> &rarr;
+          <code>ItemSampah</code> &rarr; cari <b>Is being dragged</b> &rarr;
+          centang <b>Invert condition</b> &rarr; <b>OK</b>. Artinya: sampah
+          hanya jatuh saat <b>tidak</b> sedang dipegang.
+        </li>
+      </ol>
+      <pre class="m4-pre">
+// Grup 2 setelah diubah
+CONDITIONS (JIKA)                         | ACTIONS (MAKA)
+------------------------------------------+------------------------------------------
+[INVERT] ItemSampah is being dragged      | Add a force to ItemSampah: X 0, Y 60, Instant
+                                          | Rotate ItemSampah: 20 deg/second</pre
+      >
+    </section>
+
+    <section class="m4-sec">
+      <div class="m4-sec-h">
+        <span class="m4-num">03</span>
+        <h2>
+          Langkah 3 &mdash; Waktu, Sampah Muncul Otomatis, &amp; Papan Skor
+        </h2>
+      </div>
+      <p class="m4-p">
+        Tambahkan dua aksi ke aturan
+        <code>At the beginning of the scene</code> di Grup 1, lalu buat Grup
+        baru <code>Waktu &amp; Kemunculan</code> (warna ungu) berisi tiga
+        <i>event</i> berikut:
+      </p>
+      <pre class="m4-pre">
+// Grup 1 (tambahan pada aturan yang sudah ada)
+At the beginning of the scene             | ...petunjuk &amp; musik dari Modul 3...
+                                          | Start (or reset) a scene timer "DetikMain"
+                                          | Start (or reset) a scene timer "SpawnSampah"
+
+// Grup Waktu &amp; Kemunculan
+// (a) Kurangi waktu setiap 1 detik
+Value of a scene timer "DetikMain" &gt;= 1   | SisaWaktu - 1
+                                          | Reset a scene timer "DetikMain"
+
+// (b) Setiap 3 detik, kocok 0/1 lalu munculkan sampah
+Value of a scene timer "SpawnSampah" &gt;= 3 | Reset a scene timer "SpawnSampah"
+                                          | AcakKategori = Random(1)
+  |-- SUB 1: AcakKategori = 0             | Create ItemSampah at
+  |                                       |   X: RandomInRange(180, 1100), Y: -40
+  |                                       | Animation (by name) ItemSampah = "Apel"
+  |                                       | Variabel Jenis dari ItemSampah = "Organik"
+  `-- SUB 2: AcakKategori = 1             | Create ItemSampah at
+                                          |   X: RandomInRange(180, 1100), Y: -40
+                                          | Animation (by name) ItemSampah = "BotolPlastik"
+                                          | Variabel Jenis dari ItemSampah = "Anorganik"
+
+// (c) Papan skor selalu menampilkan nilai terbaru (tanpa kondisi)
+(tanpa kondisi)                           | Ubah tulisan TextScore : "Skor: " + Score
+                                          | Ubah tulisan TextLife  : "Nyawa: " + Life
+                                          | Ubah tulisan TextWaktu : "Waktu: " + SisaWaktu</pre
+      >
+      <div class="m4-callout">
+        <b>Tips mencari:</b> ketik <code>timer</code>, <code>Create</code>, atau
+        nama variabel (misal <code>SisaWaktu</code>) di kotak pencarian jendela
+        <b>Add condition</b> / <b>Add action</b>. Nama timer harus ditulis sama
+        persis di semua tempat, lengkap dengan tanda kutip. Tekan
+        <b>Preview</b>: sampah kini muncul bergantian dan waktu berkurang.
+      </div>
+    </section>
+
+    <section class="m4-sec">
+      <div class="m4-sec-h">
+        <span class="m4-num">04</span>
+        <h2>Langkah 4 &mdash; Skor &amp; Nyawa di Logika Pemilahan</h2>
+      </div>
+      <p class="m4-p">
+        Buka <i>External Events</i> <code>LogikaPemilahanEcoSort</code> (hasil
+        Modul 3), lalu ubah blok <b>Tong Hijau</b> seperti di bawah. Bagian yang
+        berubah ditandai <code>[BARU]</code> atau <code>[GANTI]</code>:
+      </p>
+      <pre class="m4-pre">
+[INDUK] Collision: ItemSampah dan TongOrganik
+        [BARU] [INVERT] ItemSampah is being dragged
+  |
+  |-- SUB 1 (BENAR)
+  |     [GANTI] Variabel Jenis dari ItemSampah = "Organik"
+  |     Trigger once while true
+  |     -&gt; Create EfekBenar at ItemSampah.X(), ItemSampah.Y()
+  |     -&gt; [BARU] Score + 10
+  |     -&gt; Animation (by name) TongOrganik = "Terbuka"
+  |     -&gt; Delete the object ItemSampah
+  |     -&gt; Wait 1 seconds
+  |     -&gt; Animation (by name) TongOrganik = "Idle"
+  |
+  `-- SUB 2 (KOREKSI)
+        [GANTI] Variabel Jenis dari ItemSampah = "Anorganik"
+        Trigger once while true
+        -&gt; [BARU] Life - 1
+        -&gt; Ubah tulisan TextPetunjuk : "Itu sampah anorganik. Coba Tong Biru!"
+        -&gt; [GANTI] Delete the object ItemSampah   (sebelumnya: Y position = 120)</pre
+      >
+      <ul class="m4-list">
+        <li>
+          <b>Tong Biru:</b> lakukan perubahan yang sama, dengan
+          <code>"Anorganik"</code> di SUB 1 dan <code>"Organik"</code> di SUB 2.
+        </li>
+        <li>
+          <b>Jatuh ke tanah</b> (<code>LantaiTanah</code>): tambahkan
+          <code>Life - 1</code> dan ganti <code>Y position = 120</code> menjadi
+          <code>Delete the object ItemSampah</code>.
+        </li>
+      </ul>
+      <div class="m4-callout">
+        <b>Kenapa ditambah <i>Invert</i> &ldquo;is being dragged&rdquo;?</b>
+        Agar sampah baru dinilai <b>setelah dilepas</b> di atas tong, bukan saat
+        siswa masih menyeretnya melewati tong yang salah.
+      </div>
+    </section>
+
+    <section class="m4-sec">
+      <div class="m4-sec-h">
+        <span class="m4-num">05</span>
+        <h2>Langkah 5 &mdash; <i>Game Over</i> Saat Nyawa atau Waktu Habis</h2>
+      </div>
+      <p class="m4-p">
+        Di bagian paling bawah <code>GameplayScene (Events)</code>, buat Grup
+        <code>Akhir Permainan</code> (warna merah) berisi dua <i>event</i>
+        kembar:
+      </p>
+      <pre class="m4-pre">
+CONDITIONS (JIKA)                         | ACTIONS (MAKA)
+------------------------------------------+------------------------------------------
+Life &lt;= 0                                 | SkorAkhir = Score
+                                          | Change the scene to "GameOverScene"
+
+SisaWaktu &lt;= 0                            | SkorAkhir = Score
+                                          | Change the scene to "GameOverScene"</pre
+      >
+      <p class="m4-p" style="margin-top: 14px !important">
+        Tips uji cepat: ubah sementara nilai awal <code>SisaWaktu</code> menjadi
+        <code>10</code> agar tidak perlu menunggu 60 detik, lalu kembalikan ke
+        <code>60</code>.
+      </p>
+    </section>
+
+    <section class="m4-sec">
+      <div class="m4-sec-h">
+        <span class="m4-num">06</span>
+        <h2>
+          Langkah 6 &mdash; Hidupkan <code>MenuScene</code> &amp; Isi
+          <code>GameOverScene</code>
+        </h2>
+      </div>
+      <h3 class="m4-subh">
+        A. <code>MenuScene</code> (judul &amp; tombol sudah dibuat di Modul 2)
+      </h3>
+      <ol class="m4-list">
+        <li>
+          Di <i>Project Manager</i>, klik titik tiga pada
+          <code>MenuScene</code> &rarr; <b>Set as start scene</b>.
+        </li>
+        <li>Buka <code>MenuScene (Events)</code> dan buat satu aturan:</li>
+      </ol>
+      <pre class="m4-pre">
+The cursor/touch is on BtnMulai           | Change the scene to "GameplayScene"
+Mouse button released (Left)              |</pre
+      >
+      <p class="m4-p" style="margin-top: 14px !important">
+        Bonus: klik tombol <b>Mulai</b> ini juga menjadi &ldquo;klik
+        pertama&rdquo; yang membuat browser mengizinkan musik berbunyi.
+      </p>
+
+      <h3 class="m4-subh">B. Objek di <code>GameOverScene</code></h3>
+      <p class="m4-p">
+        Buat tombol dengan pola yang sama seperti <code>BtnMulai</code> di Modul
+        2 (<i>Panel Sprite</i> <code>assets/Background/panel_hud.png</code> +
+        objek <i>Text</i> di atasnya):
+      </p>
+      <div class="m4-tbl-wrap">
+        <table class="m4-tbl">
+          <thead>
+            <tr>
+              <th>Objek</th>
+              <th>Isi / Tulisan Awal</th>
+              <th>Posisi Saran (X, Y)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>TextSkorAkhir</code></td>
+              <td>Text, ukuran 36</td>
+              <td>440, 80</td>
+            </tr>
+            <tr>
+              <td><code>TextHighScore</code></td>
+              <td>Text, ukuran 28</td>
+              <td>440, 140</td>
+            </tr>
+            <tr>
+              <td><code>TextSoalRefleksi</code></td>
+              <td>
+                &ldquo;Botol plastik bekas minuman termasuk sampah jenis
+                apa?&rdquo;
+              </td>
+              <td>200, 240</td>
+            </tr>
+            <tr>
+              <td><code>BtnOrganik</code> + <code>TextOrganik</code></td>
+              <td>Panel Sprite 240 &times; 72 + &ldquo;Organik&rdquo;</td>
+              <td>340, 320</td>
+            </tr>
+            <tr>
+              <td><code>BtnAnorganik</code> + <code>TextAnorganik</code></td>
+              <td>Panel Sprite 240 &times; 72 + &ldquo;Anorganik&rdquo;</td>
+              <td>700, 320</td>
+            </tr>
+            <tr>
+              <td><code>TextUmpanBalik</code></td>
+              <td>Text kosong, ukuran 24</td>
+              <td>200, 430</td>
+            </tr>
+            <tr>
+              <td><code>BtnMainLagi</code> + <code>TextMainLagi</code></td>
+              <td>Panel Sprite 240 &times; 72 + &ldquo;Main Lagi&rdquo;</td>
+              <td>520, 560</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="m4-subh">C. Aturan di <code>GameOverScene (Events)</code></h3>
+      <pre class="m4-pre">
+// 1. Saat layar dibuka: tampilkan skor
+At the beginning of the scene             | Ubah tulisan TextSkorAkhir :
+                                          |   "Skor Kamu: " + SkorAkhir
+
+// 2. Rekor baru? (dua syarat = DAN)
+At the beginning of the scene             | GlobalHighScore = SkorAkhir
+SkorAkhir &gt; GlobalHighScore               |
+
+// 3. Rekor selalu ditampilkan (tanpa kondisi)
+(tanpa kondisi)                           | Ubah tulisan TextHighScore :
+                                          |   "Rekor Tertinggi: " + GlobalHighScore
+
+// 4. Kuis refleksi: jawaban BENAR
+The cursor/touch is on BtnAnorganik       | Ubah tulisan TextUmpanBalik :
+Mouse button released (Left)              |   "Tepat! Botol plastik sulit terurai,
+                                          |    jadi masuk Tong Biru (anorganik)."
+
+// 5. Kuis refleksi: jawaban KELIRU (graceful failure)
+The cursor/touch is on BtnOrganik         | Ubah tulisan TextUmpanBalik :
+Mouse button released (Left)              |   "Belum tepat. Botol plastik tidak bisa
+                                          |    membusuk, jadi termasuk anorganik."
+
+// 6. Main lagi
+The cursor/touch is on BtnMainLagi        | Change the scene to "GameplayScene"
+Mouse button released (Left)              |</pre
+      >
+      <div class="m4-callout">
+        <b>Ingin lebih dari 1 soal refleksi?</b> Gunakan pola kuis berurutan
+        dengan <code>NomorSoal</code> dan <code>SudahDijawab</code> dari Unit
+        4.3. Satu soal sudah cukup untuk memenuhi ceklis praktikum ini.
+      </div>
+    </section>
+
+    <section class="m4-sec">
+      <div class="m4-sec-h">
+        <span class="m4-num">07</span>
+        <h2>Ceklis Verifikasi <i>Preview</i> (<i>Self-Check</i> Mandiri)</h2>
+      </div>
+      <ul class="m4-list">
+        <li>
+          Game terbuka di <code>MenuScene</code>; tombol <b>Mulai</b> membawa ke
+          <code>GameplayScene</code> dan musik berbunyi.
+        </li>
+        <li>
+          Apel dan botol muncul bergantian secara acak, jatuh pelan, bisa
+          diseret, dan berhenti jatuh saat dipegang.
+        </li>
+        <li>
+          Sampah yang dilepas di tong benar menambah skor 10; di tong salah atau
+          jatuh ke tanah mengurangi nyawa 1 dan menampilkan pesan koreksi.
+        </li>
+        <li>
+          Tulisan waktu turun setiap detik; saat nyawa atau waktu habis, layar
+          pindah ke <code>GameOverScene</code>.
+        </li>
+        <li>
+          <code>GameOverScene</code> menampilkan skor dan rekor; kuis refleksi
+          menjawab klik dengan penjelasan; <b>Main Lagi</b> memulai babak baru
+          dengan skor 0, nyawa 3, waktu 60.
+        </li>
+      </ul>
+      <div class="m4-callout">
+        <b>Kendala umum:</b>
+        (1) <i>Sampah tidak pernah muncul</i>: nama timer di kondisi dan aksi
+        berbeda, atau lupa <code>Reset a scene timer</code>. (2)
+        <i>Botol selalu dianggap organik</i>: aksi variabel
+        <code>Jenis</code> tidak diletakkan tepat di bawah <code>Create</code>.
+        (3) <i>Skor atau nyawa tidak berubah di layar</i>: ejaan
+        <code>Score</code>/<code>Life</code> berbeda huruf besar/kecil. (4)
+        <i>Langsung Game Over</i>: nilai awal <code>Life</code> atau
+        <code>SisaWaktu</code> masih <code>0</code>.
+      </div>
+    </section>
+
+    <div class="m4-foot">
+      <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+      <span>Modul 4 &middot; Unit 4.4: Praktikum EcoSort 2D</span>
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .m4-doc ============ -->

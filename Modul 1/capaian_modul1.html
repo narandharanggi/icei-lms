@@ -1,0 +1,370 @@
+<!-- ============================================================= -->
+<!-- MODUL 1 - BAGIAN 2/3: CAPAIAN PEMBELAJARAN                    -->
+<!-- Desain Minimalis & Lucu terinspirasi TinyHandsPlay.           -->
+<!-- Tempel MULAI dari <style> hingga akhir <div class="th-m1">    -->
+<!-- ke editor Raw HTML Open edX Studio.                           -->
+<!-- Font px !important, murni ASCII + entitas HTML, tanpa script. -->
+<!-- ============================================================= -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  .th-m1{
+    --bg-a:#E5DCFF;
+    --bg-b:#D2EDF4;
+    --bg-c:#FFE4D4;
+    --bg-d:#D4F3E2;
+    --surface:rgba(255,255,255,0.95);
+    --tile:#F6F2FD;
+    --tip-bg:#FFF6E5;
+    --tip-bd:#FFE2AE;
+    --ink:#3D3D3D;
+    --ink-head:#4B3F9E;
+    --purple:#7C6BBF;
+    --purple-1:#6E5BC2;
+    --purple-2:#53429E;
+    --purple-soft:#EEE8FA;
+    --purple-dark:#5A4FA3;
+    --green-chk:#2E9A5A;
+    --font-disp:'Fredoka','Nunito','Segoe UI',system-ui,sans-serif;
+    --font-body:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif;
+    background:linear-gradient(135deg,var(--bg-a) 0%,var(--bg-b) 35%,var(--bg-c) 70%,var(--bg-d) 100%) !important;
+    color:var(--ink) !important;
+    font-family:var(--font-body) !important;
+    font-size:16px !important;
+    line-height:1.72 !important;
+    font-weight:600 !important;
+    font-style:normal !important;
+    text-transform:none !important;
+    text-align:left !important;
+    letter-spacing:normal !important;
+    padding:32px 20px 48px !important;
+    margin:0 auto !important;
+    border-radius:24px !important;
+    box-sizing:border-box !important;
+    -webkit-font-smoothing:antialiased;
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+  }
+  .th-m1 *{ box-sizing:border-box !important; }
+  .th-m1 .th-wrap{ max-width:780px !important; margin:0 auto !important; }
+  .th-m1 p,.th-m1 h1,.th-m1 h2,.th-m1 h3{ margin:0 !important; padding:0 !important; font-style:normal !important; text-transform:none !important; }
+  .th-m1 b,.th-m1 strong{ font-weight:800 !important; color:#2D2D2D !important; font-size:inherit !important; }
+  .th-m1 i,.th-m1 em{ font-style:italic !important; font-weight:inherit !important; font-size:inherit !important; }
+
+  /* Hero Card (Playful Lavender Purple) */
+  .th-m1 .th-hero{
+    display:flex !important;
+    align-items:center !important;
+    gap:26px !important;
+    background:linear-gradient(135deg,var(--purple-1),var(--purple-2)) !important;
+    color:#FFFFFF !important;
+    border-radius:28px !important;
+    padding:30px 34px !important;
+    box-shadow:0 10px 28px rgba(90,70,160,0.26) !important;
+  }
+  .th-m1 .th-hero-art{
+    flex:none !important;
+    width:136px !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+  }
+  .th-m1 .th-hero-body{ flex:1 !important; min-width:0 !important; }
+  .th-m1 .th-pill-top{
+    display:inline-block !important;
+    background:rgba(255,255,255,0.94) !important;
+    color:var(--purple-2) !important;
+    font-family:var(--font-body) !important;
+    font-size:13px !important;
+    font-weight:900 !important;
+    padding:4px 14px !important;
+    border-radius:999px !important;
+    margin-bottom:12px !important;
+  }
+  .th-m1 .th-hero h1{
+    font-family:var(--font-disp) !important;
+    font-size:31px !important;
+    line-height:1.16 !important;
+    font-weight:700 !important;
+    color:#FFFFFF !important;
+    text-shadow:0 1px 2px rgba(0,0,0,0.12) !important;
+  }
+  .th-m1 .th-hero-sub{
+    font-family:var(--font-body) !important;
+    font-size:16px !important;
+    line-height:1.58 !important;
+    font-weight:700 !important;
+    color:rgba(255,255,255,0.94) !important;
+    margin-top:10px !important;
+  }
+
+  /* Main White Card */
+  .th-m1 .th-card{
+    margin-top:22px !important;
+    background:var(--surface) !important;
+    border-radius:28px !important;
+    padding:30px 32px !important;
+    box-shadow:0 6px 24px rgba(90,70,140,0.08) !important;
+  }
+  .th-m1 .th-card h2{
+    font-family:var(--font-disp) !important;
+    font-size:23px !important;
+    line-height:1.25 !important;
+    font-weight:700 !important;
+    color:var(--ink-head) !important;
+    margin-bottom:10px !important;
+  }
+  .th-m1 .th-p{
+    font-family:var(--font-body) !important;
+    font-size:16px !important;
+    line-height:1.72 !important;
+    font-weight:600 !important;
+    color:var(--ink) !important;
+  }
+
+  /* 4 Outcome Tiles with Green Check Circles */
+  .th-m1 .th-outcomes{
+    display:grid !important;
+    grid-template-columns:1fr 1fr !important;
+    gap:14px !important;
+    margin-top:20px !important;
+  }
+  .th-m1 .th-out{
+    background:var(--tile) !important;
+    border-radius:20px !important;
+    padding:18px 20px !important;
+    display:flex !important;
+    flex-direction:column !important;
+    gap:10px !important;
+  }
+  .th-m1 .th-out-top{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:10px !important;
+  }
+  .th-m1 .th-out-tag{
+    background:var(--purple-soft) !important;
+    color:var(--purple-dark) !important;
+    font-size:12px !important;
+    font-weight:900 !important;
+    padding:4px 11px !important;
+    border-radius:999px !important;
+  }
+  .th-m1 .th-chk{
+    width:24px !important;
+    height:24px !important;
+    border-radius:999px !important;
+    background:var(--green-chk) !important;
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    flex:none !important;
+  }
+  .th-m1 .th-out h3{
+    font-family:var(--font-disp) !important;
+    font-size:17.5px !important;
+    line-height:1.3 !important;
+    font-weight:700 !important;
+    color:var(--ink-head) !important;
+  }
+  .th-m1 .th-out p{
+    font-family:var(--font-body) !important;
+    font-size:14.5px !important;
+    line-height:1.65 !important;
+    font-weight:600 !important;
+    color:#4B485A !important;
+  }
+
+  /* Warm Cream Callout: Target Luaran Tugas 1 */
+  .th-m1 .th-tip{
+    margin-top:22px !important;
+    background:var(--tip-bg) !important;
+    box-shadow:inset 0 0 0 1.5px var(--tip-bd) !important;
+    border-radius:20px !important;
+    padding:20px 22px !important;
+  }
+  .th-m1 .th-tip-head{
+    display:flex !important;
+    align-items:center !important;
+    gap:10px !important;
+    margin-bottom:8px !important;
+  }
+  .th-m1 .th-tip h3{
+    font-family:var(--font-disp) !important;
+    font-size:18px !important;
+    line-height:1.3 !important;
+    font-weight:700 !important;
+    color:#8A5200 !important;
+  }
+  .th-m1 .th-tip p{
+    font-family:var(--font-body) !important;
+    font-size:15px !important;
+    line-height:1.7 !important;
+    font-weight:600 !important;
+    color:#5C4626 !important;
+  }
+  .th-m1 .th-tip b{ color:#5C3500 !important; }
+
+  /* Footer */
+  .th-m1 .th-foot{
+    margin-top:20px !important;
+    padding-top:16px !important;
+    border-top:1.5px dashed rgba(90,70,140,0.18) !important;
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:8px 14px !important;
+    font-size:13px !important;
+    font-weight:700 !important;
+    color:#716A84 !important;
+  }
+  .th-m1 .th-foot-tag{
+    background:var(--purple-soft) !important;
+    color:var(--purple-dark) !important;
+    padding:4px 12px !important;
+    border-radius:999px !important;
+    font-size:12.5px !important;
+    font-weight:800 !important;
+  }
+
+  @media (max-width:680px){
+    .th-m1{ padding:20px 14px 32px !important; border-radius:18px !important; }
+    .th-m1 .th-hero{ flex-direction:column !important; text-align:center !important; padding:26px 22px !important; gap:18px !important; }
+    .th-m1 .th-card{ padding:24px 20px !important; border-radius:22px !important; }
+    .th-m1 .th-hero h1{ font-size:26px !important; }
+    .th-m1 .th-outcomes{ grid-template-columns:1fr !important; }
+  }
+  @media print{
+    .th-m1{ background:#FFFFFF !important; padding:0 !important; }
+    .th-m1 .th-hero,.th-m1 .th-card,.th-m1 .th-out,.th-m1 .th-tip{ break-inside:avoid; }
+  }
+</style>
+
+<div class="th-m1">
+  <div class="th-wrap">
+    <!-- HERO FEATURE CARD -->
+    <div class="th-hero">
+      <div class="th-hero-art" aria-hidden="true">
+        <svg width="128" height="122" viewBox="0 0 128 122" fill="none">
+          <!-- Floating sparkles -->
+          <circle cx="24" cy="24" r="5" fill="#FFE07D"/>
+          <circle cx="106" cy="28" r="4.5" fill="#88ECA6"/>
+          <circle cx="104" cy="86" r="4" fill="#FFD3B6"/>
+          <!-- Cute pastel target / star medal -->
+          <circle cx="64" cy="60" r="42" fill="#9A8CE2"/>
+          <circle cx="64" cy="60" r="30" fill="#FFFFFF"/>
+          <circle cx="64" cy="60" r="19" fill="#FFB938"/>
+          <!-- Cute smiling star center -->
+          <path d="M64 47L67.6 54.4L75.8 55.6L69.9 61.3L71.3 69.4L64 65.6L56.7 69.4L58.1 61.3L52.2 55.6L60.4 54.4L64 47Z" fill="#FFF7D6"/>
+          <!-- Ribbon tails -->
+          <path d="M46 95L38 114L51 108L58 115L60 99" fill="#FF8468"/>
+          <path d="M82 95L90 114L77 108L70 115L68 99" fill="#52D17A"/>
+        </svg>
+      </div>
+      <div class="th-hero-body">
+        <span class="th-pill-top">Modul 1 &middot; Capaian Pembelajaran</span>
+        <h1>Apa yang Akan Anda Kuasai?</h1>
+        <p class="th-hero-sub">
+          Empat kompetensi inti perancangan game edukatif yang menghubungkan
+          tujuan kurikulum, pengalaman bermain siswa, dan cetak biru produksi
+          yang siap pakai.
+        </p>
+      </div>
+    </div>
+
+    <!-- MAIN WHITE CARD -->
+    <div class="th-card">
+      <h2>Target Kompetensi Modul 1</h2>
+      <p class="th-p">
+        Setelah menuntaskan seluruh rangkaian bacaan, diskusi, kuis, dan tugas
+        pada Modul 1, Anda diharapkan mampu mencapai empat kemampuan berikut:
+      </p>
+
+      <div class="th-outcomes">
+        <div class="th-out">
+          <div class="th-out-top">
+            <span class="th-out-tag">Capaian 01</span>
+            <span class="th-chk" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <h3>Membedakan Game Edukatif, GBL, &amp; Gamifikasi</h3>
+          <p>
+            Memahami batas pembeda ketiganya serta menjelaskan empat fondasi
+            psikologis-pedagogis (kognitif, motivasional, afektif, dan
+            sosiokultural) dalam pembelajaran berbasis game.
+          </p>
+        </div>
+
+        <div class="th-out">
+          <div class="th-out-top">
+            <span class="th-out-tag">Capaian 02</span>
+            <span class="th-chk" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <h3>Menganalisis dengan Kerangka MDA &amp; DPE</h3>
+          <p>
+            Membedah game edukatif memakai <b>MDA</b>
+            (<i>Mechanics&ndash;Dynamics&ndash;Aesthetics</i>) dan empat lapisan
+            <b>DPE</b> (<i>Learning, Storytelling, Gameplay,</i> dan <i>User
+            Experience</i>).
+          </p>
+        </div>
+
+        <div class="th-out">
+          <div class="th-out-top">
+            <span class="th-out-tag">Capaian 03</span>
+            <span class="th-chk" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <h3>Merancang Alur &amp; Pengalaman Belajar</h3>
+          <p>
+            Merumuskan profil pemain, tujuan belajar terukur, <b><i>Core
+            Gameplay Loop</i></b> endogen, pemetaan <i>Learning Mechanics</i> ke
+            <i>Game Mechanics</i> (LM&ndash;GM), <i>Flow</i>, <i>scaffolding</i>,
+            dan <i>graceful failure</i>.
+          </p>
+        </div>
+
+        <div class="th-out">
+          <div class="th-out-top">
+            <span class="th-out-tag">Capaian 04</span>
+            <span class="th-chk" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <h3>Menyusun <i>Game Design Document</i> (GDD)</h3>
+          <p>
+            Menghasilkan draf <b>GDD ringkas</b> berbasis <i>One-Sheet
+            Proposal</i> dan adaptasi <i>Ten-Page Design Document</i> sebagai
+            cetak biru produksi yang komunikatif dan siap diwujudkan.
+          </p>
+        </div>
+      </div>
+
+      <!-- WARM CREAM TARGET LUARAN -->
+      <div class="th-tip">
+        <div class="th-tip-head">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H6C4.9 2 4 2.9 4 4V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V8L14 2Z" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2V8H20M9 13H15M9 17H13" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Bukti Pencapaian: Tugas 1 (Draf GDD Ringkas)</h3>
+        </div>
+        <p>
+          Seluruh capaian di atas bermuara pada satu karya nyata di akhir
+          Modul 1, yaitu <b>Tugas 1: Penyusunan Draf <i>Game Design Document</i>
+          (GDD) Ringkas</b> berbasis kerangka MDA dan DPE lengkap dengan sketsa
+          alur layar (<i>storyboard</i>) untuk topik mata pelajaran pilihan Anda.
+        </p>
+      </div>
+
+      <div class="th-foot">
+        <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+        <span class="th-foot-tag">Modul 1 &middot; Capaian (2/3)</span>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .th-m1 ============ -->

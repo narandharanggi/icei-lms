@@ -1,0 +1,190 @@
+<!-- ============================================================= -->
+<!-- MODUL 4 - BAGIAN 2/3: CAPAIAN PEMBELAJARAN                    -->
+<!-- Desain Minimalis & Lucu selaras Modul 1-3 (TinyHandsPlay).    -->
+<!-- Font px !important, murni ASCII + entitas HTML, tanpa script. -->
+<!-- ============================================================= -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  .m4-doc{
+    --bg-a:#E5DCFF;
+    --bg-b:#D2EDF4;
+    --bg-c:#FFE4D4;
+    --bg-d:#D4F3E2;
+    --surface:rgba(255,255,255,0.95);
+    --tile:#F6F2FD;
+    --tip-bg:#FFF6E5;
+    --tip-bd:#FFE2AE;
+    --ink:#3D3D3D;
+    --ink-head:#4B3F9E;
+    --purple-soft:#EEE8FA;
+    --hero-1:#6E4FB8;
+    --hero-2:#563A9C;
+    --green-chk:#2E9A5A;
+    --font-disp:'Fredoka','Nunito','Segoe UI',system-ui,sans-serif;
+    --font-body:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Consolas,monospace;
+    background:linear-gradient(135deg,var(--bg-a) 0%,var(--bg-b) 35%,var(--bg-c) 70%,var(--bg-d) 100%) !important;
+    color:var(--ink) !important;
+    font-family:var(--font-body) !important;
+    font-size:16px !important;
+    line-height:1.72 !important;
+    font-weight:600 !important;
+    font-style:normal !important;
+    text-transform:none !important;
+    text-align:left !important;
+    padding:32px 20px 48px !important;
+    margin:0 auto !important;
+    border-radius:24px !important;
+    box-sizing:border-box !important;
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+  }
+  .m4-doc *{ box-sizing:border-box !important; }
+  .m4-doc .m4-wrap{ max-width:780px !important; margin:0 auto !important; }
+  .m4-doc p,.m4-doc h1,.m4-doc h2,.m4-doc h3{ margin:0 !important; padding:0 !important; font-style:normal !important; text-transform:none !important; }
+  .m4-doc b,.m4-doc strong{ font-weight:800 !important; color:#2D2D2D !important; font-size:inherit !important; }
+  .m4-doc i,.m4-doc em{ font-style:italic !important; font-weight:inherit !important; font-size:inherit !important; }
+  .m4-doc code{ font-family:var(--font-mono) !important; font-size:13px !important; background:var(--purple-soft) !important; border:1px solid #D8CEF0 !important; border-radius:7px !important; padding:1px 6px !important; color:var(--ink-head) !important; font-weight:700 !important; }
+
+  .m4-doc .m4-hero{ display:flex !important; align-items:center !important; gap:26px !important; background:linear-gradient(135deg,var(--hero-1),var(--hero-2)) !important; color:#FFFFFF !important; border-radius:28px !important; padding:28px 34px !important; box-shadow:0 10px 28px rgba(86,58,156,0.25) !important; }
+  .m4-doc .m4-hero-art{ flex:none !important; width:120px !important; display:flex !important; align-items:center !important; justify-content:center !important; }
+  .m4-doc .m4-hero-body{ flex:1 !important; min-width:0 !important; }
+  .m4-doc .m4-pill-top{ display:inline-block !important; background:rgba(255,255,255,0.94) !important; color:var(--hero-2) !important; font-size:13px !important; font-weight:900 !important; padding:4px 14px !important; border-radius:999px !important; margin-bottom:10px !important; }
+  .m4-doc .m4-hero h1{ font-family:var(--font-disp) !important; font-size:29px !important; line-height:1.18 !important; font-weight:700 !important; color:#FFFFFF !important; }
+  .m4-doc .m4-hero-sub{ font-size:15px !important; line-height:1.6 !important; font-weight:700 !important; color:rgba(255,255,255,0.94) !important; margin-top:8px !important; }
+
+  .m4-doc .m4-card{ margin-top:22px !important; background:var(--surface) !important; border-radius:28px !important; padding:30px 32px !important; box-shadow:0 6px 24px rgba(90,70,140,0.08) !important; }
+  .m4-doc .m4-card h2{ font-family:var(--font-disp) !important; font-size:22px !important; font-weight:700 !important; color:var(--ink-head) !important; margin-bottom:18px !important; }
+
+  .m4-doc .m4-grid{ display:grid !important; grid-template-columns:1fr 1fr !important; gap:14px !important; }
+  .m4-doc .m4-tile{ background:var(--tile) !important; border-radius:20px !important; padding:18px 20px !important; }
+  .m4-doc .m4-tile-head{ display:flex !important; justify-content:space-between !important; align-items:center !important; margin-bottom:10px !important; }
+  .m4-doc .m4-cp{ font-size:12px !important; font-weight:900 !important; color:var(--ink-head) !important; background:var(--purple-soft) !important; padding:3px 10px !important; border-radius:999px !important; }
+  .m4-doc .m4-chk{ width:22px !important; height:22px !important; border-radius:999px !important; background:var(--green-chk) !important; display:inline-flex !important; align-items:center !important; justify-content:center !important; }
+  .m4-doc .m4-tile h3{ font-family:var(--font-disp) !important; font-size:16.5px !important; font-weight:700 !important; color:var(--ink-head) !important; margin-bottom:6px !important; }
+  .m4-doc .m4-tile p{ font-size:14.5px !important; line-height:1.65 !important; color:#4B485A !important; }
+
+  .m4-doc .m4-tip{ margin-top:20px !important; background:var(--tip-bg) !important; box-shadow:inset 0 0 0 1.5px var(--tip-bd) !important; border-radius:20px !important; padding:18px 22px !important; color:#5C4626 !important; }
+  .m4-doc .m4-tip-head{ display:flex !important; align-items:center !important; gap:10px !important; margin-bottom:8px !important; }
+  .m4-doc .m4-tip h3{ font-family:var(--font-disp) !important; font-size:17px !important; font-weight:700 !important; color:#5C3500 !important; }
+  .m4-doc .m4-tip p{ font-size:14.5px !important; line-height:1.7 !important; color:#5C4626 !important; }
+  .m4-doc .m4-tip b{ color:#5C3500 !important; }
+
+  .m4-doc .m4-foot{ margin-top:24px !important; padding-top:16px !important; border-top:1.5px dashed rgba(90,70,140,0.18) !important; display:flex !important; flex-wrap:wrap !important; justify-content:space-between !important; align-items:center !important; gap:8px !important; font-size:13px !important; font-weight:800 !important; color:#716A84 !important; }
+  .m4-doc .m4-foot-tag{ background:var(--purple-soft) !important; color:var(--ink-head) !important; padding:4px 12px !important; border-radius:999px !important; }
+
+  @media (max-width:720px){
+    .m4-doc{ padding:20px 14px 36px !important; border-radius:18px !important; }
+    .m4-doc .m4-hero{ flex-direction:column !important; text-align:center !important; padding:24px 18px !important; }
+    .m4-doc .m4-card{ padding:24px 18px !important; border-radius:22px !important; }
+    .m4-doc .m4-grid{ grid-template-columns:1fr !important; }
+  }
+</style>
+
+<div class="m4-doc">
+  <div class="m4-wrap">
+    <div class="m4-hero">
+      <div class="m4-hero-art" aria-hidden="true">
+        <svg width="112" height="106" viewBox="0 0 112 106" fill="none">
+          <circle cx="56" cy="54" r="40" fill="rgba(255,255,255,0.18)"/>
+          <circle cx="56" cy="54" r="28" fill="#FFFFFF"/>
+          <circle cx="56" cy="54" r="16" fill="#FFB938"/>
+          <circle cx="56" cy="54" r="6" fill="#6E4FB8"/>
+          <path d="M84 22L60 46" stroke="#7DE89D" stroke-width="5" stroke-linecap="round"/>
+          <path d="M76 20L86 20L86 30" stroke="#7DE89D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="m4-hero-body">
+        <span class="m4-pill-top">Modul 4 &middot; Capaian Pembelajaran</span>
+        <h1>Apa yang Akan Anda Kuasai?</h1>
+        <p class="m4-hero-sub">
+          Empat kompetensi praktis untuk mengubah prototipe interaksi menjadi
+          game edukatif lengkap berskor, bernyawa, berbatas waktu, dan berkuesioner
+          refleksi pada proyek <i>EcoSort 2D</i>.
+        </p>
+      </div>
+    </div>
+
+    <div class="m4-card">
+      <h2>Target Kompetensi Modul 4</h2>
+      <div class="m4-grid">
+        <div class="m4-tile">
+          <div class="m4-tile-head">
+            <span class="m4-cp">CP 4.1</span>
+            <span class="m4-chk" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <h3>Mengelola 3 Cakupan Variabel &amp; HUD</h3>
+          <p>
+            Membedakan dan mendeklarasikan <b>Scene</b>, <b>Global</b>, dan
+            <b>Object Variable</b> (<i>Number, String, Boolean</i>), menampilkannya
+            secara dinamis di <code>UILayer</code>, serta memantaunya via
+            <i>Debugger</i>.
+          </p>
+        </div>
+
+        <div class="m4-tile">
+          <div class="m4-tile-head">
+            <span class="m4-cp">CP 4.2</span>
+            <span class="m4-chk" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <h3>Memasang <i>Behaviors</i>, Audio, &amp; <i>Timer</i></h3>
+          <p>
+            Menerapkan perilaku siap pakai (<i>Draggable</i>, <i>Tween</i>,
+            <i>Anchor</i>), meringkas aturan via <i>Object Group</i>, mengatur
+            audio <i>BGM/SFX</i> yang nyaman di kelas, serta mengelola hitung
+            mundur waktu (<i>Timer</i>).
+          </p>
+        </div>
+
+        <div class="m4-tile">
+          <div class="m4-tile-head">
+            <span class="m4-cp">CP 4.3</span>
+            <span class="m4-chk" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <h3>Merakit Kuis, Nyawa, &amp; Alur 3 Scene</h3>
+          <p>
+            Membangun kuis pilihan ganda berbasis tombol (isian
+            <i>Text Input</i> sebagai pengayaan),
+            sistem nyawa &amp; kondisi <i>Game Over</i>, serta transisi mulus
+            <code>MenuScene</code> &rarr; <code>GameplayScene</code> &rarr;
+            <code>GameOverScene</code> dengan reset otomatis.
+          </p>
+        </div>
+
+        <div class="m4-tile">
+          <div class="m4-tile-head">
+            <span class="m4-cp">CP 4.4</span>
+            <span class="m4-chk" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <h3>Menuntaskan Mekanika <i>EcoSort 2D</i></h3>
+          <p>
+            Mengintegrasikan seluruh fitur di atas ke proyek berjalan
+            <b><i>EcoSort 2D</i></b> hingga dapat dimainkan satu putaran penuh
+            dari menu awal sampai layar skor akhir &amp; kuis refleksi.
+          </p>
+        </div>
+      </div>
+
+      <div class="m4-tip">
+        <div class="m4-tip-head">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FFB938"/><path d="M8.5 12.2L11 14.7L15.8 9.6" stroke="#5C3500" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Target Luaran Akhir Modul 4 (Praktikum Mandiri)</h3>
+        </div>
+        <p>
+          Di akhir Modul 4, proyek <b><i>EcoSort 2D</i></b> Anda sudah dapat
+          dimainkan utuh satu siklus lengkap (menu pembuka &rarr; permainan
+          seret-lepas dengan skor, nyawa, waktu, audio &rarr; layar hasil, rekor
+          tertinggi, kuis refleksi, dan tombol main lagi)&mdash;siap masuk tahap
+          uji coba dan publikasi 1 klik di <b>Modul 5</b>.
+        </p>
+      </div>
+
+      <div class="m4-foot">
+        <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+        <span class="m4-foot-tag">Modul 4 &middot; 2/3 Capaian Pembelajaran</span>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .m4-doc ============ -->

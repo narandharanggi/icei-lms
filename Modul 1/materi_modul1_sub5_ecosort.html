@@ -1,0 +1,596 @@
+<!-- ============================================================= -->
+<!-- MATERI UNIT 1.5: STUDI KASUS ECOSORT (MODUL 1)                 -->
+<!-- Berdasarkan materi_modul1.md (Bagian D).                      -->
+<!-- Tema Minimalis & Lucu terinspirasi TinyHandsPlay (LMS Locked) -->
+<!-- Font px !important, murni ASCII + entitas HTML, tanpa script. -->
+<!-- ============================================================= -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  .m1-doc{
+    --bg-a:#E5DCFF;
+    --bg-b:#D2EDF4;
+    --bg-c:#FFE4D4;
+    --bg-d:#D4F3E2;
+    --surface:rgba(255,255,255,0.95);
+    --surface-soft:#F6F2FD;
+    --ink:#3D3D3D;
+    --ink-head:#4B3F9E;
+    --ink-soft:#4B485A;
+    --ink-muted:#716A84;
+    --accent:#7C6BBF;
+    --accent-dark:#5A4FA3;
+    --accent-soft:#EEE8FA;
+    --hero-1:#2B8445;
+    --hero-2:#246F3A;
+    --tip-bg:#FFF6E5;
+    --tip-bd:#FFE2AE;
+    --border:#E9E3F8;
+    --border-strong:#D8CEF0;
+    --font-disp:'Fredoka','Nunito','Segoe UI',system-ui,sans-serif;
+    --font-body:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif;
+    --font-mono:'Nunito','Segoe UI',system-ui,sans-serif;
+    background:linear-gradient(135deg,var(--bg-a) 0%,var(--bg-b) 35%,var(--bg-c) 70%,var(--bg-d) 100%) !important;
+    color:var(--ink) !important;
+    font-family:var(--font-body) !important;
+    font-size:16px !important;
+    line-height:1.74 !important;
+    font-weight:600 !important;
+    font-style:normal !important;
+    text-transform:none !important;
+    text-align:left !important;
+    letter-spacing:normal !important;
+    padding:34px 20px 52px !important;
+    margin:0 auto !important;
+    border-radius:24px !important;
+    box-sizing:border-box !important;
+    -webkit-font-smoothing:antialiased;
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+  }
+  .m1-doc *{ box-sizing:border-box !important; }
+  .m1-doc .m1-wrap{ max-width:780px !important; margin:0 auto !important; }
+  .m1-doc p,.m1-doc h1,.m1-doc h2,.m1-doc h3,.m1-doc h4{ margin:0 !important; padding:0 !important; font-style:normal !important; text-transform:none !important; }
+  .m1-doc b,.m1-doc strong{ font-weight:800 !important; color:#2D2D2D !important; font-size:inherit !important; }
+  .m1-doc i,.m1-doc em{ font-style:italic !important; font-weight:inherit !important; font-size:inherit !important; }
+
+  .m1-doc .m1-head{
+    display:flex !important;
+    align-items:center !important;
+    gap:26px !important;
+    background:linear-gradient(135deg,var(--hero-1),var(--hero-2)) !important;
+    color:#FFFFFF !important;
+    border:none !important;
+    border-radius:28px !important;
+    padding:30px 34px !important;
+    box-shadow:0 10px 28px rgba(40,140,70,0.26) !important;
+  }
+  .m1-doc .m1-head-art{ flex:none !important; width:136px !important; display:flex !important; align-items:center !important; justify-content:center !important; }
+  .m1-doc .m1-head-body{ flex:1 !important; min-width:0 !important; }
+  .m1-doc .m1-kicker{
+    display:inline-block !important;
+    background:rgba(255,255,255,0.94) !important;
+    color:var(--hero-2) !important;
+    font-family:var(--font-body) !important;
+    font-size:13px !important;
+    font-weight:900 !important;
+    padding:4px 14px !important;
+    border-radius:999px !important;
+    margin-bottom:12px !important;
+  }
+  .m1-doc .m1-head h1{
+    font-family:var(--font-disp) !important;
+    font-size:31px !important;
+    line-height:1.18 !important;
+    font-weight:700 !important;
+    color:#FFFFFF !important;
+    text-shadow:0 1px 2px rgba(0,0,0,0.12) !important;
+  }
+  .m1-doc .m1-sub{
+    font-family:var(--font-body) !important;
+    font-size:15.5px !important;
+    line-height:1.62 !important;
+    font-weight:700 !important;
+    color:rgba(255,255,255,0.94) !important;
+    margin-top:10px !important;
+  }
+  .m1-doc .m1-lead{
+    margin-top:20px !important;
+    padding:20px 26px !important;
+    background:var(--surface) !important;
+    border-radius:22px !important;
+    box-shadow:0 6px 20px rgba(90,70,140,0.07) !important;
+    font-size:15.5px !important;
+    line-height:1.75 !important;
+    color:var(--ink) !important;
+  }
+
+  .m1-doc .m1-sec{
+    margin-top:24px !important;
+    background:var(--surface) !important;
+    border:none !important;
+    border-radius:28px !important;
+    padding:30px 32px !important;
+    box-shadow:0 6px 24px rgba(90,70,140,0.08) !important;
+  }
+  .m1-doc .m1-sec-h{
+    display:flex !important;
+    align-items:center !important;
+    gap:12px !important;
+    padding-bottom:14px !important;
+    border-bottom:1.5px dashed rgba(90,70,140,0.18) !important;
+    margin-bottom:20px !important;
+  }
+  .m1-doc .m1-num{
+    font-family:var(--font-body) !important;
+    font-size:12.5px !important;
+    font-weight:900 !important;
+    color:var(--accent-dark) !important;
+    background:var(--accent-soft) !important;
+    padding:4px 12px !important;
+    border-radius:999px !important;
+    flex:none !important;
+  }
+  .m1-doc .m1-sec-h h2{
+    font-family:var(--font-disp) !important;
+    font-size:22px !important;
+    line-height:1.28 !important;
+    font-weight:700 !important;
+    color:var(--ink-head) !important;
+  }
+  .m1-doc .m1-p{ font-size:16px !important; line-height:1.75 !important; color:var(--ink) !important; }
+  .m1-doc .m1-p + .m1-p{ margin-top:16px !important; }
+
+  .m1-doc .m1-subblock{
+    margin-top:24px !important;
+    padding-top:22px !important;
+    border-top:1.5px dashed rgba(90,70,140,0.15) !important;
+  }
+  .m1-doc .m1-subblock:first-of-type{ margin-top:20px !important; padding-top:0 !important; border-top:none !important; }
+  .m1-doc .m1-subblock h3{
+    font-family:var(--font-disp) !important;
+    font-size:18.5px !important;
+    line-height:1.35 !important;
+    font-weight:700 !important;
+    color:var(--ink-head) !important;
+    margin-bottom:10px !important;
+  }
+
+  .m1-doc ul.m1-list,.m1-doc ol.m1-list{ margin:12px 0 0 !important; padding:0 0 0 22px !important; }
+  .m1-doc ul.m1-list{ list-style:disc !important; }
+  .m1-doc ol.m1-list{ list-style:decimal !important; }
+  .m1-doc ul.m1-list li,.m1-doc ol.m1-list li{
+    font-size:15.5px !important;
+    line-height:1.74 !important;
+    color:var(--ink) !important;
+    margin:10px 0 !important;
+    padding-left:4px !important;
+    list-style:inherit !important;
+  }
+
+  /* Kartu lembar One-Sheet pastel */
+  .m1-doc .m1-sheet{
+    border:1.5px dashed rgba(124,107,191,0.32) !important;
+    border-radius:22px !important;
+    background:var(--surface-soft) !important;
+    padding:22px 24px !important;
+  }
+  .m1-doc .m1-sheet-meta{
+    display:grid !important;
+    grid-template-columns:repeat(3,1fr) !important;
+    gap:12px !important;
+    padding-bottom:16px !important;
+    border-bottom:1.5px dashed rgba(90,70,140,0.18) !important;
+    margin-bottom:18px !important;
+  }
+  .m1-doc .m1-meta-item{
+    background:#FFFFFF !important;
+    padding:12px 14px !important;
+    border-radius:16px !important;
+    box-shadow:0 2px 8px rgba(90,70,140,0.06) !important;
+  }
+  .m1-doc .m1-meta-item span{
+    display:block !important;
+    font-family:var(--font-body) !important;
+    font-size:11.5px !important;
+    text-transform:uppercase !important;
+    font-weight:900 !important;
+    color:var(--accent) !important;
+    margin-bottom:4px !important;
+  }
+  .m1-doc .m1-meta-item strong{ font-size:14.5px !important; line-height:1.45 !important; color:var(--ink-head) !important; }
+  .m1-doc .m1-sheet-sec{ margin-top:18px !important; }
+  .m1-doc .m1-sheet-sec h4{
+    display:inline-block !important;
+    font-family:var(--font-body) !important;
+    font-size:12px !important;
+    text-transform:uppercase !important;
+    color:var(--accent-dark) !important;
+    background:var(--accent-soft) !important;
+    padding:3px 11px !important;
+    border-radius:999px !important;
+    font-weight:900 !important;
+    margin-bottom:8px !important;
+  }
+
+  /* Kotak Storyboard 4 layar */
+  .m1-doc .m1-screens{ display:flex !important; flex-direction:column !important; gap:14px !important; margin-top:16px !important; }
+  .m1-doc .m1-screen{
+    background:var(--surface-soft) !important;
+    border:none !important;
+    border-radius:20px !important;
+    padding:20px 22px !important;
+  }
+  .m1-doc .m1-screen-k{
+    display:inline-block !important;
+    font-family:var(--font-body) !important;
+    font-size:12px !important;
+    font-weight:900 !important;
+    color:var(--accent-dark) !important;
+    background:var(--accent-soft) !important;
+    padding:3px 11px !important;
+    border-radius:999px !important;
+    margin-bottom:8px !important;
+  }
+  .m1-doc .m1-screen h3{
+    font-family:var(--font-disp) !important;
+    font-size:18px !important;
+    font-weight:700 !important;
+    color:var(--ink-head) !important;
+    margin-bottom:8px !important;
+  }
+
+  .m1-doc .m1-callout{
+    margin-top:22px !important;
+    padding:18px 22px !important;
+    background:var(--tip-bg) !important;
+    border:none !important;
+    box-shadow:inset 0 0 0 1.5px var(--tip-bd) !important;
+    border-radius:20px !important;
+    font-size:15px !important;
+    line-height:1.72 !important;
+    color:#5C4626 !important;
+  }
+  .m1-doc .m1-callout b{ color:#5C3500 !important; }
+
+  .m1-doc .m1-tbl-wrap{ margin-top:18px !important; overflow-x:auto !important; border:1.5px solid var(--border) !important; border-radius:18px !important; }
+  .m1-doc table.m1-tbl{ width:100% !important; border-collapse:collapse !important; background:#FFFFFF !important; font-size:14px !important; line-height:1.66 !important; }
+  .m1-doc table.m1-tbl th{ background:var(--surface-soft) !important; color:var(--ink-head) !important; font-family:var(--font-disp) !important; font-weight:700 !important; text-align:left !important; padding:13px 14px !important; border-bottom:1.5px solid var(--border-strong) !important; vertical-align:top !important; }
+  .m1-doc table.m1-tbl td{ color:var(--ink) !important; padding:13px 14px !important; border-bottom:1px solid var(--border) !important; vertical-align:top !important; }
+  .m1-doc table.m1-tbl tbody tr:last-child td{ border-bottom:none !important; }
+  .m1-doc table.m1-tbl td:first-child{ font-weight:800 !important; color:var(--ink-head) !important; }
+
+  .m1-doc .m1-foot{
+    margin-top:26px !important;
+    padding:16px 22px !important;
+    background:var(--surface) !important;
+    border-radius:999px !important;
+    box-shadow:0 4px 14px rgba(90,70,140,0.06) !important;
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:8px 16px !important;
+    font-size:13px !important;
+    font-weight:800 !important;
+    color:var(--ink-muted) !important;
+  }
+
+  @media (max-width:720px){
+    .m1-doc{ padding:20px 14px 36px !important; border-radius:18px !important; }
+    .m1-doc .m1-head{ flex-direction:column !important; text-align:center !important; padding:26px 20px !important; gap:16px !important; }
+    .m1-doc .m1-sec{ padding:24px 20px !important; border-radius:22px !important; }
+    .m1-doc .m1-head h1{ font-size:25px !important; }
+    .m1-doc .m1-sheet-meta{ grid-template-columns:1fr !important; }
+    .m1-doc .m1-foot{ border-radius:20px !important; justify-content:center !important; text-align:center !important; }
+  }
+  @media print{
+    .m1-doc{ background:#FFFFFF !important; padding:0 !important; }
+    .m1-doc .m1-head,.m1-doc .m1-sec,.m1-doc .m1-screen{ break-inside:avoid; }
+  }
+</style>
+
+<div class="m1-doc">
+  <div class="m1-wrap">
+    <!-- HEADER -->
+    <div class="m1-head">
+      <div class="m1-head-art" aria-hidden="true">
+        <svg width="132" height="118" viewBox="0 0 144 128" fill="none">
+          <circle cx="30" cy="24" r="6" fill="#FFE07D"/>
+          <circle cx="116" cy="22" r="5" fill="#9EE6FF"/>
+          <path d="M72 14C80 14 86 20 86 28C78 28 72 22 72 14Z" fill="#A7F3B5"/>
+          <rect x="14" y="54" width="34" height="52" rx="10" fill="#4BA3F7"/>
+          <rect x="10" y="46" width="42" height="11" rx="5.5" fill="#77BEFF"/>
+          <circle cx="26" cy="76" r="2.6" fill="#1E3A5F"/>
+          <circle cx="36" cy="76" r="2.6" fill="#1E3A5F"/>
+          <path d="M27 83C29 86 33 86 35 83" stroke="#1E3A5F" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="52" y="46" width="40" height="60" rx="12" fill="#52D17A"/>
+          <rect x="47" y="38" width="50" height="12" rx="6" fill="#88ECA6"/>
+          <circle cx="65" cy="72" r="3" fill="#164A29"/>
+          <circle cx="79" cy="72" r="3" fill="#164A29"/>
+          <path d="M67 80C70 84 74 84 77 80" stroke="#164A29" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="96" y="54" width="34" height="52" rx="10" fill="#FFB938"/>
+          <rect x="92" y="46" width="42" height="11" rx="5.5" fill="#FFD36E"/>
+          <circle cx="108" cy="76" r="2.6" fill="#5C3A00"/>
+          <circle cx="118" cy="76" r="2.6" fill="#5C3A00"/>
+          <path d="M109 83C111 86 115 86 117 83" stroke="#5C3A00" stroke-width="2.2" stroke-linecap="round"/>
+          <ellipse cx="72" cy="112" rx="56" ry="7" fill="rgba(0,0,0,0.16)"/>
+        </svg>
+      </div>
+      <div class="m1-head-body">
+        <span class="m1-kicker">Modul 1 &middot; Unit 1.5 &middot; Studi Kasus Terpadu</span>
+        <h1><i>EcoSort: Petualangan Pilah Sampah</i></h1>
+        <p class="m1-sub">
+          Contoh penerapan utuh seluruh konsep Modul 1 &mdash; mulai dari
+          <i>One-Sheet Game Proposal</i>, adaptasi <i>Ten-Page Design Document</i>,
+          matriks MDA &amp; 4 Lapisan DPE, hingga <i>storyboard</i> 4 layar
+          utama.
+        </p>
+      </div>
+    </div>
+
+    <div class="m1-lead">
+      Proyek <b>EcoSort</b> merupakan contoh latihan berkesinambungan yang
+      dibangun dari Modul 1 hingga Modul 5 sebelum Anda merancang proyek akhir
+      mandiri. <b>Target Pembelajaran:</b> siswa memahami klasifikasi sampah
+      Organik dan Anorganik serta melatih ketangkasan kognitif melalui interaksi
+      langsung (<i>learning by doing</i>; Plass dkk., 2015).
+    </div>
+
+    <!-- 1. ONE-SHEET PROPOSAL -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">01</span>
+        <h2>Draf Lengkap <i>One-Sheet Game Proposal</i> (Format Scott Rogers)</h2>
+      </div>
+
+      <div class="m1-sheet">
+        <div class="m1-sheet-meta">
+          <div class="m1-meta-item">
+            <span>Platform Sasaran</span>
+            <strong>Web Browser (HTML5) &amp; Android</strong>
+          </div>
+          <div class="m1-meta-item">
+            <span>Target Audiens</span>
+            <strong>Siswa SD (Usia 7&ndash;12 Tahun)</strong>
+          </div>
+          <div class="m1-meta-item">
+            <span>Peringkat Usia</span>
+            <strong>Everyone (E) / Semua Umur</strong>
+          </div>
+        </div>
+
+        <div class="m1-sheet-sec" style="margin-top:0 !important;">
+          <h4>Game Summary (Ringkasan Game)</h4>
+          <p class="m1-p">
+            Taman Kota Hijau terancam tertimbun limbah akibat kebiasaan membuang
+            sampah sembarangan. Pemain berperan sebagai <b>&ldquo;Kiko&rdquo;</b>,
+            sang Jagawana Cilik, yang menyortir aneka benda sampah jatuh dari
+            atas layar ke wadah yang tepat: <b>Tong Hijau untuk Organik</b> dan
+            <b>Tong Kuning untuk Anorganik</b>. Pemilahan tepat menambah skor
+            konservasi (+10), sedangkan kesalahan mengurangi nyawa (&minus;1)
+            disertai fakta sains singkat tentang material tersebut.
+          </p>
+        </div>
+
+        <div class="m1-sheet-sec">
+          <h4>Elevator Pitch (Formula X meets Y)</h4>
+          <p class="m1-p">
+            <i>&ldquo;Fruit Ninja bertemu Pemilahan Sampah Nyata; pemain melatih
+            ketangkasan motorik dan daya pilah kognitif untuk menyelamatkan
+            lingkungan secara langsung.&rdquo;</i>
+          </p>
+        </div>
+
+        <div class="m1-sheet-sec">
+          <h4>Game Outline (3 Babak Terstruktur)</h4>
+          <ol class="m1-list">
+            <li><b>Babak Persiapan (Tutorial):</b> pengenalan sifat pembusukan material dan kode warna tong sampah.</li>
+            <li><b>Babak Inti (<i>Sorting Waves</i>):</b> sampah jatuh dengan variasi kecepatan; siswa menyeret objek ke tong yang sesuai dalam siklus <i>Challenge &rarr; Response &rarr; Feedback</i>.</li>
+            <li><b>Babak Evaluasi &amp; Refleksi (<i>Debriefing</i>):</b> rangkuman akurasi, kartu koleksi material daur ulang, dan kuis refleksi dampak limbah.</li>
+          </ol>
+        </div>
+
+        <div class="m1-sheet-sec">
+          <h4>Unique Selling Points (5 USP Edukatif)</h4>
+          <ol class="m1-list">
+            <li><b><i>Endogenous Learning Mechanics</i>:</b> aksi menyeret ke tong adalah esensi klasifikasi sampah, bukan kuis teks tempelan.</li>
+            <li><b><i>Graceful Failure</i> &amp; <i>Scaffolding</i>:</b> kesalahan tidak mematikan permainan seketika, melainkan memicu fakta sains singkat dan kesempatan memperbaiki strategi.</li>
+            <li><b><i>Dual-Control Accessibility</i>:</b> nyaman di layar sentuh tablet/ponsel maupun peramban komputer sekolah.</li>
+            <li><b><i>Stealth Assessment</i>:</b> merekam objek mana yang paling sering memicu miskonsepsi tanpa menginterupsi permainan.</li>
+            <li><b><i>Contextual Ecological Storytelling</i>:</b> setiap pemilahan tepat mengubah latar taman dari kumuh menjadi asri dan berbunga.</li>
+          </ol>
+        </div>
+
+        <div class="m1-sheet-sec">
+          <h4>Produk Pembanding Serupa (<i>Comps</i>)</h4>
+          <ul class="m1-list">
+            <li><b><i>Toca Life: Plants &amp; Nature</i></b> (gaya visual ramah anak dan ceria).</li>
+            <li><b><i>Slice Fractions</i></b> (integrasi ketat mekanika fisik dengan konsep belajar).</li>
+            <li><b><i>Recycle Hero / Garbage Gobblers</i></b> (tema serupa; EcoSort unggul pada <i>scaffolding</i> dan umpan balik sifat degradasi).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ADAPTASI TEN-PAGE -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">02</span>
+        <h2>Ringkasan Adaptasi <i>Ten-Page Design Document</i></h2>
+      </div>
+
+      <div class="m1-subblock">
+        <h3>A. <i>Core Gameplay Loop</i> (Mikro &amp; Makro)</h3>
+        <ul class="m1-list">
+          <li>
+            <b>Mikro-Loop (Detik):</b> (1) <i>Challenge</i> &mdash; objek sampah
+            (misalnya kulit pisang) meluncur turun; (2) <i>Response</i> &mdash;
+            siswa mengidentifikasi material dan menyeretnya ke Tong Hijau;
+            (3) <i>Feedback</i> &mdash; efek suara ceria, skor +10, dan taman
+            makin asri.
+          </li>
+          <li>
+            <b>Makro-Loop (5&ndash;10 Menit):</b> menuntaskan satu gelombang
+            sampah &rarr; menghadapi material baru yang lebih menantang &rarr;
+            mempertahankan nyawa &rarr; membuka kartu ensiklopedia sains &rarr;
+            refleksi kelas (<i>debriefing</i>).
+          </li>
+        </ul>
+      </div>
+
+      <div class="m1-subblock">
+        <h3>B. Progresi 3 Level Kesulitan (<i>Difficulty Curve &amp; Pacing</i>)</h3>
+        <ol class="m1-list">
+          <li>
+            <b>Level 1 &mdash; Sampah Rumah Tangga Dasar:</b> ciri visual sangat
+            kontras (apel, daun kering vs. botol plastik, kaleng). Kecepatan
+            lambat, jeda 3 detik, petunjuk kedip warna tong aktif.
+          </li>
+          <li>
+            <b>Level 2 &mdash; Sampah Sekolah &amp; Kertas (Uji Miskonsepsi):</b>
+            memperkenalkan <b>kertas, kardus, dan stik kayu</b> (sering dikira
+            anorganik padahal organik/mudah terurai). Kecepatan sedang, 2 objek
+            bersamaan, bantuan visual mulai ditarik (<i>fading</i>).
+          </li>
+          <li>
+            <b>Level 3 &mdash; Sampah Residu &amp; Campuran:</b> benda sulit
+            terurai (baterai bekas, kresek, styrofoam, kaca) dengan ritme
+            dinamis (cepat lalu melambat untuk jeda kognitif).
+          </li>
+        </ol>
+      </div>
+
+      <div class="m1-subblock">
+        <h3>C. Skema Kontrol, Mekanik, &amp; HUD Konseptual</h3>
+        <ul class="m1-list">
+          <li>
+            <b>Skema Kontrol:</b> <i>Single Touch / Click, Hold, and Drag</i>
+            dengan area sentuh (<i>hitbox</i>) toleran untuk jari anak agar
+            tidak menambah beban kognitif luar.
+          </li>
+          <li>
+            <b>Adaptasi &ldquo;Musuh&rdquo; &amp; &ldquo;Power-ups&rdquo;:</b>
+            rintangan berupa sampah B3/lapuk yang turun lebih cepat;
+            <i>scaffolding tools</i> berupa <i>Kaca Pembesar Sains</i> (jeda 5
+            detik + info bahan) dan <i>Truk Kompos</i> (hadiah kombo pilah
+            benar).
+          </li>
+          <li>
+            <b>Tata Letak HUD Konseptual:</b> sudut kiri atas menampilkan <b>3
+            Daun Nyawa</b>; tengah atas menampilkan <b>Skor &amp; Streak
+            Combo</b>; sudut kanan atas memuat tombol <b>Jeda &amp; Audio</b>;
+            bagian bawah menampilkan <b>Tong Hijau</b> (ikon daun) dan <b>Tong
+            Kuning</b> (ikon botol/daur ulang).
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. TABEL MDA + 4 LAPISAN DPE -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">03</span>
+        <h2>Dekonstruksi MDA &amp; 4 Lapisan DPE Khusus EcoSort</h2>
+      </div>
+
+      <div class="m1-tbl-wrap">
+        <table class="m1-tbl">
+          <thead>
+            <tr>
+              <th>Lapisan DPE</th>
+              <th><i>Design</i> (Aturan Guru)</th>
+              <th><i>Play</i> (Interaksi Siswa)</th>
+              <th><i>Experience / Affect</i></th>
+              <th>Penerapan EcoSort &amp; <i>Graceful Failure</i></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Learning Layer</td>
+              <td>Kompetensi IPA: klasifikasi material organik (mudah terurai) vs. anorganik (sukar terurai).</td>
+              <td>Menganalisis asal bahan setiap sampah sebelum mengambil keputusan motorik.</td>
+              <td>Memahami bahwa setiap limbah memiliki siklus penguraian berbeda.</td>
+              <td>Layar akhir menampilkan lama penguraian setiap sampah yang sempat keliru dipilah.</td>
+            </tr>
+            <tr>
+              <td>2. Storytelling Layer</td>
+              <td>Narasi penyelamatan Taman Kota bersama Kiko; kondisi taman berubah sesuai performa.</td>
+              <td>Merasa bertanggung jawab menjaga taman agar tetap bersih dan asri.</td>
+              <td>Empati lingkungan, agensi, dan kebanggaan sebagai penjaga ekologi.</td>
+              <td>Skor tinggi memunculkan bunga mekar; kesalahan memunculkan kabut tipis yang memicu motivasi perbaikan.</td>
+            </tr>
+            <tr>
+              <td>3. Gameplay Layer (MDA)</td>
+              <td>Sampah jatuh, <i>drag-and-drop</i>, benar = +10, salah = &minus;1 nyawa (batas 3 nyawa).</td>
+              <td>Menyeimbangkan kecepatan tangan dengan ketepatan analisis (<i>time pressure</i>).</td>
+              <td>Rasa tertantang (<i>Challenge</i>) dan kepuasan kombo (<i>Sensation</i>).</td>
+              <td><b>Graceful Failure:</b> sampah membal lembut (<i>bounce back</i>) dengan balon teks singkat: <i>&ldquo;Plastik butuh 100 tahun untuk terurai, masukkan ke Tong Kuning ya!&rdquo;</i></td>
+            </tr>
+            <tr>
+              <td>4. User Experience Layer</td>
+              <td>Antarmuka bersih, kontras warna jelas (Hijau vs. Kuning), audio responsif.</td>
+              <td>Langsung paham tanpa membaca instruksi teks panjang.</td>
+              <td>Nyaman, terlibat penuh, bebas frustrasi teknis.</td>
+              <td>Audio positif bernada ceria saat benar; bunyi lembut bernada netral (bukan sirine keras) saat salah.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. STORYBOARD 4 LAYAR -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">04</span>
+        <h2>Draf <i>Storyboard</i> Sederhana (4 Layar Utama)</h2>
+      </div>
+
+      <div class="m1-screens">
+        <div class="m1-screen">
+          <span class="m1-screen-k">Layar 1 &middot; Title / Splash Screen</span>
+          <h3>Layar Judul</h3>
+          <ul class="m1-list">
+            <li><b>Visual:</b> ilustrasi taman kota cerah, logo kayu <i>EcoSort</i>, maskot Kiko bersama dua tong mini, tombol utama <b>MULAI PETUALANGAN</b>, serta tombol kecil <b>PENGATURAN</b> dan <b>CARA BERMAIN</b>.</li>
+            <li><b>Audio &amp; Aksi:</b> musik akustik riang; siswa menyentuh tombol mulai untuk masuk ke pengenalan.</li>
+          </ul>
+        </div>
+
+        <div class="m1-screen">
+          <span class="m1-screen-k">Layar 2 &middot; Context &amp; Scaffolding Screen</span>
+          <h3>Layar Tutorial &amp; Pengenalan</h3>
+          <ul class="m1-list">
+            <li><b>Visual:</b> Kiko mengenalkan Tong Hijau (<i>Organik: mudah membusuk</i>) dan Tong Kuning (<i>Anorganik: sukar membusuk</i>), disertai latihan aman (<i>mini sandbox</i>) menyeret 1 kulit pisang mengikuti panah petunjuk.</li>
+            <li><b>Audio &amp; Aksi:</b> narasi singkat ramah; setelah kulit pisang masuk Tong Hijau, tombol <b>SIAP BERMAIN!</b> aktif.</li>
+          </ul>
+        </div>
+
+        <div class="m1-screen">
+          <span class="m1-screen-k">Layar 3 &middot; Gameplay &amp; In-Game Feedback</span>
+          <h3>Layar Arena Permainan &amp; Umpan Balik</h3>
+          <ul class="m1-list">
+            <li><b>Visual:</b> HUD menampilkan 3 Daun Nyawa (kiri atas), Skor (tengah atas), dan Jeda/Audio (kanan atas); sampah meluncur di area tengah menuju Tong Hijau dan Tong Kuning di bawah.</li>
+            <li><b>Umpan Balik Benar:</b> partikel bintang, angka +10 melayang, Kiko bersorak.</li>
+            <li><b>Umpan Balik Salah (<i>Graceful Failure</i>):</b> tong menggeleng, objek membal kembali, 1 daun nyawa gugur, muncul balon teks korektif singkat tentang sifat bahan.</li>
+          </ul>
+        </div>
+
+        <div class="m1-screen">
+          <span class="m1-screen-k">Layar 4 &middot; Results &amp; Debriefing Screen</span>
+          <h3>Layar Hasil &amp; Refleksi</h3>
+          <ul class="m1-list">
+            <li><b>Visual:</b> piagam <i>&ldquo;Misi Pembersihan Selesai!&rdquo;</i>, 1&ndash;3 bintang prestasi, statistik akurasi (misalnya 90%), kartu fakta sains daur ulang, serta tombol <b>MAIN LAGI</b> dan <b>DISKUSI KELAS / LANJUT</b>.</li>
+            <li><b>Audio &amp; Aksi:</b> fanfare kemenangan singkat; siswa membaca fakta dampak ekologis sebagai bahan diskusi kelas.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="m1-foot">
+      <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+      <span>Modul 1 &middot; Unit 1.5: Studi Kasus EcoSort</span>
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .m1-doc ============ -->

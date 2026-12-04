@@ -1,0 +1,174 @@
+>>1. Sebuah aktivitas bermain dapat dikategorikan sebagai sistem game edukatif yang utuh apabila memiliki capaian pembelajaran yang jelas serta memuat tiga komponen utama sistem game, yaitu ....<<
+
+( ) cerita fiksi, grafik tiga dimensi, dan musik latar yang menarik
+(x) konflik artifisial (tantangan), aturan tertentu (rules), dan hasil akhir yang terukur (quantifiable outcome)
+( ) papan peringkat (leaderboard), lencana penghargaan (badges), dan batas waktu pengerjaan
+( ) lembar kerja siswa, soal pilihan ganda, dan nilai ujian akhir
+
+>>2. Selain game penuh, terdapat konsep "playful learning" (pembelajaran bermuatan bermain). Pernyataan yang paling tepat menggambarkan konsep playful learning adalah ....<<
+
+( ) aktivitas bermain bebas tanpa tujuan pembelajaran maupun aturan sama sekali
+(x) aktivitas pembelajaran yang menyertakan satu atau beberapa elemen game untuk membantu pembelajar membangun model mental (mental model), meskipun belum tentu memuat seluruh elemen formal sebuah game
+( ) ujian akhir sekolah yang dilaksanakan menggunakan perangkat komputer
+( ) pemberian hukuman kepada siswa yang gagal menjawab pertanyaan kuis di kelas
+
+>>3. Sebuah game edukatif yang dirancang sebagai pengalaman bersama di awal topik agar siswa memiliki rujukan konkret saat berdiskusi bersama guru di kelas memiliki fungsi tujuan belajar sebagai ....<<
+
+(x) persiapan untuk pembelajaran berikutnya (preparation for future learning)
+( ) latihan otomatisasi keterampilan (practice and reinforce)
+( ) ujian sumatif pengganti rapor
+( ) hiburan pengisi waktu luang semata (submission)
+
+>>4. Di dalam game edukatif, kegagalan saat mencoba menyelesaikan tantangan dirancang agar tidak terasa sebagai hukuman akhir, melainkan menjadi sarana aman untuk bereksplorasi, mencoba kembali, dan memperbaiki strategi berdasarkan umpan balik. Dalam fondasi kognitif pembelajaran berbasis game, konsep ini dikenal sebagai ....<<
+
+( ) gaming the system
+( ) situational interest
+(x) graceful failure
+( ) cognitive overload
+
+>>5. Sebuah game edukatif menyajikan informasi penting tepat pada saat siswa membutuhkannya untuk memecahkan masalah (just-in-time), memberikan bantuan bertahap (scaffolding) ketika siswa kesulitan, lalu memudarkan bantuan tersebut (fading) saat penguasaan siswa meningkat. Prinsip desain ini berakar pada ....<<
+
+(x) Fondasi Kognitif (Cognitive Foundations)
+( ) Fondasi Sosiokultural murni tanpa pemrosesan informasi
+( ) Gamifikasi Eksternal (Extrinsic Gamification)
+( ) Desain Estetika Audio (Musical Score)
+
+>>6. Dalam fondasi motivasional, apabila mekanisme permainan tidak terhubung secara erat dengan konsep materi pelajaran, siswa sering kali mencari celah atau menebak-nebak secara acak agar cepat menang tanpa mempelajari materinya. Fenomena ini disebut sebagai ....<<
+
+( ) productive failure
+( ) dynamic assessment
+(x) gaming the system
+( ) high-road transfer
+
+>>7. Keasyikan mekanisme bermain pada awalnya memicu ketertarikan sesaat terhadap aktivitas tersebut, yang kemudian secara bertahap dapat berkembang menjadi ketertarikan jangka panjang terhadap mata pelajarannya. Perubahan ini menggambarkan transisi dari ....<<
+
+( ) minat ekstrinsik menuju kejenuhan belajar
+(x) minat situasional (situational interest) menuju minat individual (individual interest)
+( ) motivasi sosial menuju kompetisi individu
+( ) beban kognitif tinggi menuju beban kognitif rendah
+
+>>8. Dalam perancangan emosional (emotional design) pada fondasi afektif, elemen visual tertentu terbukti mampu memicu emosi positif yang memperluas kapasitas kognitif dan meningkatkan pemahaman siswa, yaitu penggunaan ....<<
+
+( ) bentuk runcing tajam dengan warna gelap monokrom
+( ) teks panjang berukuran kecil tanpa ilustrasi visual
+(x) bentuk membulat (round shapes) dan warna hangat (warm colors)
+( ) animasi latar belakang yang berkedip cepat di seluruh layar
+
+>>9. Pada saat satu kelompok siswa memainkan game edukatif di kelas, siswa lain yang sedang menunggu giliran tetap ikut belajar secara aktif dengan mengamati strategi temannya, berdiskusi, dan memberi saran tindakan. Fenomena belajar ini mencerminkan kekuatan game pada ....<<
+
+(x) Fondasi Sosiokultural (Sociocultural Foundations)
+( ) Penilaian Sumatif Individu
+( ) Isolasi Kognitif Pembelajar
+( ) Mekanisme Kuis Eksogen
+
+>>10. Dalam struktur pembelajaran di dalam ruang permainan (Magic Circle), interaksi inti yang terjadi secara berulang dan memicu keterlibatan kognitif, afektif, perilaku, serta sosiokultural pembelajar berjalan melalui siklus tiga tahap, yaitu ....<<
+
+( ) Perencanaan (Planning) - Pelaksanaan (Action) - Evaluasi Akhir (Final Test)
+( ) Materi (Content) - Latihan Soal (Drill) - Pemberian Skor (Scoring)
+(x) Tantangan (Challenge) - Respons Pemain (Response) - Umpan Balik Sistem (Feedback)
+( ) Aturan (Rules) - Hukuman (Punishment) - Hadiah (Reward)
+
+>>11. Seorang guru memindahkan 20 soal latihan pilihan ganda dari buku cetak ke dalam aplikasi kuis daring, lalu menambahkan fitur hitung mundur waktu, poin bintang, dan papan peringkat (leaderboard) tanpa mengubah bentuk tugas belajarnya. Pendekatan yang dilakukan guru tersebut termasuk ke dalam kategori ....<<
+
+( ) Game Edukatif (Educational Game)
+( ) Game-Based Learning (GBL)
+(x) Gamifikasi (Gamification)
+( ) Epistemic Game
+
+>>12. Dalam penerapan game edukatif bidang matematika, game "FactorReactor" memberikan penghargaan berupa cincin yang berfungsi langsung sebagai alat untuk memecahkan langkah faktorisasi berikutnya (bukan sekadar skor angka), sedangkan game geometri "Noobs v. Leets" meminta siswa memilih dan menerapkan aturan sudut secara langsung. Kedua contoh tersebut menegaskan prinsip ....<<
+
+( ) bahwa permainan matematika wajib menyembunyikan aturan rumus dari siswa
+(x) keunggulan mekanik penerapan aturan konsep dan insentif intrinsik dibandingkan sekadar memasukkan angka jawaban atau memberi poin eksternal
+( ) keharusan menggunakan perangkat sensor gerak tubuh untuk semua materi matematika
+( ) bahwa pemberian poin papan peringkat selalu lebih penting daripada pemahaman konsep
+
+>>13. Sebuah game simulasi menempatkan siswa dalam peran sebagai peneliti forensik atau insinyur profesional yang harus memecahkan kasus nyata sesuai norma, cara berpikir, dan etika profesi tersebut. Jenis permainan ini dikenal sebagai ....<<
+
+( ) Casual Rhythm Game
+( ) Exogenous Trivia Quiz
+(x) Epistemic Games
+( ) Drill-and-Practice Worksheet
+
+>>14. Mengapa perancangan game edukatif memerlukan metodologi khusus seperti MDA dan tidak dapat diperlakukan sama seperti membuat media pasif (buku atau video)? Hal ini dikarenakan ....<<
+
+( ) game tidak membutuhkan teori belajar maupun materi pelajaran sama sekali
+(x) game adalah artefak bersistem yang konten utamanya berupa perilaku dinamis (behavior) saat dimainkan, serta menuntut irisan antara Teori Belajar, Materi Pelajaran, dan Desain Permainan
+( ) game hanya berfokus pada kualitas grafik tiga dimensi dan efek suara sinematik
+( ) alur permainan selalu bersifat satu arah dan tidak dipengaruhi oleh keputusan pemain
+
+>>15. Dalam kerangka perancangan MDA, komponen yang berada di bawah kendali langsung perancang (seperti aturan permainan, atribut/sifat materi pada objek, aksi yang diizinkan kepada pemain, dan tata letak antarmuka) disebut sebagai ....<<
+
+(x) Mechanics (M)
+( ) Dynamics (D)
+( ) Aesthetics (A)
+( ) Flow Channel
+
+>>16. Ketika game dimainkan oleh siswa (run-time), aturan dan objek yang telah dirancang pembuat game berinteraksi dengan keputusan pemain, menghasilkan perilaku sistem seperti siklus umpan balik (feedback loop), tekanan waktu, serta munculnya bantuan (scaffolding) saat pemain kesulitan. Dalam kerangka MDA, perilaku saat dimainkan ini merupakan komponen ....<<
+
+( ) Mechanics (M)
+(x) Dynamics (D)
+( ) Aesthetics (A)
+( ) Subject Matter Outline
+
+>>17. Dalam konteks game edukatif, komponen Aesthetics (A) pada kerangka MDA tidak berarti sekadar "keindahan gambar visual", melainkan merujuk pada ....<<
+
+( ) resolusi gambar objek dan ukuran berkas media di dalam komputer
+( ) daftar rumus matematika yang ditulis di belakang layar permainan
+(x) respons pengalaman emosional (kesenangan bermain/affect) yang dialami pemain sekaligus tercapainya hasil belajar kognitif, psikomotor, dan afektif (KSA)
+( ) spesifikasi perangkat keras komputer yang digunakan untuk menjalankan game
+
+>>18. Agar perancang tidak terjebak pada kata "seru" (fun) yang terlalu abstrak, kerangka MDA merinci delapan taksonomi Aesthetics. Apabila sebuah game edukatif dirancang agar siswa merasakan kepuasan saat menyelidiki sifat objek baru dan kebebasan merancang solusi kreatif mereka sendiri, maka dua target Aesthetics utama yang dituju adalah ....<<
+
+( ) Submission dan Fellowship
+(x) Discovery dan Expression
+( ) Sensation dan Submission
+( ) Narrative dan Routine
+
+>>19. Perbedaan mendasar antara desain game edukatif yang bersifat eksogen (exogenous) dan endogen (endogenous) adalah ....<<
+
+( ) game eksogen hanya dapat dimainkan secara berkelompok di luar kelas, sedangkan game endogen dimainkan secara individu di dalam kelas
+( ) game eksogen menggunakan grafik dua dimensi sederhana, sedangkan game endogen wajib menggunakan simulasi tiga dimensi
+(x) pada game eksogen materi hanya ditempelkan pada mekanik game lama (seperti kuis tebak kata/tembak jawaban), sedangkan pada game endogen materi dan teori belajar menyatu langsung ke dalam aturan dan perilaku interaksi objek permainan
+( ) game eksogen tidak memiliki sistem skor sama sekali, sedangkan game endogen wajib memiliki papan peringkat
+
+>>20. Ketika merancang game edukatif menggunakan dua lensa perspektif MDA, urutan berpikir yang tepat saat MERENCANAKAN konsep dibanding saat MENYUSUN aturan dan objek permainannya adalah ....<<
+
+( ) Merencanakan konsep dari Mechanics - Dynamics - Aesthetics, lalu menyusun objek dari Aesthetics - Dynamics - Mechanics
+(x) Merencanakan konsep dari Aesthetics dan Tujuan Belajar (A) - Dynamics (D) - Mechanics (M), lalu menyusun dan menyetel objek dari Mechanics (M) - Dynamics (D) - Aesthetics (A)
+( ) Merencanakan dan menyusun game cukup dengan berfokus pada tampilan visual (Aesthetics) tanpa perlu mengatur aturan (Mechanics)
+( ) Merencanakan objek dan tombol di layar terlebih dahulu, baru menentukan tujuan pembelajaran setelah game selesai dibuat
+
+>>21. Mengapa proses pengembangan game edukatif berbasis MDA perlu melalui siklus iteratif (Desain - Purwarupa - Uji Main/Playtest - Revisi Mechanics)?<<
+
+( ) karena perancang memiliki kendali langsung atas emosi pemain tanpa perlu melalui aturan permainan
+(x) karena perubahan kecil pada aturan dan objek (Mechanics) dapat menghasilkan perilaku interaksi (Dynamics) yang tak terduga saat dimainkan, sehingga uji main diperlukan untuk memeriksa apakah pengalaman bermain dan tujuan belajar (Aesthetics) benar-benar tercapai
+( ) karena dokumen rancangan awal tidak boleh memuat tujuan pembelajaran sebelum game selesai dipublikasikan
+( ) karena setiap game edukatif wajib diuji oleh minimal 100 pemain sebelum boleh diperbaiki
+
+>>22. Untuk menjaga pemain tetap berada di jalur tantangan optimal (Flow) dan tidak kewalahan di awal permainan, terdapat tiga prinsip penyeimbangan (balancing) pada sistem game edukatif, yaitu ....<<
+
+( ) membuka seluruh alat dan pilihan sejak level pertama, menyembunyikan petunjuk tombol, dan memberikan hadiah hanya di akhir permainan
+(x) memberikan penghargaan lebih sering saat kurva belajar paling curam, membatasi pilihan di awal lalu meningkatkannya secara bertahap (ramping choices), serta merancang antarmuka yang transparan (transparent UI)
+( ) membuat tingkat kesulitan yang sama rata dari awal hingga akhir level tanpa umpan balik penjelasan
+( ) mengurangi waktu bermain secara drastis setiap kali siswa melakukan kesalahan pada percobaan pertama
+
+>>23. Dalam rancangan sebuah game edukatif klasifikasi ekosistem, perancang menyediakan objek gambar organisme yang memiliki atribut materi jenis makanan (misalnya herbivora atau karnivora), lalu menetapkan aturan pemeriksaan kecocokan saat objek tersebut ditempatkan ke dalam rantai makanan. Berdasarkan empat kategori objek game edukatif berbasis MDA, objek organisme tersebut berperan sebagai ....<<
+
+(x) Objek Materi dan Tantangan (Content dan Problem Objects)
+( ) Objek Kendali dan Alat Pemain (Player dan Action Objects)
+( ) Objek Umpan Balik dan Bantuan (Feedback dan Balancing Objects)
+( ) Objek Narasi dan Antarmuka Transparan (State dan Transparent UI Objects)
+
+>>24. Pada tahap pengenalan sebuah game edukatif fisika optik, perancang hanya menyediakan 1 objek cermin yang dapat digeser oleh pemain. Setelah pemain berhasil memahami konsep pantulan dasar, tahap berikutnya baru membuka objek lensa pembias dan prisma. Pengaturan pada Objek Kendali dan Alat Pemain ini menerapkan prinsip MDA dan penyeimbangan yang disebut ....<<
+
+( ) Exogenous Content Insertion
+(x) Ramping Choices (progresi pilihan bertahap)
+( ) Punishment Loop
+( ) Observational Nonplayer
+
+>>25. Dalam rancangan game edukatif, perancang menetapkan aturan bahwa ketika pemain keliru menempatkan objek sebanyak dua kali berturut-turut, sistem akan memunculkan objek karakter pemandu yang memberikan petunjuk konsep (hint) agar pemain tidak frustrasi dan dapat memperbaiki strateginya. Dalam implementasi MDA pada objek game edukatif, objek pemandu tersebut berfungsi sebagai ....<<
+
+( ) Objek Rintangan Hukuman Akhir
+( ) Objek Dekorasi Latar Pasif
+(x) Objek Umpan Balik dan Penyeimbang (Feedback dan Balancing Objects)
+( ) Objek Papan Peringkat Kompetitif (Leaderboard)

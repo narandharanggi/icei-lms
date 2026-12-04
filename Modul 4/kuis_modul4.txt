@@ -1,0 +1,139 @@
+>>1. Dalam pengembangan game edukatif di GDevelop 5, fungsi utama variabel bagi seorang guru non-IT dapat dianalogikan sebagai ....<<
+
+( ) latar belakang gambar statis yang tidak pernah berubah sepanjang permainan
+(x) kotak penyimpanan berlabel yang isinya dapat berubah-ubah selama siswa bermain, seperti skor, sisa nyawa, atau kategori soal
+( ) alat pengompres gambar agar ukuran berkas proyek menjadi lebih kecil
+( ) tombol khusus untuk menerbitkan game ke internet secara otomatis
+
+>>2. Seorang guru ingin menyimpan skor tertinggi siswa (GlobalHighScore) agar nilainya tetap tercatat dan tidak hilang ketika permainan berpindah dari GameplayScene ke GameOverScene. Cakupan (scope) variabel manakah yang paling tepat dipilih?<<
+
+( ) Scene Variable, karena otomatis terhapus setiap kali adegan berganti
+( ) Object Variable, karena hanya menempel pada satu objek sampah saja
+(x) Global Variable, karena nilainya bertahan lintas adegan sepanjang permainan berjalan
+( ) Layer Variable, karena hanya mengatur urutan tumpukan gambar di layar
+
+>>3. Di dalam proyek EcoSort 2D, skor sesi berjalan (Score), sisa kesempatan (Life), dan sisa waktu (SisaWaktu) perlu otomatis kembali ke nilai awal saat siswa menekan tombol "Main Lagi" menuju GameplayScene. Cakupan variabel yang paling praktis untuk ketiganya adalah ....<<
+
+(x) Scene Variable, karena hanya hidup di GameplayScene dan otomatis kembali ke nilai awal setiap kali adegan dibuka ulang
+( ) Global Variable, karena tidak pernah berubah meskipun siswa bermain ulang
+( ) Object Variable pada LatarTaman, agar menempel di gambar langit
+( ) External Variable yang harus disimpan di komputer terpisah
+
+>>4. Pada proyek EcoSort 2D, setiap salinan ItemSampah memiliki label pembeda masing-masing seperti "Organik" untuk apel dan "Anorganik" untuk botol plastik. Jenis cakupan variabel dan tipe data yang paling tepat untuk penanda Jenis tersebut adalah ....<<
+
+( ) Global Variable bertipe Number
+( ) Scene Variable bertipe Boolean
+(x) Object Variable bertipe String atau Text yang menempel pada ItemSampah
+( ) Global Variable bertipe Boolean
+
+>>5. Manakah pasangan tipe data variabel dan contoh penggunaannya yang paling tepat dalam game edukatif GDevelop 5?<<
+
+( ) Number untuk nama siswa, String untuk nilai skor, Boolean untuk warna latar
+(x) Number untuk skor dan sisa nyawa, String untuk label kategori atau jawaban teks, Boolean untuk saklar status benar atau salah seperti SedangMain
+( ) Boolean untuk menghitung sisa waktu 60 detik, Number untuk menyimpan kalimat petunjuk
+( ) String untuk semua data karena GDevelop tidak mengenal tipe angka
+
+>>6. Seorang guru menamai variabel skor di GDevelop 5 dengan nama "Skor Siswa 1!" dan menemukan galat saat menuliskannya di ekspresi teks HUD. Kaidah penamaan variabel yang paling aman dan dianjurkan adalah ....<<
+
+(x) menggunakan format CamelCase tanpa spasi atau tanda baca aneh, seperti SkorSiswa1 atau SkorAkhir
+( ) selalu menambahkan tanda seru dan spasi di antara setiap kata
+( ) menamai seluruh variabel dengan angka saja tanpa huruf
+( ) menggunakan simbol ampersand dan tanda panah di tengah nama variabel
+
+>>7. Untuk menampilkan teks "Skor: 30" pada objek TextScore di UILayer dengan memanfaatkan variabel angka Score, penulisan teks judul statis dalam ekspresi GDevelop 5 wajib ....<<
+
+( ) dibiarkan tanpa tanda petik agar dibaca sebagai rumus matematika
+(x) diapit tanda petik dua ("Skor: ") lalu digabungkan dengan variabel Score menggunakan tanda tambah (+)
+( ) ditulis dengan huruf kapital seluruhnya tanpa spasi
+( ) diletakkan di dalam kotak Comments pada Event Sheet
+
+>>8. Saat menguji EcoSort 2D, guru melihat angka di layar HUD tidak bertambah walaupun sampah sudah masuk tong. Fitur bawaan GDevelop 5 manakah yang paling tepat digunakan untuk memantau perubahan angka variabel Score dan Life secara langsung saat permainan berjalan?<<
+
+( ) Properties Panel pada mode sunting gambar
+( ) Layers Panel dengan mengunci lapisan UILayer
+(x) Preview with debugger (Inspector) untuk melihat nilai aktual seluruh variabel secara real-time
+( ) Tilemap Editor untuk menggambar ulang lantai
+
+>>9. Pada proyek EcoSort 2D, guru ingin agar siswa di laptop (mouse) maupun ponsel (layar sentuh) dapat langsung menyeret objek ItemSampah ke tong yang tepat tanpa harus menyusun banyak event pelacakan kursor secara manual. Behavior bawaan GDevelop 5 manakah yang paling tepat dipasang pada ItemSampah?<<
+
+(x) Draggable, karena langsung mengaktifkan interaksi seret-lepas dengan mouse maupun sentuhan jari
+( ) Platformer Character, karena membuat objek hanya bisa melompat di atas lantai
+( ) Anchor, karena mengunci objek agar tidak bisa digerakkan ke mana pun
+( ) Light Obstacle, karena menghalangi cahaya 2D di layar
+
+>>10. Setelah memasang Behavior Draggable pada ItemSampah, guru mendapati sampah tetap tertarik jatuh ke bawah meskipun sedang dipegang oleh kursor siswa. Cara paling rapi untuk menghentikan gerak jatuh sementara selama sampah sedang diseret adalah ....<<
+
+( ) menghapus seluruh aturan gerak jatuh dari Event Sheet
+(x) menambahkan kondisi terbalik (Invert) "ItemSampah is being dragged" pada blok aturan gerak jatuh, sehingga gaya jatuh hanya aktif ketika sampah TIDAK sedang diseret
+( ) memindahkan ItemSampah ke BackgroundLayer yang terkunci
+( ) mengubah resolusi game menjadi layar potret
+
+>>11. Seorang guru ingin menambahkan efek animasi halus seperti tong sampah membesar sejenak lalu kembali normal setiap kali siswa berhasil memilah dengan benar, tanpa harus menggambar puluhan frame animasi baru. Behavior siap pakai manakah yang paling sesuai?<<
+
+( ) Text Input
+( ) Destroy Outside Screen
+(x) Tween, karena mampu menganimasikan perubahan skala, posisi, atau transparansi secara halus
+( ) Physics 2.0
+
+>>12. Sebuah game kuis IPA memiliki 6 objek terpisah (Apel, Daun, KulitPisang, Botol, Kaleng, Plastik) yang semuanya harus memeriksa tabrakan terhadap TongOrganik. Cara paling ringkas dan ramah pemula di GDevelop 5 agar tidak perlu membuat 6 blok tabrakan yang identik adalah ....<<
+
+(x) memasukkan keenam objek tersebut ke dalam satu Object Group (misalnya GrupSampah) lalu membuat satu blok aturan tabrakan untuk grup tersebut
+( ) menggabungkan keenam gambar ke dalam satu berkas latar belakang statis
+( ) menyalin seluruh GameplayScene menjadi enam adegan terpisah
+( ) membuat enam proyek GDevelop yang berbeda
+
+>>13. Dalam pengelolaan audio untuk game edukatif yang akan dimainkan siswa di ruang kelas, pengaturan yang paling nyaman dan bebas gangguan teknis adalah ....<<
+
+( ) memutar musik latar (BGM) di event tanpa kondisi dengan volume 100
+(x) memutar musik latar (BGM) sekali di At the beginning of the scene dengan loop aktif dan volume pelan (sekitar 25 hingga 35), serta memutar efek suara (SFX) singkat dengan penjaga Trigger once while true
+( ) memutar efek suara benar dan salah dengan loop aktif terus-menerus
+( ) mematikan seluruh suara agar GDevelop tidak mengalami galat 60 FPS
+
+>>14. Untuk membuat hitung mundur waktu bermain (SisaWaktu berkurang 1 setiap satu detik) menggunakan Scene Timer bernama "DetikMain", pasangan aksi yang wajib dilakukan setelah syarat "Timer DetikMain lebih besar dari 1 detik" terpenuhi adalah ....<<
+
+( ) menambahkan 60 ke variabel SisaWaktu dan menghapus semua objek
+(x) mengurangi 1 dari variabel SisaWaktu, lalu mereset kembali timer "DetikMain" agar siap menghitung detik berikutnya
+( ) berpindah langsung ke MenuScene pada detik pertama
+( ) menghentikan seluruh audio dan mengunci kamera
+
+>>15. Mengapa pada game edukatif yang akan dimainkan siswa di ponsel layar sentuh, pola kuis pilihan ganda berbasis tombol (Panel Sprite Button atau Sprite) sering kali lebih disarankan dibandingkan isian teks bebas untuk siswa usia dasar?<<
+
+( ) Karena GDevelop 5 tidak menyediakan objek Text Input sama sekali
+(x) Karena siswa cukup mengetuk pilihan jawaban tanpa risiko salah ketik (typo) atau kesulitan papan ketik layar sentuh
+( ) Karena tombol pilihan ganda tidak memerlukan penentuan kunci jawaban
+( ) Karena tombol tidak bisa dipasang pada lapisan UILayer
+
+>>16. Apabila seorang guru tetap ingin menggunakan objek Text Input untuk soal isian singkat dengan kunci jawaban "organik", namun ingin agar ketikan siswa berupa "Organik", "ORGANIK", maupun "organik " (terdapat spasi tidak sengaja) tetap dinilai benar, teknik perbandingan teks yang paling tepat adalah ....<<
+
+(x) menyeragamkan masukan siswa menjadi huruf kecil semua dengan ToLowerCase(KotakJawaban.Text()), ditambah Trim untuk membuang spasi berlebih bila tersedia, sebelum dibandingkan dengan "organik"
+( ) melarang siswa menggunakan tombol huruf kapital pada papan ketik
+( ) membuat sepuluh adegan berbeda untuk setiap variasi huruf besar dan kecil
+( ) mengubah tipe variabel jawaban menjadi Number
+
+>>17. Pada proyek EcoSort 2D, permainan harus berakhir baik ketika nyawa siswa habis (Life kurang dari atau sama dengan 0) MAUPUN ketika batas waktu habis (SisaWaktu kurang dari atau sama dengan 0). Sebelum aksi Change the scene ke GameOverScene dijalankan, langkah penting agar skor pemain tetap tampil di layar hasil adalah ....<<
+
+( ) menghapus variabel Score agar memori kosong
+(x) menyalin nilai Scene Variable Score ke dalam Global Variable SkorAkhir terlebih dahulu, karena Scene Variable kembali ke nilai awal ketika adegan berganti
+( ) mengubah nama adegan GameOverScene menjadi GameplayScene
+( ) memutar musik latar ulang dari detik nol
+
+>>18. Seorang siswa menyelesaikan sesi EcoSort 2D di GameOverScene dengan skor 70, lalu menekan tombol "Main Lagi" yang memicu aksi Change the scene ke GameplayScene. Jika Score dan Life disimpan sebagai Scene Variable sementara GlobalHighScore disimpan sebagai Global Variable, apa yang terjadi saat GameplayScene terbuka kembali?<<
+
+(x) Score kembali ke 0 dan Life kembali ke 3 secara otomatis untuk babak baru, sedangkan GlobalHighScore tetap menyimpan rekor 70
+( ) Score, Life, dan GlobalHighScore seluruhnya tetap terkunci di angka terakhir dan tidak bisa diulang
+( ) GlobalHighScore ikut terhapus menjadi 0 setiap kali berpindah adegan
+( ) GameplayScene tidak dapat dibuka dua kali dalam satu sesi browser
+
+>>19. Mengapa pada kuis refleksi di GameOverScene, umpan balik saat siswa memilih jawaban salah tetap perlu menyertakan penjelasan singkat (misalnya: "Botol plastik sulit terurai alami sehingga termasuk sampah Anorganik")?<<
+
+( ) Agar ukuran berkas game menjadi lebih besar saat diunggah
+( ) Karena GDevelop melarang pesan kesalahan yang pendek
+(x) Untuk menerapkan prinsip graceful failure agar kesalahan bermain menjadi momen koreksi konsep yang membangun pemahaman siswa
+( ) Agar siswa mengulang permainan dari Modul 1
+
+>>20. Pada praktikum EcoSort 2D Modul 4, manakah urutan alur 3 adegan (scene) standar yang paling runtut untuk satu siklus pengalaman belajar lengkap?<<
+
+( ) GameOverScene menuju GameplayScene lalu berhenti tanpa tombol ulang
+(x) MenuScene (judul dan tombol mulai) menuju GameplayScene (bermain pilah sampah dengan skor, nyawa, dan waktu) menuju GameOverScene (skor akhir, kuis refleksi, dan tombol main lagi)
+( ) GameplayScene saja tanpa layar pembuka maupun layar hasil
+( ) MenuScene menuju layar kosong tanpa variabel skor maupun nyawa

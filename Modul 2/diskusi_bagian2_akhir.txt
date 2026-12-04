@@ -1,0 +1,18 @@
+FORUM DISKUSI PENUTUP BAGIAN II: PEMETAAN GDD KE STRUKTUR PROYEK GDEVELOP
+
+Pengantar Singkat:
+Berdasarkan draf One-Sheet dan Game Flowchart yang telah Anda susun pada Diskusi 2.1.1, mari petakan rencana konfigurasi awal proyek GDevelop Anda secara ringkas.
+
+Pertanyaan Diskusi (75-150 kata):
+Tuliskan rencana pengaturan proyek GDevelop Anda dalam 3 poin ringkas berikut:
+1. Daftar Scenes (Project Manager): Sebutkan nama-nama Scene yang akan Anda buat sesuai Game Flowchart Anda, dan Scene mana yang ditetapkan sebagai start scene.
+2. Penataan Objects, Layer, dan Z-Order: Objek apa saja yang Anda tempatkan di lapisan bermain utama (Base Layer) dan informasi HUD apa yang Anda kunci di lapisan antarmuka (Layer UI/HUD)?
+3. Satu Aturan If/Then Pertama (Event Sheet): Tuliskan satu contoh pasangan Condition ("Jika...") menuju Action ("Maka...") paling dasar yang ingin Anda uji melalui tombol Preview.
+
+Format Menjawab Cepat:
+- Daftar Scenes dan Start Scene: [...]
+- Base Layer vs. Layer HUD: [Base Layer: ... | Layer HUD: ...]
+- Logika Event Pertama (If - Then): [Jika ... - Maka ...]
+
+Petunjuk:
+Klik tombol "Add a Post" pada komponen diskusi di bawah halaman ini untuk mengirim rencana singkat Anda (75-150 kata), dan berikan tanggapan singkat pada minimal 1 kiriman rekan peserta.

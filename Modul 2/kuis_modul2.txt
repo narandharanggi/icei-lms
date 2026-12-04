@@ -1,0 +1,174 @@
+>>1. Seorang guru ingin melaksanakan praktik GDevelop 5 bersama siswa di laboratorium komputer sekolah yang mengunci hak administrator sehingga peserta tidak diizinkan menginstal perangkat lunak baru. Solusi akses GDevelop 5 yang paling tepat dalam kondisi tersebut adalah ....<<
+
+( ) memaksa mengekstrak seluruh sistem operasi Windows baru pada setiap komputer laboratorium
+( ) menginstal aplikasi GDevelop versi seluler pada monitor komputer laboratorium
+(x) menjalankan GDevelop 5 melalui aplikasi web langsung di peramban modern melalui alamat editor.gdevelop.io tanpa proses instalasi
+( ) memindahkan seluruh praktik ke penulisan kode JavaScript murni menggunakan aplikasi Notepad
+
+>>2. Saat memulai proyek EcoSort2D dengan penyimpanan komputer lokal, mengapa peserta disarankan menyiapkan folder proyek khusus beserta subfolder assets sebelum mengimpor gambar dan suara ke GDevelop?<<
+
+(x) Agar seluruh berkas media terkumpul dalam satu folder proyek dan tidak hilang dari game akibat tautan berkas yang putus apabila berkas dipindahkan di luar aplikasi
+( ) Agar GDevelop dapat otomatis menerbitkan game ke toko aplikasi tanpa memerlukan akun
+( ) Karena GDevelop tidak mengizinkan penggunaan berkas gambar berformat PNG apabila tidak diletakkan di Desktop
+( ) Karena ukuran resolusi layar akan otomatis berubah menjadi 1280 x 720 hanya jika folder assets tersedia
+
+>>3. Game EcoSort dirancang pada resolusi 1280 x 720 piksel untuk monitor kelas, tetapi juga akan dimainkan siswa pada layar laptop dan ponsel dengan perbandingan ukuran layar yang berbeda-beda. Pilihan Game resolution resize mode manakah yang digunakan pada modul agar gambar tidak melar atau gepeng?<<
+
+( ) Change width to fit the screen agar lebar kamera selalu bertambah tanpa batas
+( ) Change height to fit the screen agar area luar bagian atas dan bawah kanvas ikut tampil
+( ) Stretch freely without aspect ratio agar seluruh layar terisi penuh meski ilustrasi menjadi gepeng
+(x) No changes to the game size agar perbandingan ukuran gambar tetap utuh dan sisa layar cukup diberi bingkai tipis
+
+>>4. Mengapa peserta diminta membuat akun GDevelop gratis sejak awal Modul 2?<<
+
+( ) Agar GDevelop dapat dipakai untuk menulis kode JavaScript
+(x) Karena akun diperlukan untuk menerbitkan EcoSort ke gd.games pada Modul 5, sekaligus untuk menyimpan proyek di cloud bila memakai aplikasi web
+( ) Karena tanpa akun resolusi game tidak dapat diatur menjadi 1280 x 720
+( ) Agar setiap objek Sprite otomatis memiliki animasi
+
+>>5. Dalam sebuah proyek GDevelop terdapat tiga adegan, yaitu MenuScene, GameplayScene, dan GameOverScene. Pada Modul 4, saat game diuji, game justru langsung masuk ke GameplayScene dan melewati halaman judul. Langkah perbaikan yang tepat di Project Manager adalah ....<<
+
+(x) membuka daftar Scenes di Project Manager lalu memilih opsi Set as start scene pada MenuScene
+( ) menghapus GameplayScene terlebih dahulu lalu membuatnya ulang di urutan paling bawah
+( ) mengubah nilai Z-Order seluruh tombol di MenuScene menjadi 999
+( ) memindahkan seluruh objek dari MenuScene ke dalam BaseLayer milik GameplayScene
+
+>>6. Di kanvas Scene Editor terdapat lima salinan objek ItemSampah yang telah ditata. Apabila peserta mengklik satu salinan di kanvas lalu menekan tombol Delete pada papan ketik, dampak yang terjadi terhadap proyek adalah ....<<
+
+( ) cetakan objek ItemSampah di Objects Panel ikut terhapus permanen bersama seluruh gambarnya
+( ) keempat salinan ItemSampah lainnya otomatis berpindah ke lapisan BackgroundLayer
+(x) hanya salinan (instance) yang dipilih tersebut yang terhapus dari kanvas, sedangkan cetakan objek (object) di Objects Panel beserta keempat salinan lainnya tetap aman
+( ) proyek GDevelop otomatis menutup tanpa menyimpan perubahan terakhir
+
+>>7. Pada sebuah proyek kuis interaktif, objek TextSoal diletakkan di BaseLayer dengan nilai Z-Order 999, sedangkan objek PanelDialog diletakkan di UILayer (yang posisinya berada di atas BaseLayer) dengan nilai Z-Order 1. Saat Preview dibuka, teks soal tidak terlihat. Mengapa hal ini terjadi dan bagaimana solusinya?<<
+
+( ) Nilai Z-Order 999 melebihi batas maksimum GDevelop; solusinya turunkan Z-Order TextSoal menjadi 50
+( ) Warna teks otomatis berubah menjadi transparan di BaseLayer; solusinya naikkan Opacity menjadi 500
+( ) PanelDialog harus dihapus karena objek panel tidak dapat digunakan bersamaan dengan teks
+(x) Lapisan yang lebih atas selalu menutupi lapisan di bawahnya berapa pun angka Z-Order-nya; solusinya pindahkan TextSoal ke UILayer dengan Z-Order lebih besar daripada PanelDialog
+
+>>8. Selama pelatihan, peserta disarankan tetap memakai antarmuka GDevelop berbahasa Inggris. Alasan yang paling tepat adalah ....<<
+
+( ) GDevelop tidak menyediakan pilihan bahasa lain
+(x) nama menu dan tombol di modul ditulis persis seperti tampilan berbahasa Inggris sehingga mudah dicocokkan saat mengikuti langkah
+( ) game yang dibuat dengan antarmuka berbahasa Indonesia tidak dapat diterbitkan
+( ) antarmuka berbahasa Inggris membuat ukuran berkas proyek lebih kecil
+
+>>9. Seorang peserta menamai objek tong sampah hijau dengan nama "tong ijo". Mengapa nama tersebut sebaiknya diganti menjadi TongOrganik?<<
+
+( ) GDevelop hanya menerima nama objek berbahasa Inggris
+( ) Nama objek wajib diawali angka agar urutannya rapi
+( ) Nama yang pendek membuat gambar tong tampil lebih tajam
+(x) Nama tanpa spasi yang menggambarkan isinya lebih aman dan mudah diketik ulang secara konsisten saat menyusun aturan di Modul 3 dan 4
+
+>>10. Pada objek Sprite maskot, guru membuat animasi bernama "Selebrasi" yang terdiri atas 5 gambar agar maskot melompat satu kali saat siswa menjawab benar lalu berhenti di pose akhir. Apabila maskot justru terus-menerus melompat tanpa henti, pengaturan animasi apakah yang perlu diperbaiki?<<
+
+(x) Menghilangkan centang pada kotak Loop untuk animasi "Selebrasi"
+( ) Mengubah jeda antargambar menjadi 0.01 detik agar geraknya sangat cepat
+( ) Menghapus nama animasi dan mengembalikannya menjadi Animation #0
+( ) Memindahkan maskot ke UILayer
+
+>>11. Pada Modul 3, sebuah aturan memerintahkan "ganti animasi TongOrganik menjadi Terbuka". Namun saat diuji, tutup tong tidak berubah. Setelah diperiksa, animasi kedua tong diberi nama "terbuka" dengan huruf kecil. Penyebab dan perbaikan yang tepat adalah ....<<
+
+( ) gambar tong terlalu besar; perkecil menjadi 32 x 32 piksel
+( ) objek tong berada di BaseLayer; pindahkan ke BackgroundLayer
+(x) nama animasi harus ditulis persis sama, termasuk huruf besar dan kecilnya; ubah nama animasi menjadi "Terbuka"
+( ) animasi wajib dicentang Loop agar dapat diganti
+
+>>12. Mengapa ItemSampah cukup dibuat sebagai satu objek Sprite dengan tiga animasi (Apel, Daun, dan BotolPlastik), bukan tiga objek terpisah?<<
+
+(x) Satu objek dengan beberapa tampilan memudahkan penyusunan aturan karena cukup satu nama objek yang diperiksa, sedangkan jenis sampah dibedakan lewat tampilannya
+( ) GDevelop tidak mengizinkan lebih dari satu objek Sprite dalam satu scene
+( ) Tiga objek terpisah otomatis menghapus area sentuh masing-masing
+( ) Animasi membuat ukuran gambar sampah menjadi seragam 1280 x 720 piksel
+
+>>13. Saat diuji pada Modul 3, sampah dianggap sudah masuk tong padahal secara visual masih melayang di atas tong. Ternyata gambar tong memiliki ruang transparan yang lebar di bagian atasnya. Perbaikan yang tepat adalah ....<<
+
+( ) menaikkan Z-Order tong menjadi 999
+(x) membuka Edit collision masks, mencentang Use a custom collision mask, lalu menyeret titik-titik sudut kotak agar pas membungkus badan tong
+( ) mengubah tong menjadi objek Tiled Sprite
+( ) mengunci BaseLayer dengan ikon gembok
+
+>>14. Untuk membangun lantai arena sepanjang 1280 piksel menggunakan satu gambar ubin tanah berukuran 64 x 128 piksel agar gambar tetap tajam dan tidak melar, jenis objek manakah yang paling tepat dipilih?<<
+
+( ) Sprite biasa yang ditarik lebarnya hingga 1280 piksel tanpa menahan tombol Shift
+(x) Tiled Sprite yang secara otomatis mengulang gambar ubin layaknya keramik
+( ) Particle Emitter dengan nilai Tank 1280
+( ) Panel Sprite dengan keempat margin bernilai 0
+
+>>15. Objek EfekBenar (Particle Emitter) pada EcoSort diatur dengan Tank = 30 dan Flow = -1. Apa arti kedua pengaturan tersebut?<<
+
+( ) Efek berlangsung selama 30 detik dan berulang tanpa henti
+( ) Partikel berukuran 30 piksel dan selalu bergerak ke kiri
+( ) Efek hanya muncul ketika siswa menekan tombol minus pada papan ketik
+(x) Total 30 partikel disemburkan sekaligus dalam satu letusan, lalu efek berhenti
+
+>>16. Mengapa papan skor dan tombol EcoSort dibuat dengan huruf minimal 20 piksel, warna kontras, dan berjarak sekitar 24 piksel dari tepi layar?<<
+
+( ) Agar siswa merasa tertantang mencari informasi skor
+( ) Karena GDevelop menghapus objek yang terlalu dekat dengan tepi layar
+(x) Agar informasi terbaca seketika sehingga perhatian siswa tetap pada materi, serta tidak terpotong proyektor atau bingkai ponsel
+( ) Agar ruang kosong di tepi layar dapat diisi dekorasi berkedip sebanyak mungkin
+
+>>17. Objek manakah yang paling tepat untuk menampilkan tulisan "Skor: 0" yang nanti berubah otomatis menjadi "Skor: 10", "Skor: 20", dan seterusnya melalui aturan di Modul 3 dan 4?<<
+
+(x) Objek Text bernama TextScore di UILayer
+( ) Objek Tiled Sprite bernama LantaiTanah
+( ) Objek Particle Emitter bernama EfekBenar
+( ) Gambar latar LatarTaman yang sudah bertuliskan angka skor
+
+>>18. Pada praktikum EcoSort 2D, seorang peserta memasukkan berkas panel_hud.png berukuran 64 x 64 piksel (dengan sudut lengkung setebal 16 piksel) ke dalam objek PanelHUD bertipe Panel Sprite, lalu melebarkannya menjadi 520 x 70 piksel. Namun keempat sudut kotak masih tampak melar dan gepeng. Penyebab paling mungkin dan perbaikannya adalah ....<<
+
+( ) Berkas gambar harus diubah ukurannya menjadi 520 x 70 piksel terlebih dahulu di aplikasi pengolah gambar
+( ) Objek PanelHUD seharusnya dibuat menggunakan tipe Tiled Sprite
+(x) Nilai Top, Bottom, Left, dan Right margin pada Panel Sprite masih 0 atau terlalu kecil; solusinya isi keempat margin dengan 16
+( ) Objek PanelHUD belum dikunci dengan ikon gembok
+
+>>19. Untuk membuat tombol Mulai di MenuScene, modul menyarankan menumpuk dua objek yang sudah dikenal. Susunan yang tepat adalah ....<<
+
+( ) objek Text bernama BtnMulai di bawah dan Panel Sprite bernama TextMulai di atas dengan Z-Order lebih kecil
+( ) dua objek Tiled Sprite yang ditumpuk di BackgroundLayer yang terkunci
+( ) satu objek Particle Emitter yang diberi tulisan Mulai
+(x) Panel Sprite bernama BtnMulai sebagai papan dan objek Text bernama TextMulai sebagai label di depannya dengan Z-Order lebih besar
+
+>>20. Tombol jawaban pada game EcoSort akan disentuh siswa sekolah dasar di layar tablet. Ukuran tombol minimal yang disarankan modul adalah ....<<
+
+( ) 12 x 12 piksel agar melatih ketelitian siswa
+(x) 48 x 48 piksel dengan jarak antartombol yang lega
+( ) 1280 x 720 piksel agar memenuhi seluruh layar
+( ) bebas berapa pun karena layar sentuh tidak memerlukan ukuran minimum
+
+>>21. Pada GameplayScene berukuran 1280 x 720 piksel, LantaiTanah diletakkan di X = 0 dan Y = 620. Di manakah lantai tersebut berada di layar?<<
+
+( ) Di puncak atas layar karena titik (0, 0) berada di pojok kiri bawah
+( ) Di tengah layar karena Y = 620 selalu berarti titik tengah
+(x) Di dekat dasar layar karena titik (0, 0) berada di pojok kiri atas dan nilai Y makin besar berarti makin ke bawah
+( ) Di sisi kanan layar karena X = 0 berarti tepi kanan
+
+>>22. Sebelum menyelesaikan Modul 2 dan melangkah ke Modul 3, susunan tiga lapisan pada Layers Panel proyek EcoSort 2D dari atas ke bawah serta alasan penguncian lapisan paling bawah yang paling tepat adalah ....<<
+
+( ) BackgroundLayer (atas), BaseLayer (tengah), UILayer (bawah); lapisan bawah dikunci agar tombol tidak dapat diklik siswa
+(x) UILayer (paling atas), BaseLayer (tengah), BackgroundLayer (paling bawah dan dikunci ikon gembok) agar gambar LatarTaman tidak ikut terpilih atau tergeser saat menata objek permainan
+( ) BaseLayer (paling atas), UILayer (tengah), BackgroundLayer (paling bawah); seluruh lapisan wajib dikunci agar Preview berjalan lebih cepat
+( ) Semua objek cukup disatukan pada BaseLayer saja karena Z-Order sudah cukup untuk memisahkan papan skor dari arena permainan
+
+>>23. Saat membuka Layers Panel, seorang peserta tidak menemukan lapisan bernama BaseLayer, melainkan lapisan bawaan bernama Base layer. Tindakan yang tepat adalah ....<<
+
+( ) menghapus Base layer lalu membuat lapisan baru bernama BaseLayer
+( ) menginstal ulang GDevelop karena lapisan BaseLayer hilang
+( ) memindahkan semua objek arena ke UILayer
+(x) memakai Base layer bawaan tersebut karena itulah lapisan yang di modul disebut BaseLayer, lalu cukup menambahkan UILayer dan BackgroundLayer
+
+>>24. Pada praktikum Modul 2, GameplayScene ditetapkan sebagai start scene walaupun MenuScene sudah dibuat. Alasan yang paling tepat adalah ....<<
+
+(x) Agar setiap kali Preview, arena permainan langsung terbuka sehingga pengujian lebih cepat; start scene dipindahkan ke MenuScene pada Modul 4
+( ) Karena MenuScene tidak dapat dijadikan start scene
+( ) Karena GameplayScene memiliki lebih banyak lapisan
+( ) Agar MenuScene otomatis terhapus saat game diterbitkan
+
+>>25. Saat Preview, salinan EfekBenar di kanvas langsung meletus sekali begitu game dibuka. Setelah tampilannya sesuai, peserta ingin menghapusnya dari kanvas tanpa kehilangan efek yang akan dipakai di Modul 3. Tindakan yang tepat adalah ....<<
+
+( ) menghapus objek EfekBenar dari Objects Panel
+( ) mengubah Tank menjadi 0 agar efek tidak pernah meletus
+(x) menghapus salinan (instance) di kanvas saja, karena objek EfekBenar tetap tersimpan di Objects Panel dan dapat dimunculkan lewat aturan di Modul 3
+( ) memindahkan EfekBenar ke BackgroundLayer lalu menguncinya

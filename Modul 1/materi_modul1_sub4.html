@@ -1,0 +1,523 @@
+<!-- ============================================================= -->
+<!-- MATERI UNIT 1.4: PENYUSUNAN GAME DESIGN DOCUMENT (GDD)        -->
+<!-- Berdasarkan materi_modul1.md (Bagian C).                      -->
+<!-- Tema Minimalis & Lucu terinspirasi TinyHandsPlay (LMS Locked) -->
+<!-- Font px !important, murni ASCII + entitas HTML, tanpa script. -->
+<!-- ============================================================= -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  .m1-doc{
+    --bg-a:#E5DCFF;
+    --bg-b:#D2EDF4;
+    --bg-c:#FFE4D4;
+    --bg-d:#D4F3E2;
+    --surface:rgba(255,255,255,0.95);
+    --surface-soft:#F6F2FD;
+    --ink:#3D3D3D;
+    --ink-head:#4B3F9E;
+    --ink-soft:#4B485A;
+    --ink-muted:#716A84;
+    --accent:#7C6BBF;
+    --accent-dark:#5A4FA3;
+    --accent-soft:#EEE8FA;
+    --hero-1:#C86428;
+    --hero-2:#A94E1B;
+    --tip-bg:#FFF6E5;
+    --tip-bd:#FFE2AE;
+    --border:#E9E3F8;
+    --border-strong:#D8CEF0;
+    --font-disp:'Fredoka','Nunito','Segoe UI',system-ui,sans-serif;
+    --font-body:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif;
+    --font-mono:'Nunito','Segoe UI',system-ui,sans-serif;
+    background:linear-gradient(135deg,var(--bg-a) 0%,var(--bg-b) 35%,var(--bg-c) 70%,var(--bg-d) 100%) !important;
+    color:var(--ink) !important;
+    font-family:var(--font-body) !important;
+    font-size:16px !important;
+    line-height:1.74 !important;
+    font-weight:600 !important;
+    font-style:normal !important;
+    text-transform:none !important;
+    text-align:left !important;
+    letter-spacing:normal !important;
+    padding:34px 20px 52px !important;
+    margin:0 auto !important;
+    border-radius:24px !important;
+    box-sizing:border-box !important;
+    -webkit-font-smoothing:antialiased;
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+  }
+  .m1-doc *{ box-sizing:border-box !important; }
+  .m1-doc .m1-wrap{ max-width:780px !important; margin:0 auto !important; }
+  .m1-doc p,.m1-doc h1,.m1-doc h2,.m1-doc h3,.m1-doc h4{ margin:0 !important; padding:0 !important; font-style:normal !important; text-transform:none !important; }
+  .m1-doc b,.m1-doc strong{ font-weight:800 !important; color:#2D2D2D !important; font-size:inherit !important; }
+  .m1-doc i,.m1-doc em{ font-style:italic !important; font-weight:inherit !important; font-size:inherit !important; }
+
+  .m1-doc .m1-head{
+    display:flex !important;
+    align-items:center !important;
+    gap:26px !important;
+    background:linear-gradient(135deg,var(--hero-1),var(--hero-2)) !important;
+    color:#FFFFFF !important;
+    border:none !important;
+    border-radius:28px !important;
+    padding:30px 34px !important;
+    box-shadow:0 10px 28px rgba(169,78,27,0.24) !important;
+  }
+  .m1-doc .m1-head-art{ flex:none !important; width:128px !important; display:flex !important; align-items:center !important; justify-content:center !important; }
+  .m1-doc .m1-head-body{ flex:1 !important; min-width:0 !important; }
+  .m1-doc .m1-kicker{
+    display:inline-block !important;
+    background:rgba(255,255,255,0.94) !important;
+    color:var(--hero-2) !important;
+    font-family:var(--font-body) !important;
+    font-size:13px !important;
+    font-weight:900 !important;
+    padding:4px 14px !important;
+    border-radius:999px !important;
+    margin-bottom:12px !important;
+  }
+  .m1-doc .m1-head h1{
+    font-family:var(--font-disp) !important;
+    font-size:30px !important;
+    line-height:1.18 !important;
+    font-weight:700 !important;
+    color:#FFFFFF !important;
+    text-shadow:0 1px 2px rgba(0,0,0,0.12) !important;
+  }
+  .m1-doc .m1-sub{
+    font-family:var(--font-body) !important;
+    font-size:15.5px !important;
+    line-height:1.62 !important;
+    font-weight:700 !important;
+    color:rgba(255,255,255,0.94) !important;
+    margin-top:10px !important;
+  }
+  .m1-doc .m1-lead{
+    margin-top:20px !important;
+    padding:20px 26px !important;
+    background:var(--surface) !important;
+    border-radius:22px !important;
+    box-shadow:0 6px 20px rgba(90,70,140,0.07) !important;
+    font-size:15.5px !important;
+    line-height:1.75 !important;
+    color:var(--ink) !important;
+  }
+
+  .m1-doc .m1-sec{
+    margin-top:24px !important;
+    background:var(--surface) !important;
+    border:none !important;
+    border-radius:28px !important;
+    padding:30px 32px !important;
+    box-shadow:0 6px 24px rgba(90,70,140,0.08) !important;
+  }
+  .m1-doc .m1-sec-h{
+    display:flex !important;
+    align-items:center !important;
+    gap:12px !important;
+    padding-bottom:14px !important;
+    border-bottom:1.5px dashed rgba(90,70,140,0.18) !important;
+    margin-bottom:20px !important;
+  }
+  .m1-doc .m1-num{
+    font-family:var(--font-body) !important;
+    font-size:12.5px !important;
+    font-weight:900 !important;
+    color:var(--accent-dark) !important;
+    background:var(--accent-soft) !important;
+    padding:4px 12px !important;
+    border-radius:999px !important;
+    flex:none !important;
+  }
+  .m1-doc .m1-sec-h h2{
+    font-family:var(--font-disp) !important;
+    font-size:22px !important;
+    line-height:1.28 !important;
+    font-weight:700 !important;
+    color:var(--ink-head) !important;
+  }
+  .m1-doc .m1-p{ font-size:16px !important; line-height:1.75 !important; color:var(--ink) !important; }
+  .m1-doc .m1-p + .m1-p{ margin-top:16px !important; }
+
+  .m1-doc .m1-subblock{
+    margin-top:24px !important;
+    padding-top:22px !important;
+    border-top:1.5px dashed rgba(90,70,140,0.15) !important;
+  }
+  .m1-doc .m1-subblock:first-of-type{ margin-top:20px !important; padding-top:0 !important; border-top:none !important; }
+  .m1-doc .m1-subblock h3{
+    font-family:var(--font-disp) !important;
+    font-size:18.5px !important;
+    line-height:1.35 !important;
+    font-weight:700 !important;
+    color:var(--ink-head) !important;
+    margin-bottom:10px !important;
+  }
+
+  .m1-doc ul.m1-list,.m1-doc ol.m1-list{ margin:14px 0 0 !important; padding:0 0 0 22px !important; }
+  .m1-doc ul.m1-list{ list-style:disc !important; }
+  .m1-doc ol.m1-list{ list-style:decimal !important; }
+  .m1-doc ul.m1-list li,.m1-doc ol.m1-list li{
+    font-size:15.5px !important;
+    line-height:1.74 !important;
+    color:var(--ink) !important;
+    margin:12px 0 !important;
+    padding-left:4px !important;
+    list-style:inherit !important;
+  }
+
+  .m1-doc .m1-callout{
+    margin-top:22px !important;
+    padding:18px 22px !important;
+    background:var(--tip-bg) !important;
+    border:none !important;
+    box-shadow:inset 0 0 0 1.5px var(--tip-bd) !important;
+    border-radius:20px !important;
+    font-size:15px !important;
+    line-height:1.72 !important;
+    color:#5C4626 !important;
+  }
+  .m1-doc .m1-callout b{ color:#5C3500 !important; }
+
+  .m1-doc .m1-flow-strip{
+    margin-top:18px !important;
+    padding:18px 20px !important;
+    background:var(--surface-soft) !important;
+    border:1.5px dashed rgba(124,107,191,0.32) !important;
+    border-radius:20px !important;
+    font-family:var(--font-disp) !important;
+    font-size:15.5px !important;
+    line-height:1.7 !important;
+    color:var(--ink-head) !important;
+    text-align:center !important;
+  }
+
+  .m1-doc .m1-tbl-wrap{ margin-top:18px !important; overflow-x:auto !important; border:1.5px solid var(--border) !important; border-radius:18px !important; }
+  .m1-doc table.m1-tbl{ width:100% !important; border-collapse:collapse !important; background:#FFFFFF !important; font-size:14.5px !important; line-height:1.68 !important; }
+  .m1-doc table.m1-tbl th{ background:var(--surface-soft) !important; color:var(--ink-head) !important; font-family:var(--font-disp) !important; font-weight:700 !important; text-align:left !important; padding:13px 15px !important; border-bottom:1.5px solid var(--border-strong) !important; vertical-align:top !important; }
+  .m1-doc table.m1-tbl td{ color:var(--ink) !important; padding:13px 15px !important; border-bottom:1px solid var(--border) !important; vertical-align:top !important; }
+  .m1-doc table.m1-tbl tbody tr:last-child td{ border-bottom:none !important; }
+  .m1-doc table.m1-tbl td:first-child{ font-weight:800 !important; color:var(--ink-head) !important; text-align:center !important; white-space:nowrap !important; }
+
+  .m1-doc .m1-foot{
+    margin-top:26px !important;
+    padding:16px 22px !important;
+    background:var(--surface) !important;
+    border-radius:999px !important;
+    box-shadow:0 4px 14px rgba(90,70,140,0.06) !important;
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:8px 16px !important;
+    font-size:13px !important;
+    font-weight:800 !important;
+    color:var(--ink-muted) !important;
+  }
+
+  @media (max-width:720px){
+    .m1-doc{ padding:20px 14px 36px !important; border-radius:18px !important; }
+    .m1-doc .m1-head{ flex-direction:column !important; text-align:center !important; padding:26px 20px !important; gap:16px !important; }
+    .m1-doc .m1-sec{ padding:24px 20px !important; border-radius:22px !important; }
+    .m1-doc .m1-head h1{ font-size:25px !important; }
+    .m1-doc .m1-foot{ border-radius:20px !important; justify-content:center !important; text-align:center !important; }
+  }
+  @media print{
+    .m1-doc{ background:#FFFFFF !important; padding:0 !important; }
+    .m1-doc .m1-head,.m1-doc .m1-sec{ break-inside:avoid; }
+  }
+</style>
+
+<div class="m1-doc">
+  <div class="m1-wrap">
+    <!-- HEADER -->
+    <div class="m1-head">
+      <div class="m1-head-art" aria-hidden="true">
+        <svg width="122" height="114" viewBox="0 0 122 114" fill="none">
+          <circle cx="20" cy="24" r="4.5" fill="#FFE07D"/>
+          <circle cx="104" cy="24" r="4" fill="#A7F3B5"/>
+          <!-- Cute One-Sheet Page -->
+          <rect x="24" y="18" width="66" height="82" rx="16" fill="#FFFDF7"/>
+          <rect x="36" y="34" width="42" height="8" rx="4" fill="#FFB938"/>
+          <rect x="36" y="50" width="38" height="6" rx="3" fill="#DDD0FF"/>
+          <rect x="36" y="62" width="30" height="6" rx="3" fill="#DDD0FF"/>
+          <rect x="36" y="74" width="34" height="6" rx="3" fill="#C4F0D8"/>
+          <!-- Cute Pencil -->
+          <path d="M84 44L98 30L108 40L94 54L84 44Z" fill="#FFE07D"/>
+          <path d="M84 44L78 60L94 54L84 44Z" fill="#FFD3B6"/>
+          <path d="M78 60L81 52L86 57L78 60Z" fill="#5C3A00"/>
+        </svg>
+      </div>
+      <div class="m1-head-body">
+        <span class="m1-kicker">Modul 1 &middot; Unit 1.4</span>
+        <h1>Dokumentasi Desain Game Edukatif (<i>Game Design Document</i>)</h1>
+        <p class="m1-sub">
+          Prinsip GDD sebagai dokumen hidup (<i>living document</i>), anatomi
+          <i>One-Sheet Game Proposal</i>, adaptasi <i>Ten-Page Design Document</i>
+          (Rogers, 2010), serta empat komponen wajib GDD khusus pendidikan.
+        </p>
+      </div>
+    </div>
+
+    <div class="m1-lead">
+      Dokumentasi desain game (GDD) adalah jembatan komunikasi antara gagasan
+      pedagogis guru dengan tahap produksi permainan. Berdasarkan Scott Rogers
+      (2010), George Kalmpourtzis (2018), Brian M. Winn (2009), dan Jan L. Plass
+      dkk. (2015), GDD yang baik bukanlah naskah ratusan halaman yang kaku,
+      melainkan cetak biru ringkas yang hidup dan mudah diperbarui.
+    </div>
+
+    <!-- 1. LIVING DOCUMENT -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">01</span>
+        <h2>Prinsip GDD sebagai <i>Living Document</i> (Dokumen Hidup)</h2>
+      </div>
+
+      <p class="m1-p">
+        Scott Rogers menekankan bahwa GDD adalah <b>entitas hidup
+        (<i>living thing</i>)</b> yang isinya bersifat <b>cair
+        (<i>liquid</i>)</b> dan senantiasa berkembang mengikuti temuan uji coba
+        main (<i>playtesting</i>), batasan media, dan waktu produksi.
+      </p>
+
+      <div class="m1-subblock">
+        <h3>Empat Ciri GDD yang Efektif</h3>
+        <ol class="m1-list">
+          <li>
+            <b>Sederhana (<i>Simple Structure</i>)</b> &mdash; Struktur rapi dan
+            mudah ditelusuri tanpa referensi silang yang membingungkan.
+          </li>
+          <li>
+            <b>Jelas dan Ringkas (<i>Clear &amp; To the Point</i>)</b> &mdash;
+            Lugas tanpa jargon teknis berlebih; menuliskan <i>&ldquo;TBD&rdquo;</i>
+            (<i>To Be Determined</i>) lebih baik daripada memaksakan rincian
+            yang belum matang.
+          </li>
+          <li>
+            <b>Komunikatif dan Deskriptif</b> &mdash; Menggunakan sketsa,
+            diagram alur, <i>storyboard</i>, atau tabel untuk menjelaskan aturan
+            secara konkret.
+          </li>
+          <li>
+            <b>Mudah Direvisi (<i>Adaptable</i>)</b> &mdash; Formatnya mudah
+            diperbarui setiap kali terjadi iterasi desain.
+          </li>
+        </ol>
+      </div>
+
+      <div class="m1-subblock">
+        <h3>Kesalahan Umum Perancang Pemula</h3>
+        <ul class="m1-list">
+          <li>
+            <b><i>The &ldquo;Doorstop&rdquo; Syndrome</i></b> &mdash; Menyusun
+            dokumen beratus-ratus halaman yang terlalu tebal sehingga tidak
+            dibaca oleh siapa pun.
+          </li>
+          <li>
+            <b>Formalitas yang Menghambat Aksi</b> &mdash; Terlalu sibuk
+            mengejar format birokratis hingga melupakan pengalaman bermain
+            siswa.
+          </li>
+          <li>
+            <b>Keengganan Merevisi</b> &mdash; Menganggap draf awal GDD bersifat
+            mutlak sehingga menolak masukan hasil <i>playtesting</i>.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. ONE-SHEET PROPOSAL -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">02</span>
+        <h2>Anatomi Lengkap <i>One-Sheet Game Proposal</i></h2>
+      </div>
+
+      <p class="m1-p">
+        <i>One-Sheet Game Proposal</i> adalah ikhtisar konsep setebal <b>satu
+        halaman</b> untuk menyelaraskan visi tim dan mempresentasikan ide secara
+        cepat kepada pemangku kepentingan (seperti kepala sekolah atau
+        evaluator).
+      </p>
+
+      <div class="m1-subblock">
+        <h3>Delapan Komponen Wajib <i>One-Sheet</i> (Rogers, 2010)</h3>
+        <ol class="m1-list">
+          <li><b>Judul Game &amp; Gambar Pemikat</b> &mdash; Nama proyek disertai logo atau sketsa tema.</li>
+          <li><b>Platform Sasaran (<i>Target Platform</i>)</b> &mdash; Media tujuan (Web HTML5, Android, atau papan fisik).</li>
+          <li><b>Sasaran Pengguna &amp; Usia (<i>Target Audience</i>)</b> &mdash; Rentang umur dan jenjang peserta didik.</li>
+          <li><b>Peringkat Kelayakan Usia (<i>Target Rating</i>)</b> &mdash; Kesesuaian konten (misalnya <i>Everyone</i>).</li>
+          <li><b>Ringkasan Game &amp; <i>Elevator Pitch</i></b> &mdash; Deskripsi singkat premis, peran pemain, dan tujuan utama.</li>
+          <li><b>Bagan Alur Permainan (<i>Game Outline</i>)</b> &mdash; Gambaran siklus babak inti tanpa masuk ke detail teknis mikro.</li>
+          <li><b>Poin Keunggulan Unik (5&ndash;7 <i>USP</i>)</b> &mdash; Fitur paling menonjol yang membedakan game ini dari media lain.</li>
+          <li><b>Produk Pembanding Serupa (2&ndash;3 <i>Comps</i>)</b> &mdash; Judul game populer sebagai pembanding mekanika atau suasana.</li>
+        </ol>
+      </div>
+
+      <div class="m1-callout">
+        <b>Formula <i>Elevator Pitch</i> (&ldquo;X bertemu Y&rdquo;):</b>
+        Jelaskan esensi permainan dalam kurang dari 30 detik melalui komparasi
+        konkret. Contoh edukatif: <i>&ldquo;Monopoli perdagangan bertemu
+        simulasi bursa saham untuk belajar literasi finansial remaja.&rdquo;</i>
+      </div>
+    </section>
+
+    <!-- 3. ADAPTASI TEN-PAGE DESIGN DOCUMENT -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">03</span>
+        <h2>Adaptasi <i>Ten-Page Design Document</i> untuk Game Edukatif</h2>
+      </div>
+
+      <p class="m1-p">
+        Dokumen sepuluh halaman (<i>ten-pointer</i>) Rogers menjabarkan konsep
+        secara proporsional sebelum produksi. Tabel berikut menunjukkan
+        bagaimana tiap bagian diadaptasi ke dalam desain instruksional:
+      </p>
+
+      <div class="m1-tbl-wrap">
+        <table class="m1-tbl">
+          <thead>
+            <tr>
+              <th>Hal.</th>
+              <th>Fokus Asli (Scott Rogers, 2010)</th>
+              <th>Adaptasi untuk Game Edukatif</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><b>Title Page:</b> judul, kontak, platform, target audiens, rating, jadwal.</td>
+              <td><b>Identitas Pembelajaran:</b> tambahan mata pelajaran, topik ajar, dan konteks kelas.</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><b>Story &amp; Gameplay:</b> alur cerita awal&ndash;tengah&ndash;akhir dan gambaran bermain.</td>
+              <td><b>Konteks Narasi Edukatif:</b> skenario masalah nyata yang memicu rasa ingin tahu siswa.</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><b>Game Flow:</b> perkembangan pemain (XP, skor, kemampuan baru).</td>
+              <td><b>Progresi Kompetensi:</b> penjenjangan tantangan mengikuti ZPD dan kemandirian kognitif.</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><b>Character &amp; Controls:</b> profil tokoh dan pemetaan tombol kontrol.</td>
+              <td><b>Peran Siswa &amp; Interaksi:</b> kendali sederhana untuk menekan <i>extraneous cognitive load</i>.</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td><b>Main Gameplay Concepts:</b> genre, pembagian babak, dan fitur perangkat.</td>
+              <td><b>Aktivitas Belajar Inti:</b> jenis tugas eksplorasi (klasifikasi, teka-teki) sesuai gawai siswa.</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td><b>Game World:</b> lingkungan visual, suasana, dan peta level.</td>
+              <td><b>Konteks Situasi Belajar:</b> ruang visual relevan dengan materi (laboratorium, ekosistem).</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td><b>Interface:</b> struktur menu, HUD, dan alur layar (<i>screen flow</i>).</td>
+              <td><b>Antarmuka Edukatif:</b> keterbacaan kartu/soal, indikator skor/waktu, dan navigasi jelas.</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td><b>Mechanics &amp; Power-ups:</b> aturan interaksi dan item penguat pemain.</td>
+              <td><b>Mekanika Belajar &amp; <i>Scaffolding</i>:</b> <i>power-ups</i> diubah menjadi petunjuk (<i>hints</i>) atau kamus konsep.</td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td><b>Enemies &amp; Bosses:</b> lawan berkala dan tantangan penutup level.</td>
+              <td><b>Rintangan Miskonsepsi:</b> <i>enemies</i> menjadi pengecoh miskonsepsi; <i>boss</i> menjadi tugas integratif bab.</td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td><b>Cutscenes, Bonus, &amp; Comps:</b> animasi pembuka/penutup dan bonus.</td>
+              <td><b>Refleksi (<i>Debriefing</i>) &amp; Bukti Belajar:</b> pengantar konsep, lembar diskusi, dan evaluasi akhir.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. KOMPONEN WAJIB GDD EDUKATIF -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">04</span>
+        <h2>Empat Komponen Tambahan Wajib pada GDD Game Edukatif</h2>
+      </div>
+
+      <div class="m1-subblock">
+        <h3>A. Tujuan &amp; Capaian Pembelajaran (<i>Learning Aims &amp; Objectives</i>)</h3>
+        <p class="m1-p">
+          Membedakan tujuan payung umum (<i>learning aim</i>) dengan tujuan
+          khusus terukur (<i>learning objectives</i>) menggunakan kata kerja
+          operasional Taksonomi Bloom (mengingat, memahami, menerapkan,
+          menganalisis, mengevaluasi).
+        </p>
+      </div>
+
+      <div class="m1-subblock">
+        <h3>B. Pemetaan Mekanika ke Tujuan Belajar (LM &amp; AM)</h3>
+        <ul class="m1-list">
+          <li>
+            <b><i>Learning Mechanics</i></b> &mdash; Tindakan bermain yang
+            secara langsung melatih konsep sasaran.
+          </li>
+          <li>
+            <b><i>Assessment Mechanics</i></b> &mdash; Tindakan pemain yang
+            merekam dan menguji tingkat penguasaan kompetensi selama bermain.
+          </li>
+        </ul>
+      </div>
+
+      <div class="m1-subblock">
+        <h3>C. Diagram Alur Permainan &amp; Antarmuka (<i>Game Flowchart</i>)</h3>
+        <p class="m1-p">
+          Menunjukkan transisi layar dari awal hingga akhir agar siklus bermain
+          selaras dengan siklus belajar:
+        </p>
+        <div class="m1-flow-strip">
+          <b>Halaman Judul</b> &rarr; <b>Pengenalan Skenario</b> &rarr;
+          <b>Aktivitas Belajar Inti</b> &rarr; <b>Evaluasi / Kuis</b> &rarr;
+          <b>Layar Hasil &amp; Refleksi</b>
+        </div>
+      </div>
+
+      <div class="m1-subblock">
+        <h3>D. Bukti Pencapaian Belajar (<i>Evidence of Learning</i>)</h3>
+        <ul class="m1-list">
+          <li>
+            <b>Penilaian Terselubung (<i>Stealth / Dynamic Assessment</i>)</b>
+            &mdash; Pencatatan otomatis jumlah percobaan, ketepatan, dan pola
+            kesalahan tanpa memutus keasyikan bermain.
+          </li>
+          <li>
+            <b>Umpan Balik Formatif &amp; Refleksi (<i>Debriefing</i>)</b>
+            &mdash; Sesi perenungan pasca-main untuk mengubah pengalaman bermain
+            menjadi pemahaman konseptual yang utuh.
+          </li>
+        </ul>
+      </div>
+
+      <div class="m1-callout">
+        <b>Catatan Transparansi Sumber:</b> Konsep <i>living document</i>,
+        <i>One-Sheet</i>, dan <i>Ten-Page Document</i> merujuk pada Rogers
+        (2010); prinsip keringkasan dan bahaya dokumen tebal pada Kalmpourtzis
+        (2018, Bab 14); serta pemetaan tujuan belajar dan <i>stealth
+        assessment</i> pada Winn (2009) dan Plass dkk. (2015). Padanan tabel
+        adaptasi 10 halaman merupakan kontekstualisasi pedagogis.
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="m1-foot">
+      <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+      <span>Modul 1 &middot; Unit 1.4: Penyusunan Game Design Document (GDD)</span>
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .m1-doc ============ -->

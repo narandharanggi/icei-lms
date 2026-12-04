@@ -1,0 +1,174 @@
+>>1. Pada lembar aturan (Event Sheet) di GDevelop 5, seorang guru menambahkan dua syarat sekaligus di kolom kiri pada satu baris aturan yang sama, yaitu kursor berada di atas KartuJawaban dan tombol kiri mouse dilepas, lalu menambahkan aksi pemutar suara di kolom kanan. Cara kerja logika bawaan GDevelop untuk baris aturan tersebut adalah ....<<
+
+( ) aksi di kolom kanan langsung berjalan meskipun baru salah satu syarat di kolom kiri yang terpenuhi
+(x) kedua syarat di kolom kiri otomatis terhubung dengan logika DAN (AND), sehingga aksi di kolom kanan hanya berjalan apabila keduanya bernilai benar bersamaan
+( ) kolom kiri berfungsi menyimpan aksi yang dijalankan, sedangkan kolom kanan berfungsi memeriksa syarat permainan
+( ) GDevelop akan mengabaikan syarat kedua karena satu baris aturan hanya boleh memuat satu syarat
+
+>>2. GDevelop membaca seluruh baris pada Event Sheet dari atas ke bawah sebanyak 60 kali setiap detik (60 FPS). Seorang guru meletakkan aksi "Delete KartuSoal" di baris pertama, lalu tepat di bawahnya pada blok yang sama meletakkan aksi "Create EfekBintang at KartuSoal.X(), KartuSoal.Y()". Saat diuji, efek bintang gagal muncul di lokasi kartu. Mengapa hal ini terjadi?<<
+
+( ) Efek bintang hanya dapat dimunculkan pada adegan menu utama dan tidak bekerja pada adegan permainan
+( ) Kecepatan 60 FPS terlalu lambat untuk menampilkan dua aksi di dalam satu blok aturan yang sama
+(x) Karena aksi dijalankan berurutan dari atas ke bawah, objek KartuSoal sudah terhapus terlebih dahulu sebelum aksi di bawahnya sempat membaca posisi koordinatnya
+( ) Aksi Delete secara otomatis menghapus seluruh objek lain yang berada pada lapisan BaseLayer
+
+>>3. Di panggung permainan terdapat delapan salinan (instance) objek BuahApel. Ketika siswa mengklik satu buah apel tertentu dengan mouse atau jari, hanya apel yang diklik tersebut yang menghilang, sedangkan tujuh apel lainnya tetap bertahan di layar. Fitur bawaan GDevelop 5 yang memungkinkan penyaringan otomatis ini adalah ....<<
+
+(x) Object Picking, yaitu mekanisme penyaringan otomatis yang memilih hanya salinan objek spesifik yang memenuhi syarat di kolom Conditions
+( ) Auto Resize Mode, yang menyesuaikan ukuran seluruh apel agar sesuai resolusi monitor kelas
+( ) Camera Zoom, yang memperbesar tampilan satu apel hingga menutupi tujuh apel lainnya
+( ) Smoothing Mode, yang membedakan gambar piksel tajam dari gambar beresolusi tinggi
+
+>>4. Pada awal permainan EcoSort, guru ingin agar teks skor langsung tampil sebagai "Skor: 0", kamera berada di tengah layar, dan musik latar mulai berputar dengan halus tanpa terus-menerus mengulang dari detik awal setiap bingkai waktu. Kondisi pemicu manakah yang paling tepat dipasang di kolom kiri?<<
+
+( ) Kolom kondisi dibiarkan kosong agar pengaturan awal diperiksa 60 kali setiap detik
+( ) Key pressed dengan tombol spasi agar siswa selalu menekan spasi sebelum layar tampil
+( ) Collision between TextScore and PanelHUD agar skor otomatis menjadi nol
+(x) At the beginning of the scene, karena kondisi ini hanya bernilai benar tepat satu kali saat adegan pertama kali dibuka
+
+>>5. Seorang peserta menguji game kuisnya pada jendela Preview. Ketika karakter menyentuh kotak jawaban benar, efek suara "ting" justru berbunyi berdengung keras berulang-ulang tanpa henti selama kedua objek masih bersentuhan. Solusi paling tepat untuk mencegah eksekusi berulang 60 kali per detik tersebut adalah ....<<
+
+( ) menurunkan volume suara latar hingga angka 0 pada pengaturan komputer
+(x) menambahkan kondisi penjaga Trigger once while true pada blok aturan tabrakan tersebut
+( ) menghapus seluruh berkas audio dari folder assets proyek
+( ) memindahkan kotak jawaban benar ke lapisan BackgroundLayer yang terkunci
+
+>>6. Dalam game edukasi gerak karakter di laptop, guru ingin karakter melangkah terus-menerus ke kanan selama siswa menahan tombol panah kanan, sedangkan suara lompat atau perpindahan pilihan kuis hanya aktif sekali saat tombol selesai ditekan. Pasangan kondisi Keyboard yang paling sesuai untuk kedua kebutuhan tersebut secara berurutan adalah ....<<
+
+(x) Key pressed untuk gerak berkelanjutan saat tombol ditahan, dan Key released untuk aksi satu kali saat tombol dilepas
+( ) Key released untuk gerak berkelanjutan, dan Key pressed untuk aksi satu kali tanpa berhenti
+( ) At the beginning of the scene untuk gerak ke kanan, dan Change the scene untuk melompat
+( ) Invert condition untuk menahan tombol, dan Delete object untuk melepaskan tombol
+
+>>7. Seorang guru membuat tombol "Mulai" untuk game edukatif yang akan dimainkan siswa baik melalui laptop (mouse) maupun ponsel Android (layar sentuh). Kombinasi syarat (Conditions) manakah yang paling akurat agar tombol merespons tepat saat diklik atau disentuh di kedua jenis perangkat tersebut?<<
+
+( ) Hanya menggunakan syarat Key pressed tombol Enter agar siswa ponsel mengetik di papan ketik fisik
+( ) Hanya menggunakan syarat Mouse button pressed tanpa mengecek posisi objek tombol
+( ) Hanya menggunakan syarat Collision antara tombol dan latar belakang
+(x) Menggabungkan The cursor/touch is on TombolMulai DAN Mouse button pressed or touch held (atau released) dalam satu blok aturan
+
+>>8. Setelah menekan tombol "Mulai" di MenuScene, peserta memasang aksi Change the scene dengan tujuan "gameplayscene", padahal nama adegan di Project Manager tertulis "GameplayScene". Saat tombol diklik di jendela Preview, layar tidak berpindah. Penyebab paling mungkin dari kendala tersebut adalah ....<<
+
+( ) Aksi Change the scene hanya dapat bekerja setelah proyek diekspor ke berkas APK Android
+( ) Tombol "Mulai" wajib diberi gaya dorong Instant Force sebelum dapat memindahkan layar
+(x) Ejaan nama adegan tujuan pada aksi Change the scene bersifat peka terhadap huruf besar dan kecil sehingga harus ditulis persis sebagai "GameplayScene"
+( ) GDevelop tidak mendukung perpindahan antaradegan apabila proyek memiliki lebih dari satu lapisan
+
+>>9. Pada GDevelop 5, sebuah baris aturan yang kolom kirinya dibiarkan kosong disebut Event Tanpa Kondisi (Unconditioned Event). Manakah pasangan penggunaan yang TEPAT dan penggunaan yang BERBAHAYA untuk blok jenis ini?<<
+
+( ) Tepat untuk memutar efek suara (Play sound) dan membuat objek baru; berbahaya untuk menggerakkan objek secara kontinu
+(x) Tepat untuk instruksi kontinu seperti gerak jatuh stabil (Instant Force) atau kamera mengikuti karakter; berbahaya untuk Play sound atau Create object karena akan terpicu 60 kali per detik
+( ) Tepat untuk menyimpan musik latar di awal permainan; berbahaya untuk memeriksa tabrakan antarobjek
+( ) Tepat untuk menghapus semua objek di layar; berbahaya untuk mengatur warna teks
+
+>>10. Analogi paling tepat bagi guru untuk memahami cara kerja Sub-Events (baris aturan yang menjorok di bawah aturan induk) di GDevelop 5 adalah ....<<
+
+(x) rubrik penilaian berjenjang: cabang anak di bawahnya hanya diperiksa apabila syarat induknya terpenuhi dan otomatis mewarisi objek yang sudah tersaring oleh induknya
+( ) daftar acak tanpa urutan: seluruh cabang anak selalu dijalankan bersamaan meskipun syarat induknya bernilai salah
+( ) salinan proyek terpisah: setiap cabang anak akan membuka jendela Preview baru secara otomatis
+( ) hiasan visual semata yang tidak memengaruhi cara komputer membaca urutan aturan
+
+>>11. GDevelop tidak menyediakan tombol blok bernama "ELSE" secara terpisah. Untuk membuat percabangan penilaian "JIKA kartu sesuai kategori maka beri pujian, JIKA TIDAK sesuai maka tampilkan petunjuk koreksi", teknik yang digunakan pada Sub-Events adalah ....<<
+
+( ) menghapus kolom syarat di cabang kedua lalu mengetikkan kata ELSE di dalam kotak komentar
+( ) mengganti nama objek menjadi ELSE pada Objects Panel
+( ) menambahkan aksi Change the scene pada kedua cabang secara bersamaan
+(x) memasangkan Sub-Event berkondisi normal dengan Sub-Event kedua yang mengaktifkan sakelar Invert condition (kondisi terbalik bertanda merah)
+
+>>12. Sebuah pohon keputusan evaluasi terdiri atas aturan induk "Collision antara KartuJawaban dan KotakTarget", diikuti dua Sub-Event di bawahnya (Cabang Benar dan Cabang Salah) yang masing-masing memutar efek suara dan menampilkan umpan balik. Di manakah posisi paling tepat untuk meletakkan kondisi Trigger once while true?<<
+
+( ) Di dalam kotak Comments di atas aturan induk agar mudah dibaca
+( ) Hanya pada baris At the beginning of the scene di bagian paling atas lembar kerja
+(x) Pada masing-masing Sub-Event terbawah tempat aksi pemutar suara dan umpan balik berada, agar setiap cabang tetap dievaluasi dengan tepat
+( ) Tidak perlu menggunakan Trigger once while true apabila aturan sudah berbentuk Sub-Event
+
+>>13. Di panggung permainan, dua salinan objek ItemSampah jatuh dan menyentuh TongOrganik pada bingkai waktu (frame) yang persis bersamaan. Guru ingin efek partikel bintang muncul tepat di koordinat masing-masing sampah yang masuk secara mandiri. Blok perulangan manakah yang paling tepat ditambahkan melalui menu "+" (Shift + W)?<<
+
+( ) While, agar komputer terus mengulang pengecekan tanpa batas waktu di satu frame
+(x) For each object (ItemSampah), agar setiap salinan objek yang lolos syarat diproses satu per satu secara terpisah
+( ) Repeat 1000 times pada event tanpa kondisi agar partikel memenuhi seluruh layar
+( ) Link, agar seluruh sampah otomatis berpindah ke adegan Menu Utama
+
+>>14. Seorang guru ingin memunculkan tepat 4 kartu pilihan jawaban sekaligus saat babak dimulai, lalu melihat ada blok Repeat dan blok While di menu penambahan event khusus. Pilihan blok yang paling aman bagi pemula beserta alasan menghindari blok lainnya adalah ....<<
+
+(x) gunakan Repeat (4 kali) di bawah At the beginning of the scene, dan hindari While karena jika syaratnya tidak pernah berubah menjadi salah, game akan macet total (freeze)
+( ) gunakan While di event tanpa kondisi agar kartu terus bertambah tanpa henti, dan hindari Repeat karena hanya bisa berjalan satu kali
+( ) gunakan Repeat di event tanpa kondisi agar setiap detik muncul 240 kartu baru di layar
+( ) hindari keduanya karena GDevelop tidak mengizinkan pembuatan lebih dari satu kartu dalam satu adegan
+
+>>15. Agar mudah dipahami oleh peserta non-IT, perbedaan antara Instant Force dan Permanent Force pada GDevelop 5 dapat dianalogikan seperti mendorong benda di dunia nyata. Pernyataan perbandingan yang paling tepat adalah ....<<
+
+( ) Instant Force membuat objek meluncur terus tanpa henti meski tombol dilepas, sedangkan Permanent Force langsung berhenti setiap frame
+( ) Instant Force hanya bisa mendorong ke atas, sedangkan Permanent Force hanya bisa mendorong ke kiri dan kanan
+(x) Instant Force ibarat mendorong troli sambil berjalan (hanya bergerak selama syarat aktif), sedangkan Permanent Force ibarat mendorong bola di lantai licin (cukup dipicu satu kali lalu melaju hingga dihentikan dengan Stop the object)
+( ) Keduanya memiliki perilaku identik dan hanya berbeda warna ikon di layar
+
+>>16. Saat menguji mekanika jatuh pada proyek game, peserta melihat objek soal mula-mula jatuh pelan, lalu makin lama melesat sangat kencang hingga tidak sempat diklik siswa. Setelah diperiksa, peserta ternyata memasang aksi Permanent Force pada event tanpa kondisi. Langkah perbaikan yang paling tepat adalah ....<<
+
+( ) memperbesar ukuran layar game menjadi dua kali lipat agar objek butuh waktu lebih lama untuk jatuh
+( ) menambahkan aksi Rotate dengan kecepatan 360 derajat per detik untuk menahan laju jatuh
+( ) mengubah nilai Y menjadi bilangan negatif agar objek terbang ke atas layar
+(x) mengganti aksi tersebut menjadi Instant Force agar kecepatan jatuh tetap stabil pada nilai piksel per detik yang ditentukan
+
+>>17. Pada sistem koordinat dan konvensi sudut GDevelop 5, apabila guru ingin mendorong objek lurus ke bawah layar dan menambahkan rotasi lembut yang seimbang tepat di tengah gambar objek, kaidah teknis yang benar adalah ....<<
+
+(x) arah bawah bernilai Y positif (atau sudut 90 derajat searah jarum jam dari 0 derajat di kanan), dan titik poros Center harus berada di tengah gambar objek
+( ) arah bawah bernilai Y negatif (atau sudut 270 derajat), dan titik poros Center harus diletakkan di luar batas gambar
+( ) arah kanan bernilai X negatif, arah bawah bernilai sudut 0 derajat, dan titik poros tidak berpengaruh pada putaran
+( ) konvensi sudut GDevelop berlawanan jarum jam sehingga 90 derajat selalu mengarah lurus ke atas layar
+
+>>18. Dalam game eksplorasi peta, guru menambahkan aksi "Center the camera on Karakter" agar layar mengikuti langkah siswa. Namun saat diuji, teks skor dan tombol jeda pada UILayer ikut bergeser hingga menghilang dari layar. Apa penyebab kesalahan pengaturan kamera tersebut dan bagaimana perbaikannya?<<
+
+( ) Teks skor memiliki ukuran huruf terlalu kecil; solusinya perbesar ukuran huruf menjadi 72 piksel
+(x) Aksi kamera perlu diarahkan secara spesifik ke lapisan BaseLayer (bukan UILayer), serta pastikan seluruh teks skor dan tombol diletakkan pada UILayer agar tetap diam mengikuti layar
+( ) Lapisan UILayer harus dihapus agar seluruh objek menyatu di BackgroundLayer
+( ) Aksi Center the camera hanya boleh diletakkan di bawah kondisi At the beginning of the scene
+
+>>19. Saat menyusun puluhan aturan di Event Sheet, peserta menggunakan Event Groups berwarna dan menambahkan Comments pendek sebelum blok aturan. Manfaat utama kedua fitur kerapian tersebut bagi guru dan pengembang pemula adalah ....<<
+
+( ) mempercepat gerak jatuh objek hingga dua kali lipat dan menambah kapasitas penyimpanan cloud
+( ) secara otomatis menerjemahkan seluruh teks soal ke bahasa Inggris saat game diekspor
+( ) mencegah siswa menutup jendela peramban selama permainan berlangsung
+(x) mengelompokkan aturan sejenis ke wadah yang bisa dilipat atau dinonaktifkan sementara saat melacak bug, serta memberi catatan tujuan belajar yang diabaikan mesin tetapi mudah dibaca manusia
+
+>>20. Sebuah game edukatif akan memiliki tiga level (Level 1, Level 2, dan Level 3) dengan aturan penilaian yang sama persis. Guru membuat lembar External Events bernama "LogikaInti" dan memilih GameplayScene sebagai Associated Scene, namun saat Level 1 dijalankan, aturan di dalam "LogikaInti" sama sekali tidak bereaksi. Langkah penting apakah yang terlewatkan oleh guru tersebut?<<
+
+( ) Mengubah seluruh nama objek di GameplayScene menjadi huruf kecil semua
+( ) Menghapus seluruh Event Groups yang ada di dalam lembar External Events
+(x) Menambahkan satu blok Link (melalui menu "+" atau Shift + W) pada Event Sheet level yang menunjuk ke lembar External Events "LogikaInti"
+( ) Menyalin ulang seluruh baris aturan dari External Events kembali ke setiap level satu per satu
+
+>>21. Pada Langkah 1 praktikum EcoSort 2D (Unit 3.4), peserta meletakkan dua salinan ItemSampah di BaseLayer, lalu melalui Properties Panel memilih animasi "Apel" untuk salinan pertama dan "BotolPlastik" untuk salinan kedua. Mengapa pemilihan nama animasi yang tepat ini penting bagi aturan pemilahan di Langkah 3?<<
+
+(x) karena kondisi Animation (by name) memakai nama animasi tersebut untuk membedakan sampah organik dan anorganik, sehingga cabang Sub-Event dapat menentukan tong mana yang benar
+( ) karena nama animasi otomatis mengubah warna LatarTaman menjadi hijau atau biru
+( ) karena nama animasi mengunci resolusi kanvas GameplayScene pada 1280 x 720 piksel
+( ) karena nama animasi menggantikan kebutuhan kondisi Collision antara sampah dan tong
+
+>>22. Pada Langkah 2 praktikum EcoSort 2D, Grup 2 memasang Instant Force X: 0, Y: 60 pada event tanpa kondisi (Aturan A), serta aturan seret (Aturan B): jika kursor/jari berada di atas ItemSampah DAN tombol mouse ditekan atau layar disentuh, posisi ItemSampah dipindah ke CursorX() dan CursorY(). Efek yang dihasilkan saat game dimainkan adalah ....<<
+
+( ) seluruh sampah melayang naik ke bagian atas layar dan berputar tanpa bisa dikendalikan
+( ) seluruh sampah langsung menghilang di detik pertama karena nilai X bernilai 0
+(x) sampah jatuh pelan secara stabil, dan hanya sampah yang sedang disentuh atau diklik yang ikut terseret mengikuti kursor atau jari siswa
+( ) seluruh sampah bergerak melesat semakin cepat setiap detik hingga keluar layar dalam sepersekian detik
+
+>>23. Pada Langkah 3 praktikum EcoSort 2D (cabang jawaban benar di Grup 3), aksi berurutan ketika Apel masuk ke TongOrganik diawali dengan (1) Create EfekBenar di posisi ItemSampah.X() dan ItemSampah.Y(), (2) mengganti animasi TongOrganik menjadi "Terbuka", lalu (3) Delete the object ItemSampah. Mengapa aksi Create EfekBenar harus diletakkan di atas aksi Delete ItemSampah?<<
+
+( ) Karena GDevelop hanya mengizinkan aksi Delete apabila minimal ada dua aksi animasi di atasnya
+( ) Agar musik latar Backsound Brainfruits.mp3 ikut terhenti setiap kali siswa menjawab benar
+( ) Karena aksi Delete tidak dapat dijalankan apabila diletakkan di dalam blok For each object
+(x) Agar aksi Create EfekBenar masih dapat membaca koordinat ItemSampah.X() dan ItemSampah.Y() sebelum salinan sampah tersebut dihapus dari panggung
+
+>>24. Ketika BotolPlastik salah masuk ke TongOrganik pada praktikum EcoSort 2D, cabang Sub-Event 2 (kondisi Animation "Apel" yang di-Invert) mengubah TextPetunjuk menjadi "Itu sampah anorganik. Coba Tong Biru!" lalu mengembalikan sampah ke atas (Y position = 120). Aturan serupa juga dipasang saat sampah menyentuh LantaiTanah. Nilai pedagogis dari rancangan tersebut adalah ....<<
+
+( ) menghukum siswa dengan langsung menutup aplikasi agar siswa menghafal materi di luar permainan
+(x) menerapkan umpan balik korektif ramah kesalahan (graceful failure): siswa diberi tahu letak kekeliruannya dan langsung mendapat kesempatan mencoba lagi dengan sampah yang sama
+( ) menyembunyikan seluruh tong sampah dari layar sehingga siswa tidak dapat mencoba lagi
+( ) memastikan suara peringatan terus berbunyi selama 60 detik penuh agar siswa mengingat kesalahannya
+
+>>25. Pada Langkah 4 praktikum EcoSort 2D, peserta memindahkan Grup 3 ("Logika Pemilahan") ke lembar External Events bernama LogikaPemilahanEcoSort lalu menghubungkannya lewat blok Link di GameplayScene (Events). Keunggulan praktis dari langkah modularisasi ini ketika peserta kelak ingin membuat GameplayLevel2 dengan kecepatan jatuh lebih menantang (Y: 200 px/s) adalah ....<<
+
+( ) GameplayLevel2 tidak perlu lagi memiliki objek TongOrganik dan TongAnorganik di kanvas
+( ) kecepatan jatuh seluruh level otomatis terkunci di angka 60 px/s dan tidak dapat diubah
+(x) peserta cukup menyisipkan satu blok Link ke LogikaPemilahanEcoSort di GameplayLevel2 tanpa menyalin ulang aturan pemilahan, dan cukup mengedit di satu tempat bila suatu saat ingin memperbaiki umpan balik
+( ) proyek EcoSort2D otomatis terunggah ke toko aplikasi Play Store tanpa melalui tahap ekspor di Modul 5

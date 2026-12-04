@@ -1,0 +1,680 @@
+<!-- ============================================================= -->
+<!-- MATERI UNIT 1.2: KERANGKA KERJA MDA DAN DPE                   -->
+<!-- Berdasarkan materi_modul1.md (Bagian A).                      -->
+<!-- Tema Minimalis & Lucu terinspirasi TinyHandsPlay (LMS Locked) -->
+<!-- Font px !important, murni ASCII + entitas HTML, tanpa script. -->
+<!-- ============================================================= -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  .m1-doc{
+    --bg-a:#E5DCFF;
+    --bg-b:#D2EDF4;
+    --bg-c:#FFE4D4;
+    --bg-d:#D4F3E2;
+    --surface:rgba(255,255,255,0.95);
+    --surface-soft:#F6F2FD;
+    --ink:#3D3D3D;
+    --ink-head:#4B3F9E;
+    --ink-soft:#4B485A;
+    --ink-muted:#716A84;
+    --accent:#7C6BBF;
+    --accent-dark:#5A4FA3;
+    --accent-soft:#EEE8FA;
+    --hero-1:#6E5BC2;
+    --hero-2:#53429E;
+    --tip-bg:#FFF6E5;
+    --tip-bd:#FFE2AE;
+    --border:#E9E3F8;
+    --border-strong:#D8CEF0;
+    --font-disp:'Fredoka','Nunito','Segoe UI',system-ui,sans-serif;
+    --font-body:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif;
+    --font-mono:'Nunito','Segoe UI',system-ui,sans-serif;
+    background:linear-gradient(135deg,var(--bg-a) 0%,var(--bg-b) 35%,var(--bg-c) 70%,var(--bg-d) 100%) !important;
+    color:var(--ink) !important;
+    font-family:var(--font-body) !important;
+    font-size:16px !important;
+    line-height:1.74 !important;
+    font-weight:600 !important;
+    font-style:normal !important;
+    text-transform:none !important;
+    text-align:left !important;
+    letter-spacing:normal !important;
+    padding:34px 20px 52px !important;
+    margin:0 auto !important;
+    border-radius:24px !important;
+    box-sizing:border-box !important;
+    -webkit-font-smoothing:antialiased;
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+  }
+  .m1-doc *{ box-sizing:border-box !important; }
+  .m1-doc .m1-wrap{ max-width:780px !important; margin:0 auto !important; }
+  .m1-doc p,.m1-doc h1,.m1-doc h2,.m1-doc h3,.m1-doc h4{ margin:0 !important; padding:0 !important; font-style:normal !important; text-transform:none !important; }
+  .m1-doc b,.m1-doc strong{ font-weight:800 !important; color:#2D2D2D !important; font-size:inherit !important; }
+  .m1-doc i,.m1-doc em{ font-style:italic !important; font-weight:inherit !important; font-size:inherit !important; }
+  .m1-doc a,.m1-doc a:link,.m1-doc a:visited{ color:var(--accent-dark) !important; text-decoration:underline !important; text-underline-offset:3px !important; font-weight:700 !important; }
+
+  .m1-doc .m1-head{
+    display:flex !important;
+    align-items:center !important;
+    gap:26px !important;
+    background:linear-gradient(135deg,var(--hero-1),var(--hero-2)) !important;
+    color:#FFFFFF !important;
+    border:none !important;
+    border-radius:28px !important;
+    padding:30px 34px !important;
+    box-shadow:0 10px 28px rgba(90,70,160,0.26) !important;
+  }
+  .m1-doc .m1-head-art{ flex:none !important; width:128px !important; display:flex !important; align-items:center !important; justify-content:center !important; }
+  .m1-doc .m1-head-body{ flex:1 !important; min-width:0 !important; }
+  .m1-doc .m1-kicker{
+    display:inline-block !important;
+    background:rgba(255,255,255,0.94) !important;
+    color:var(--hero-2) !important;
+    font-family:var(--font-body) !important;
+    font-size:13px !important;
+    font-weight:900 !important;
+    padding:4px 14px !important;
+    border-radius:999px !important;
+    margin-bottom:12px !important;
+  }
+  .m1-doc .m1-head h1{
+    font-family:var(--font-disp) !important;
+    font-size:30px !important;
+    line-height:1.18 !important;
+    font-weight:700 !important;
+    color:#FFFFFF !important;
+    text-shadow:0 1px 2px rgba(0,0,0,0.12) !important;
+  }
+  .m1-doc .m1-sub{
+    font-family:var(--font-body) !important;
+    font-size:15.5px !important;
+    line-height:1.62 !important;
+    font-weight:700 !important;
+    color:rgba(255,255,255,0.94) !important;
+    margin-top:10px !important;
+  }
+  .m1-doc .m1-lead{
+    margin-top:20px !important;
+    padding:20px 26px !important;
+    background:var(--surface) !important;
+    border-radius:22px !important;
+    box-shadow:0 6px 20px rgba(90,70,140,0.07) !important;
+    font-size:15.5px !important;
+    line-height:1.75 !important;
+    color:var(--ink) !important;
+  }
+
+  .m1-doc .m1-sec{
+    margin-top:24px !important;
+    background:var(--surface) !important;
+    border:none !important;
+    border-radius:28px !important;
+    padding:30px 32px !important;
+    box-shadow:0 6px 24px rgba(90,70,140,0.08) !important;
+  }
+  .m1-doc .m1-sec-h{
+    display:flex !important;
+    align-items:center !important;
+    gap:12px !important;
+    padding-bottom:14px !important;
+    border-bottom:1.5px dashed rgba(90,70,140,0.18) !important;
+    margin-bottom:20px !important;
+  }
+  .m1-doc .m1-num{
+    font-family:var(--font-body) !important;
+    font-size:12.5px !important;
+    font-weight:900 !important;
+    color:var(--accent-dark) !important;
+    background:var(--accent-soft) !important;
+    padding:4px 12px !important;
+    border-radius:999px !important;
+    flex:none !important;
+  }
+  .m1-doc .m1-sec-h h2{
+    font-family:var(--font-disp) !important;
+    font-size:22px !important;
+    line-height:1.28 !important;
+    font-weight:700 !important;
+    color:var(--ink-head) !important;
+  }
+  .m1-doc .m1-p{ font-size:16px !important; line-height:1.75 !important; color:var(--ink) !important; }
+  .m1-doc .m1-p + .m1-p{ margin-top:16px !important; }
+
+  .m1-doc .m1-subblock{
+    margin-top:24px !important;
+    padding-top:22px !important;
+    border-top:1.5px dashed rgba(90,70,140,0.15) !important;
+  }
+  .m1-doc .m1-subblock:first-of-type{ margin-top:20px !important; padding-top:0 !important; border-top:none !important; }
+  .m1-doc .m1-subblock h3{
+    font-family:var(--font-disp) !important;
+    font-size:18.5px !important;
+    line-height:1.35 !important;
+    font-weight:700 !important;
+    color:var(--ink-head) !important;
+    margin-bottom:10px !important;
+  }
+
+  .m1-doc ul.m1-list,.m1-doc ol.m1-list{ margin:14px 0 0 !important; padding:0 0 0 22px !important; }
+  .m1-doc ul.m1-list{ list-style:disc !important; }
+  .m1-doc ol.m1-list{ list-style:decimal !important; }
+  .m1-doc ul.m1-list li,.m1-doc ol.m1-list li{
+    font-size:15.5px !important;
+    line-height:1.74 !important;
+    color:var(--ink) !important;
+    margin:12px 0 !important;
+    padding-left:4px !important;
+    list-style:inherit !important;
+  }
+
+  .m1-doc .m1-grid-3{ display:grid !important; grid-template-columns:repeat(3,1fr) !important; gap:14px !important; margin-top:18px !important; }
+  .m1-doc .m1-grid-2{ display:grid !important; grid-template-columns:1fr 1fr !important; gap:14px !important; margin-top:18px !important; }
+  .m1-doc .m1-card{
+    background:var(--surface-soft) !important;
+    border:none !important;
+    border-radius:20px !important;
+    padding:18px 20px !important;
+  }
+  .m1-doc .m1-card-k{
+    display:inline-block !important;
+    font-family:var(--font-body) !important;
+    font-size:11.5px !important;
+    font-weight:900 !important;
+    color:var(--accent-dark) !important;
+    background:var(--accent-soft) !important;
+    padding:3px 10px !important;
+    border-radius:999px !important;
+    margin-bottom:8px !important;
+  }
+  .m1-doc .m1-card-title{
+    font-family:var(--font-disp) !important;
+    font-size:16.5px !important;
+    font-weight:700 !important;
+    color:var(--ink-head) !important;
+    margin-bottom:6px !important;
+    display:block !important;
+  }
+  .m1-doc .m1-card p{ font-size:14.5px !important; line-height:1.66 !important; color:var(--ink-soft) !important; }
+
+  /* Diagram alur vertikal lucu */
+  .m1-doc .m1-diagram{
+    margin-top:22px !important;
+    padding:22px !important;
+    background:var(--surface-soft) !important;
+    border:1.5px dashed rgba(124,107,191,0.32) !important;
+    border-radius:22px !important;
+  }
+  .m1-doc .m1-diag-cap{
+    display:inline-block !important;
+    font-family:var(--font-body) !important;
+    font-size:12.5px !important;
+    font-weight:900 !important;
+    color:var(--accent-dark) !important;
+    background:var(--accent-soft) !important;
+    padding:4px 12px !important;
+    border-radius:999px !important;
+    margin-bottom:16px !important;
+  }
+  .m1-doc .m1-stack{ display:flex !important; flex-direction:column !important; gap:10px !important; max-width:600px !important; margin:0 auto !important; }
+  .m1-doc .m1-node{
+    background:#FFFFFF !important;
+    border:none !important;
+    border-radius:18px !important;
+    padding:15px 18px !important;
+    box-shadow:0 3px 10px rgba(90,70,140,0.07) !important;
+  }
+  .m1-doc .m1-node.primary{ box-shadow:inset 5px 0 0 #2E9A5A, 0 3px 10px rgba(90,70,140,0.07) !important; }
+  .m1-doc .m1-node.base{ background:var(--tip-bg) !important; box-shadow:inset 0 0 0 1.5px var(--tip-bd) !important; }
+  .m1-doc .m1-node-t{ font-family:var(--font-disp) !important; font-size:16px !important; font-weight:700 !important; color:var(--ink-head) !important; display:block !important; margin-bottom:4px !important; }
+  .m1-doc .m1-node-d{ font-size:14px !important; line-height:1.6 !important; color:var(--ink-soft) !important; }
+  .m1-doc .m1-v-arr{ text-align:center !important; font-size:13.5px !important; font-weight:800 !important; color:var(--accent) !important; line-height:1.4 !important; }
+
+  .m1-doc .m1-callout{
+    margin-top:22px !important;
+    padding:18px 22px !important;
+    background:var(--tip-bg) !important;
+    border:none !important;
+    box-shadow:inset 0 0 0 1.5px var(--tip-bd) !important;
+    border-radius:20px !important;
+    font-size:15px !important;
+    line-height:1.72 !important;
+    color:#5C4626 !important;
+  }
+  .m1-doc .m1-callout b{ color:#5C3500 !important; }
+
+  .m1-doc .m1-tbl-wrap{ margin-top:18px !important; overflow-x:auto !important; border:1.5px solid var(--border) !important; border-radius:18px !important; }
+  .m1-doc table.m1-tbl{ width:100% !important; border-collapse:collapse !important; background:#FFFFFF !important; font-size:14.5px !important; line-height:1.68 !important; }
+  .m1-doc table.m1-tbl th{ background:var(--surface-soft) !important; color:var(--ink-head) !important; font-family:var(--font-disp) !important; font-weight:700 !important; text-align:left !important; padding:13px 15px !important; border-bottom:1.5px solid var(--border-strong) !important; vertical-align:top !important; }
+  .m1-doc table.m1-tbl td{ color:var(--ink) !important; padding:13px 15px !important; border-bottom:1px solid var(--border) !important; vertical-align:top !important; }
+  .m1-doc table.m1-tbl tbody tr:last-child td{ border-bottom:none !important; }
+  .m1-doc table.m1-tbl td:first-child{ font-weight:800 !important; color:var(--ink-head) !important; }
+
+  .m1-doc .m1-refs{ margin:0 !important; padding:0 0 0 20px !important; list-style:disc !important; }
+  .m1-doc .m1-refs li{ font-size:14.5px !important; line-height:1.7 !important; color:var(--ink-soft) !important; margin:10px 0 !important; }
+  .m1-doc .m1-foot{
+    margin-top:26px !important;
+    padding:16px 22px !important;
+    background:var(--surface) !important;
+    border-radius:999px !important;
+    box-shadow:0 4px 14px rgba(90,70,140,0.06) !important;
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:8px 16px !important;
+    font-size:13px !important;
+    font-weight:800 !important;
+    color:var(--ink-muted) !important;
+  }
+
+  @media (max-width:720px){
+    .m1-doc{ padding:20px 14px 36px !important; border-radius:18px !important; }
+    .m1-doc .m1-head{ flex-direction:column !important; text-align:center !important; padding:26px 20px !important; gap:16px !important; }
+    .m1-doc .m1-sec{ padding:24px 20px !important; border-radius:22px !important; }
+    .m1-doc .m1-head h1{ font-size:25px !important; }
+    .m1-doc .m1-grid-3,.m1-doc .m1-grid-2{ grid-template-columns:1fr !important; }
+    .m1-doc .m1-foot{ border-radius:20px !important; justify-content:center !important; text-align:center !important; }
+  }
+  @media print{
+    .m1-doc{ background:#FFFFFF !important; padding:0 !important; }
+    .m1-doc .m1-head,.m1-doc .m1-sec,.m1-doc .m1-diagram{ break-inside:avoid; }
+  }
+</style>
+
+<div class="m1-doc">
+  <div class="m1-wrap">
+    <!-- HEADER -->
+    <div class="m1-head">
+      <div class="m1-head-art" aria-hidden="true">
+        <svg width="122" height="114" viewBox="0 0 122 114" fill="none">
+          <circle cx="20" cy="24" r="4.5" fill="#FFE07D"/>
+          <circle cx="104" cy="22" r="4" fill="#88ECA6"/>
+          <!-- 4 Cute Stacked Pastel DPE Layers -->
+          <rect x="20" y="80" width="82" height="18" rx="9" fill="#FFB938"/>
+          <rect x="24" y="60" width="74" height="18" rx="9" fill="#4BA3F7"/>
+          <rect x="28" y="40" width="66" height="18" rx="9" fill="#FF8468"/>
+          <rect x="32" y="20" width="58" height="18" rx="9" fill="#52D17A"/>
+          <circle cx="53" cy="29" r="2.2" fill="#164A29"/>
+          <circle cx="69" cy="29" r="2.2" fill="#164A29"/>
+          <path d="M56 32.5C58.5 35 63.5 35 66 32.5" stroke="#164A29" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="m1-head-body">
+        <span class="m1-kicker">Modul 1 &middot; Unit 1.2</span>
+        <h1>Merancang Game Edukatif dengan Kerangka Kerja MDA dan DPE</h1>
+        <p class="m1-sub">
+          Dekonstruksi permainan melalui <i>Mechanics&ndash;Dynamics&ndash;Aesthetics</i>
+          (Hunicke, LeBlanc, &amp; Zubek, 2004) serta perluasannya ke dalam empat
+          lapisan <i>Design, Play, and Experience</i> (Winn, 2009) untuk
+          menyatukan tujuan pedagogi, narasi, mekanika, dan antarmuka.
+        </p>
+      </div>
+    </div>
+
+    <div class="m1-lead">
+      Berbeda dari media satu arah seperti buku atau video, game adalah sistem
+      interaktif yang perilakunya muncul saat dimainkan. Unit ini membantu Anda
+      memahami mengapa kerangka <b>MDA</b> saja belum memadai untuk tujuan
+      pendidikan, bagaimana <b>DPE</b> melengkapinya, serta bagaimana keduanya
+      digunakan secara berdampingan dalam merancang game edukatif.
+    </div>
+
+    <!-- 1. DARI MDA MENUJU DPE -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">01</span>
+        <h2>Dasar MDA &amp; Mengapa Perlu Diperluas Menjadi DPE</h2>
+      </div>
+
+      <p class="m1-p">
+        Kerangka kerja <b>MDA</b> (Hunicke, LeBlanc, &amp; Zubek, 2004)
+        menguraikan permainan ke dalam tiga komponen kausal agar perancang
+        memiliki bahasa formal saat menghubungkan aturan dengan pengalaman
+        pemain:
+      </p>
+
+      <div class="m1-grid-3">
+        <div class="m1-card">
+          <span class="m1-card-k">Komponen 1</span>
+          <span class="m1-card-title">Mechanics (M)</span>
+          <p>
+            Aturan formal, data, objek, dan tindakan yang diizinkan kepada
+            pemain. Perancang memegang kendali langsung pada lapisan ini.
+          </p>
+        </div>
+        <div class="m1-card">
+          <span class="m1-card-k">Komponen 2</span>
+          <span class="m1-card-title">Dynamics (D)</span>
+          <p>
+            Perilaku sistem saat dimainkan (<i>run-time</i>), seperti siklus
+            umpan balik, tekanan waktu, dan strategi yang muncul dari input
+            pemain.
+          </p>
+        </div>
+        <div class="m1-card">
+          <span class="m1-card-k">Komponen 3</span>
+          <span class="m1-card-title">Aesthetics (A)</span>
+          <p>
+            Respons emosional yang diinginkan muncul pada pemain (seperti
+            <i>Challenge, Discovery, Narrative, Sensation,</i> atau
+            <i>Fellowship</i>).
+          </p>
+        </div>
+      </div>
+
+      <div class="m1-subblock">
+        <h3>Mengapa Kerangka MDA Saja Belum Cukup untuk Game Edukasi?</h3>
+        <ul class="m1-list">
+          <li>
+            <b>Fokus Awal MDA Hanya pada Hiburan</b> &mdash; MDA awalnya
+            dikembangkan untuk game hiburan komersial yang berorientasi pada
+            kesenangan bermain (<i>fun factor</i>).
+          </li>
+          <li>
+            <b>Tuntutan Capaian Belajar Terukur</b> &mdash; Merancang game
+            edukasi (<i>serious games</i>) menuntut guru mengelola hiburan
+            sekaligus memastikan tercapainya target instruksional tertentu.
+          </li>
+          <li>
+            <b>Keterbatasan Kosakata (<i>Gameplay-Centric</i>)</b> &mdash;
+            Memaksakan unsur pedagogi, cerita, dan antarmuka ke dalam istilah
+            <i>mechanics&ndash;dynamics&ndash;aesthetics</i> sering kali kaku
+            dan menyulitkan kolaborasi lintas bidang.
+          </li>
+          <li>
+            <b>Perluasan Menjadi DPE</b> &mdash; Brian M. Winn (2009) memperluas
+            MDA menjadi <b>DPE (<i>Design, Play, and Experience</i>)</b> untuk
+            menyatukan teori pendidikan, materi pelajaran, dan desain permainan
+            dalam satu kerangka terpadu.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. RELASI DESIGNER -> DESIGN -> PLAY -> EXPERIENCE -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">02</span>
+        <h2>Relasi <i>Designer &rarr; Design &rarr; Play &rarr; Experience</i></h2>
+      </div>
+
+      <p class="m1-p">
+        Salah satu pelajaran terpenting dari kerangka DPE adalah memahami
+        <b>batas kendali guru sebagai perancang</b>. Guru tidak bisa mendikte
+        secara langsung apa yang dirasakan siswa, melainkan memengaruhinya
+        melalui rancangan yang diuji secara berulang.
+      </p>
+
+      <div class="m1-diagram">
+        <span class="m1-diag-cap">Rantai Sebab-Akibat Perancangan dalam DPE (Winn, 2009)</span>
+        <div class="m1-stack">
+          <div class="m1-node primary">
+            <span class="m1-node-t">1. Guru / Perancang &rarr; Lapisan DESIGN</span>
+            <span class="m1-node-d">Kendali langsung penuh: menyusun materi ajar, aturan, alur cerita, tantangan, dan tampilan antarmuka.</span>
+          </div>
+          <div class="m1-v-arr">&darr; Dimainkan oleh siswa (dimediasi karakteristik &amp; latar belakang siswa)</div>
+          <div class="m1-node">
+            <span class="m1-node-t">2. Lapisan PLAY</span>
+            <span class="m1-node-d">Interaksi aktif saat bermain: dinamika kelas, pengambilan keputusan, dan strategi siswa.</span>
+          </div>
+          <div class="m1-v-arr">&darr; Melahirkan dampak kognitif dan emosional</div>
+          <div class="m1-node">
+            <span class="m1-node-t">3. Lapisan EXPERIENCE</span>
+            <span class="m1-node-d">Pengalaman belajar, keterlibatan, dan respons afektif yang dialami masing-masing siswa.</span>
+          </div>
+          <div class="m1-v-arr">&uarr; Umpan balik iteratif melalui uji main (<i>playtesting</i>) untuk memperbaiki <b>Design</b></div>
+        </div>
+      </div>
+
+      <div class="m1-subblock">
+        <h3>Empat Prinsip Kunci Keterbatasan Kendali</h3>
+        <ol class="m1-list">
+          <li>
+            <b>Guru Hanya Mengendalikan Lapisan <i>Design</i></b> &mdash; Guru
+            berkuasa penuh atas materi, aturan, dan media, tetapi tidak dapat
+            memaksakan cara bermain (<i>Play</i>) atau perasaan (<i>Experience</i>)
+            yang seragam pada semua siswa.
+          </li>
+          <li>
+            <b><i>Play</i> adalah Pengalaman yang Dimediasi</b> &mdash; Latar
+            belakang kognitif, sosial, budaya, dan pengalaman bermain siswa
+            membuat satu game yang sama dapat melahirkan pengalaman berbeda pada
+            dua siswa.
+          </li>
+          <li>
+            <b>Tetapkan <i>Experience Goals</i> di Awal</b> &mdash; Rancangan
+            dimulai dari menentukan apa yang ingin dipahami dan dirasakan siswa
+            terlebih dahulu, baru merumuskan aturan dan medianya.
+          </li>
+          <li>
+            <b>Siklus Desain Berulang (<i>Iterative Process</i>)</b> &mdash;
+            Kualitas rancangan dipastikan lewat siklus <b>Desain &rarr;
+            Prototipe &rarr; Uji Main (<i>Playtest</i>) &rarr; Perbaikan
+            Desain</b>.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. EMPAT LAPISAN INTI DPE -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">03</span>
+        <h2>Empat Lapisan Inti DPE (<i>Expanded DPE Framework</i>)</h2>
+      </div>
+
+      <p class="m1-p">
+        Menurut Winn (2009, hlm. 1013&ndash;1015), rancangan game edukatif
+        dibedah melalui empat lapisan yang saling terhubung:
+      </p>
+
+      <div class="m1-tbl-wrap">
+        <table class="m1-tbl">
+          <thead>
+            <tr>
+              <th>Nama Lapisan</th>
+              <th><i>Design</i> (Dibuat Guru)</th>
+              <th><i>Play</i> (Saat Dimainkan)</th>
+              <th><i>Experience</i> (Hasil pada Siswa)</th>
+              <th>Contoh Lintas Mata Pelajaran</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Learning Layer<br>(Pembelajaran)</td>
+              <td><b>Konten &amp; Pedagogi:</b> kompetensi materi, konsep ilmiah, dan metode belajar.</td>
+              <td><b><i>Teaching</i>:</b> proses transfer pengetahuan saat siswa menjalankan skenario tugas.</td>
+              <td><b><i>Learning</i>:</b> pemahaman konsep baru, retensi, dan berpikir kritis.</td>
+              <td><b>IPA (Rantai Makanan):</b> siswa berperan sebagai predator dan mangsa untuk memahami keseimbangan ekosistem.</td>
+            </tr>
+            <tr>
+              <td>2. Storytelling Layer<br>(Penceritaan)</td>
+              <td><b>Karakter, Latar, &amp; Narasi:</b> dunia cerita, profil tokoh, dan babak alur.</td>
+              <td><b><i>Storytelling</i>:</b> pilihan keputusan siswa yang merajut alur cerita personal.</td>
+              <td><b><i>Story</i>:</b> penghayatan perjalanan tokoh dan rasa kepemilikan atas kisah.</td>
+              <td><b>Sejarah (Rengasdengklok):</b> siswa mengambil keputusan diplomasi dari sudut pandang tokoh pemuda.</td>
+            </tr>
+            <tr>
+              <td>3. Gameplay Layer<br>(Permainan)</td>
+              <td><b><i>Mechanics</i>:</b> aturan formal, giliran, batasan aksi, syarat menang/kalah.</td>
+              <td><b><i>Dynamics</i>:</b> pola interaksi, ketegangan waktu, dan strategi bermain.</td>
+              <td><b><i>Affect</i>*:</b> emosi yang bangkit (penasaran, tertantang, puas).</td>
+              <td><b>Matematika (Pecahan):</b> mencocokkan kartu pecahan senilai dalam batas waktu untuk mengklaim wilayah.</td>
+            </tr>
+            <tr>
+              <td>4. User Experience Layer<br>(Antarmuka)</td>
+              <td><b><i>User Interface</i>:</b> tata letak layar/kartu, ukuran huruf, warna, dan petunjuk.</td>
+              <td><b><i>Interactivity</i>:</b> kemudahan membaca, memindahkan objek, atau menekan tombol.</td>
+              <td><b><i>Engagement</i>:</b> siswa terlibat penuh tanpa terbebani kebingungan teknis alat.</td>
+              <td><b>Bahasa (Tata Bahasa):</b> kode warna kategori kata yang langsung dipahami tanpa buku panduan tebal.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="m1-callout">
+        <b>*Mengapa &ldquo;Aesthetics&rdquo; diubah menjadi &ldquo;Affect&rdquo;?</b>
+        Winn (2009, hlm. 1014) mengganti istilah <i>Aesthetics</i> dari MDA
+        menjadi <b><i>Affect</i></b> karena kata estetika sering disalahartikan
+        sebatas keindahan visual, padahal esensinya adalah respons emosional dan
+        afektif siswa saat berinteraksi dengan aturan permainan.
+      </div>
+    </section>
+
+    <!-- 4. TECHNOLOGY LAYER & INFLUENCE BETWEEN LAYERS -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">04</span>
+        <h2>Fondasi <i>Technology Layer</i> &amp; Pengaruh Antarlapisan</h2>
+      </div>
+
+      <div class="m1-subblock">
+        <h3>Peran Fondasi Lapisan Teknologi (<i>Technology Layer</i>)</h3>
+        <ul class="m1-list">
+          <li>
+            <b>Landasan Fisik maupun Digital</b> &mdash; Teknologi berada di
+            dasar kerangka DPE sebagai media tempat seluruh rancangan diwujudkan
+            (baik papan kertas/kartu untuk prototipe cepat maupun aplikasi
+            digital).
+          </li>
+          <li>
+            <b>Pemungkin Sekaligus Pembatas (<i>Enabler and Limiter</i>)</b>
+            &mdash; Media papan/kartu murah dan cepat untuk menguji konsep,
+            tetapi tidak mampu menghitung umpan balik otomatis. Media digital
+            memungkinkan respons otomatis dan animasi, tetapi bergantung pada
+            kesiapan perangkat sekolah.
+          </li>
+        </ul>
+      </div>
+
+      <div class="m1-subblock">
+        <h3>Hierarki Resolusi Konflik Antarlapisan (<i>Influence Between Layers</i>)</h3>
+        <p class="m1-p">
+          Keputusan pada satu lapisan akan memengaruhi lapisan lain. Winn (2009,
+          hlm. 1016) menetapkan pedoman <b>top-down</b> jika terjadi benturan
+          desain: <b>mulai dari <i>Learning Layer</i> ke bawah</b>. Tujuan
+          belajar tidak boleh dikorbankan, sementara aturan main dan antarmuka
+          bersifat paling lentur untuk disesuaikan.
+        </p>
+
+        <div class="m1-diagram">
+          <span class="m1-diag-cap">Hierarki Kelenturan Lapisan DPE saat Terjadi Benturan Desain</span>
+          <div class="m1-stack">
+            <div class="m1-node primary">
+              <span class="m1-node-t">1. Learning Layer &mdash; Paling Tidak Boleh Mengalah (<i>Least Malleable</i>)</span>
+              <span class="m1-node-d">Tujuan dan ketepatan materi pembelajaran menjadi prioritas utama.</span>
+            </div>
+            <div class="m1-v-arr">&darr;</div>
+            <div class="m1-node">
+              <span class="m1-node-t">2. Storytelling Layer</span>
+              <span class="m1-node-d">Narasi dan tokoh disesuaikan agar tetap menopang konten belajar.</span>
+            </div>
+            <div class="m1-v-arr">&darr;</div>
+            <div class="m1-node">
+              <span class="m1-node-t">3. Gameplay Layer &mdash; Sangat Lentur (<i>Malleable</i>)</span>
+              <span class="m1-node-d">Aturan main dan ritme diubah apabila bertabrakan dengan capaian belajar.</span>
+            </div>
+            <div class="m1-v-arr">&darr;</div>
+            <div class="m1-node">
+              <span class="m1-node-t">4. User Experience Layer &mdash; Sangat Lentur (<i>Most Malleable</i>)</span>
+              <span class="m1-node-d">Antarmuka dibuat transparan agar tidak membebani perhatian siswa.</span>
+            </div>
+            <div class="m1-v-arr">&darr;</div>
+            <div class="m1-node base">
+              <span class="m1-node-t">Fondasi: Technology Layer</span>
+              <span class="m1-node-d">Penopang fisik/digital yang memungkinkan sekaligus membatasi seluruh sistem.</span>
+            </div>
+          </div>
+        </div>
+
+        <ul class="m1-list" style="margin-top:22px !important;">
+          <li>
+            <b>Contoh Benturan Sejarah</b> &mdash; Jika kebebasan mengubah alur
+            cerita (<i>Storytelling &amp; Gameplay</i>) justru memutarbalikkan
+            fakta kurikulum inti (<i>Learning Layer</i>), aturan kebebasan
+            tersebut harus dibatasi.
+          </li>
+          <li>
+            <b>Contoh Benturan Antarmuka</b> &mdash; Jika aturan permainan
+            menuntut hitungan rumit yang membuat layar penuh angka kecil,
+            perhatian siswa teralihkan dari konsep utama menjadi frustrasi
+            membaca antarmuka.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. MDA VS DPE -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">05</span>
+        <h2>Kapan Menggunakan MDA vs. DPE?</h2>
+      </div>
+
+      <p class="m1-p">
+        Kedua kerangka kerja ini tidak saling menggantikan, melainkan bekerja
+        pada skala yang saling melengkapi:
+      </p>
+
+      <div class="m1-tbl-wrap">
+        <table class="m1-tbl">
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Kerangka MDA (Hunicke dkk., 2004)</th>
+              <th>Kerangka DPE (Winn, 2009)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cakupan Penggunaan</td>
+              <td><b>Tingkat Mikro (Aturan Main):</b> membedah dan menyeimbangkan hubungan aturan (<i>Mechanics</i>), dinamika perilaku (<i>Dynamics</i>), dan emosi (<i>Aesthetics</i>).</td>
+              <td><b>Tingkat Makro (Keseluruhan Proyek):</b> cetak biru terpadu dari kurikulum, cerita, aturan main, antarmuka, hingga kesiapan media.</td>
+            </tr>
+            <tr>
+              <td>Waktu Penggunaan</td>
+              <td>Saat menguji prototipe dan memperbaiki masalah mekanika (misalnya terlalu membosankan atau waktu giliran terlalu lama).</td>
+              <td>Sejak awal perencanaan proyek pembelajaran agar materi ajar selaras dengan narasi dan media yang tersedia.</td>
+            </tr>
+            <tr>
+              <td>Hubungan Keduanya</td>
+              <td><b>MDA bekerja di dalam DPE</b> (menjadi logika internal pada lapisan <i>Gameplay Layer</i>).</td>
+              <td><b>DPE membungkus MDA</b> dengan menambahkan dimensi pedagogi (<i>Learning</i>) dan keterbacaan media (<i>UX</i>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="m1-callout">
+        <b>Catatan Transparansi Sumber:</b> Prinsip teoretis MDA, rantai
+        <i>Designer&ndash;Design&ndash;Play&ndash;Experience</i>, 4 lapisan DPE,
+        perubahan istilah <i>Affect</i>, serta hierarki konflik antarlapisan
+        merujuk langsung pada Hunicke dkk. (2004) dan Winn (2009). Contoh mata
+        pelajaran sekolah (IPA, IPS, Matematika, Bahasa) merupakan
+        kontekstualisasi modul untuk guru pemula.
+      </div>
+    </section>
+
+    <!-- 6. REFERENSI -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">06</span>
+        <h2>Referensi</h2>
+      </div>
+      <ul class="m1-refs">
+        <li><b>Hunicke, R., LeBlanc, M., &amp; Zubek, R. (2004).</b> MDA: A formal approach to game design and game research. <i>Proceedings of the AAAI Workshop on Challenges in Game AI</i>. <a href="https://www.cs.northwestern.edu/~hunicke/MDA.pdf" target="_blank" rel="noopener noreferrer">https://www.cs.northwestern.edu/~hunicke/MDA.pdf</a></li>
+        <li><b>Winn, B. M. (2009).</b> The Design, Play, and Experience framework. Dalam R. E. Ferdig (Ed.), <i>Handbook of research on effective electronic gaming in education</i> (Vol. 3, hlm. 1010&ndash;1024). IGI Global.</li>
+        <li><b>Plass, J. L., Homer, B. D., &amp; Kinzer, C. K. (2015).</b> Foundations of game-based learning. <i>Educational Psychologist, 50</i>(4), 258&ndash;283.</li>
+      </ul>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="m1-foot">
+      <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+      <span>Modul 1 &middot; Unit 1.2: Kerangka Kerja MDA &amp; DPE</span>
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .m1-doc ============ -->

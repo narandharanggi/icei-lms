@@ -1,0 +1,839 @@
+<!-- ============================================================= -->
+<!-- MATERI UNIT 4.1: ARSITEKTUR VARIABEL PRAKTIS & HUD DINAMIS    -->
+<!-- Versi 4 Unit Ramah Non-IT - Modul 4 (EcoSort 2D).             -->
+<!-- Font px !important, murni ASCII + entitas HTML, tanpa script. -->
+<!-- ============================================================= -->
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap");
+
+  .m4-doc {
+    --bg-a: #e5dcff;
+    --bg-b: #d2edf4;
+    --bg-c: #ffe4d4;
+    --bg-d: #d4f3e2;
+    --surface: rgba(255, 255, 255, 0.95);
+    --surface-soft: #f6f2fd;
+    --ink: #3d3d3d;
+    --ink-head: #4b3f9e;
+    --ink-soft: #4b485a;
+    --ink-muted: #716a84;
+    --accent-dark: #5a4fa3;
+    --accent-soft: #eee8fa;
+    --hero-1: #5b4bb7;
+    --hero-2: #443596;
+    --tip-bg: #fff6e5;
+    --tip-bd: #ffe2ae;
+    --border: #e9e3f8;
+    --border-strong: #d8cef0;
+    --font-disp: "Fredoka", "Nunito", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-mono:
+      "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+    background: linear-gradient(
+      135deg,
+      var(--bg-a) 0%,
+      var(--bg-b) 35%,
+      var(--bg-c) 70%,
+      var(--bg-d) 100%
+    ) !important;
+    color: var(--ink) !important;
+    font-family: var(--font-body) !important;
+    font-size: 16px !important;
+    line-height: 1.74 !important;
+    font-weight: 600 !important;
+    font-style: normal !important;
+    text-transform: none !important;
+    text-align: left !important;
+    padding: 34px 20px 52px !important;
+    margin: 0 auto !important;
+    border-radius: 24px !important;
+    box-sizing: border-box !important;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  .m4-doc * {
+    box-sizing: border-box !important;
+  }
+  .m4-doc .m4-wrap {
+    max-width: 780px !important;
+    margin: 0 auto !important;
+  }
+  .m4-doc p,
+  .m4-doc h1,
+  .m4-doc h2,
+  .m4-doc h3 {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-style: normal !important;
+    text-transform: none !important;
+  }
+  .m4-doc b,
+  .m4-doc strong {
+    font-weight: 800 !important;
+    color: #2d2d2d !important;
+    font-size: inherit !important;
+  }
+  .m4-doc i,
+  .m4-doc em {
+    font-style: italic !important;
+    font-weight: inherit !important;
+    font-size: inherit !important;
+  }
+  .m4-doc code {
+    font-family: var(--font-mono) !important;
+    font-size: 13px !important;
+    background: var(--accent-soft) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 7px !important;
+    padding: 1px 6px !important;
+    color: var(--ink-head) !important;
+    font-weight: 700 !important;
+  }
+
+  .m4-doc .m4-head {
+    display: flex !important;
+    align-items: center !important;
+    gap: 26px !important;
+    background: linear-gradient(
+      135deg,
+      var(--hero-1),
+      var(--hero-2)
+    ) !important;
+    color: #ffffff !important;
+    border-radius: 28px !important;
+    padding: 30px 34px !important;
+    box-shadow: 0 10px 28px rgba(68, 53, 150, 0.25) !important;
+  }
+  .m4-doc .m4-head-art {
+    flex: none !important;
+    width: 124px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .m4-doc .m4-head-body {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+  .m4-doc .m4-kicker {
+    display: inline-block !important;
+    background: rgba(255, 255, 255, 0.94) !important;
+    color: var(--hero-2) !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    padding: 4px 14px !important;
+    border-radius: 999px !important;
+    margin-bottom: 12px !important;
+  }
+  .m4-doc .m4-head h1 {
+    font-family: var(--font-disp) !important;
+    font-size: 29px !important;
+    line-height: 1.18 !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+  }
+  .m4-doc .m4-sub {
+    font-size: 15.5px !important;
+    line-height: 1.62 !important;
+    font-weight: 700 !important;
+    color: rgba(255, 255, 255, 0.94) !important;
+    margin-top: 10px !important;
+  }
+  .m4-doc .m4-head b {
+    color: #ffe8b8 !important;
+  }
+  .m4-doc .m4-head code {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border-color: rgba(255, 255, 255, 0.42) !important;
+    color: #ffffff !important;
+  }
+
+  .m4-doc .m4-lead {
+    margin-top: 20px !important;
+    padding: 20px 26px !important;
+    background: var(--surface) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 6px 20px rgba(90, 70, 140, 0.07) !important;
+    font-size: 15.5px !important;
+    line-height: 1.75 !important;
+  }
+  .m4-doc .m4-sec {
+    margin-top: 24px !important;
+    background: var(--surface) !important;
+    border-radius: 28px !important;
+    padding: 30px 32px !important;
+    box-shadow: 0 6px 24px rgba(90, 70, 140, 0.08) !important;
+  }
+  .m4-doc .m4-sec-h {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding-bottom: 14px !important;
+    border-bottom: 1.5px dashed rgba(90, 70, 140, 0.18) !important;
+    margin-bottom: 20px !important;
+  }
+  .m4-doc .m4-num {
+    font-size: 12.5px !important;
+    font-weight: 900 !important;
+    color: var(--accent-dark) !important;
+    background: var(--accent-soft) !important;
+    padding: 4px 12px !important;
+    border-radius: 999px !important;
+    flex: none !important;
+  }
+  .m4-doc .m4-sec-h h2 {
+    font-family: var(--font-disp) !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+  }
+  .m4-doc .m4-p {
+    font-size: 16px !important;
+    line-height: 1.75 !important;
+    color: var(--ink) !important;
+  }
+  .m4-doc .m4-p + .m4-p {
+    margin-top: 14px !important;
+  }
+
+  .m4-doc .m4-grid-3 {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr 1fr !important;
+    gap: 12px !important;
+    margin-top: 18px !important;
+  }
+  .m4-doc .m4-grid-2 {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 14px !important;
+    margin-top: 16px !important;
+  }
+  .m4-doc .m4-card {
+    background: var(--surface-soft) !important;
+    border-radius: 20px !important;
+    padding: 18px !important;
+  }
+  .m4-doc .m4-card-k {
+    display: inline-block !important;
+    font-size: 11.5px !important;
+    font-weight: 900 !important;
+    color: var(--accent-dark) !important;
+    background: var(--accent-soft) !important;
+    padding: 3px 10px !important;
+    border-radius: 999px !important;
+    margin-bottom: 8px !important;
+  }
+  .m4-doc .m4-card h3 {
+    font-family: var(--font-disp) !important;
+    font-size: 16.5px !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+    margin-bottom: 6px !important;
+  }
+  .m4-doc .m4-card p {
+    font-size: 14.2px !important;
+    line-height: 1.64 !important;
+    color: var(--ink-soft) !important;
+  }
+  .m4-doc .m4-card ol.m4-steps,
+  .m4-doc .m4-card ul.m4-steps {
+    margin: 8px 0 0 !important;
+    padding: 0 0 0 18px !important;
+  }
+  .m4-doc .m4-card ol.m4-steps {
+    list-style: decimal !important;
+  }
+  .m4-doc .m4-card ul.m4-steps {
+    list-style: disc !important;
+  }
+  .m4-doc .m4-card ol.m4-steps li,
+  .m4-doc .m4-card ul.m4-steps li {
+    font-size: 13.8px !important;
+    line-height: 1.62 !important;
+    color: var(--ink-soft) !important;
+    margin: 6px 0 !important;
+  }
+  .m4-doc .m4-subh {
+    font-family: var(--font-disp) !important;
+    font-size: 17.5px !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+    margin: 20px 0 8px !important;
+  }
+
+  .m4-doc ul.m4-list,
+  .m4-doc ol.m4-list {
+    margin: 14px 0 0 !important;
+    padding: 0 0 0 22px !important;
+  }
+  .m4-doc ul.m4-list {
+    list-style: disc !important;
+  }
+  .m4-doc ol.m4-list {
+    list-style: decimal !important;
+  }
+  .m4-doc ul.m4-list li,
+  .m4-doc ol.m4-list li {
+    font-size: 15.5px !important;
+    line-height: 1.74 !important;
+    margin: 10px 0 !important;
+  }
+
+  .m4-doc .m4-callout {
+    margin-top: 18px !important;
+    padding: 18px 22px !important;
+    background: var(--tip-bg) !important;
+    box-shadow: inset 0 0 0 1.5px var(--tip-bd) !important;
+    border-radius: 20px !important;
+    font-size: 15px !important;
+    line-height: 1.72 !important;
+    color: #5c4626 !important;
+  }
+  .m4-doc .m4-callout b {
+    color: #5c3500 !important;
+  }
+  .m4-doc .m4-callout code {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border-color: var(--tip-bd) !important;
+    color: #5c3500 !important;
+  }
+
+  .m4-doc .m4-warn {
+    margin-top: 18px !important;
+    padding: 18px 22px !important;
+    background: #fff0f3 !important;
+    box-shadow: inset 0 0 0 1.5px #f8c6d1 !important;
+    border-radius: 20px !important;
+    font-size: 15px !important;
+    line-height: 1.72 !important;
+    color: #642736 !important;
+  }
+  .m4-doc .m4-warn b {
+    color: #8f1d37 !important;
+  }
+  .m4-doc .m4-warn code {
+    background: rgba(255, 255, 255, 0.8) !important;
+    border-color: #f3b2c1 !important;
+    color: #8f1d37 !important;
+  }
+
+  .m4-doc .m4-pre {
+    margin: 16px 0 0 !important;
+    padding: 16px 18px !important;
+    background: var(--surface-soft) !important;
+    border: 1.5px dashed rgba(124, 107, 191, 0.34) !important;
+    border-radius: 18px !important;
+    font-family: var(--font-mono) !important;
+    font-size: 12.5px !important;
+    line-height: 1.6 !important;
+    color: #2d2a3e !important;
+    overflow-x: auto !important;
+    white-space: pre !important;
+  }
+
+  .m4-doc .m4-tbl-wrap {
+    margin-top: 18px !important;
+    overflow-x: auto !important;
+    border: 1.5px solid var(--border) !important;
+    border-radius: 18px !important;
+  }
+  .m4-doc table.m4-tbl {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    background: #ffffff !important;
+    font-size: 14px !important;
+    line-height: 1.66 !important;
+  }
+  .m4-doc table.m4-tbl th {
+    background: var(--surface-soft) !important;
+    color: var(--ink-head) !important;
+    font-family: var(--font-disp) !important;
+    font-weight: 700 !important;
+    text-align: left !important;
+    padding: 13px 14px !important;
+    border-bottom: 1.5px solid var(--border-strong) !important;
+  }
+  .m4-doc table.m4-tbl td {
+    color: var(--ink) !important;
+    padding: 13px 14px !important;
+    border-bottom: 1px solid var(--border) !important;
+    vertical-align: top !important;
+  }
+  .m4-doc table.m4-tbl tbody tr:last-child td {
+    border-bottom: none !important;
+  }
+  .m4-doc table.m4-tbl td:first-child {
+    font-weight: 800 !important;
+    color: var(--ink-head) !important;
+  }
+
+  .m4-doc .m4-foot {
+    margin-top: 26px !important;
+    padding: 16px 22px !important;
+    background: var(--surface) !important;
+    border-radius: 999px !important;
+    box-shadow: 0 4px 14px rgba(90, 70, 140, 0.06) !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px 16px !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    color: var(--ink-muted) !important;
+  }
+
+  @media (max-width: 720px) {
+    .m4-doc {
+      padding: 20px 14px 36px !important;
+      border-radius: 18px !important;
+    }
+    .m4-doc .m4-head {
+      flex-direction: column !important;
+      text-align: center !important;
+      padding: 26px 20px !important;
+    }
+    .m4-doc .m4-sec {
+      padding: 24px 20px !important;
+      border-radius: 22px !important;
+    }
+    .m4-doc .m4-grid-3,
+    .m4-doc .m4-grid-2 {
+      grid-template-columns: 1fr !important;
+    }
+    .m4-doc .m4-foot {
+      border-radius: 20px !important;
+      justify-content: center !important;
+    }
+  }
+</style>
+
+<div class="m4-doc">
+  <div class="m4-wrap">
+    <div class="m4-head">
+      <div class="m4-head-art" aria-hidden="true">
+        <svg width="118" height="110" viewBox="0 0 118 110" fill="none">
+          <rect x="14" y="18" width="90" height="22" rx="10" fill="#FFFFFF" />
+          <circle cx="28" cy="29" r="5" fill="#FFB938" />
+          <rect x="40" y="25" width="48" height="8" rx="4" fill="#5B4BB7" />
+          <rect x="14" y="46" width="90" height="22" rx="10" fill="#EEE8FA" />
+          <circle cx="28" cy="57" r="5" fill="#52D17A" />
+          <rect x="40" y="53" width="38" height="8" rx="4" fill="#7C6BBF" />
+          <rect x="14" y="74" width="90" height="22" rx="10" fill="#FFE8B8" />
+          <circle cx="28" cy="85" r="5" fill="#E85A71" />
+          <rect x="40" y="81" width="52" height="8" rx="4" fill="#9C6500" />
+        </svg>
+      </div>
+      <div class="m4-head-body">
+        <span class="m4-kicker">Modul 4 &middot; Unit 4.1</span>
+        <h1>Arsitektur Variabel Praktis (3 Cakupan Inti) &amp; HUD Dinamis</h1>
+        <p class="m4-sub">
+          Panduan praktis sistem variabel GDevelop 5 bagi pendidik: menyimpan
+          skor kuis, sisa waktu, nyawa, dan status pemain, menampilkannya pada
+          layar <code>UILayer</code>, memahami batasan memori peramban, hingga
+          memantau data langsung lewat <i>Debugger</i>.
+        </p>
+      </div>
+    </div>
+
+    <div class="m4-lead">
+      Dalam pengembangan game dengan GDevelop 5, variabel bukanlah rumus
+      matematika rumit, melainkan &ldquo;kotak penyimpanan pintar&rdquo;
+      berlabel untuk mencatat data permainan yang terus berubah&mdash;seperti
+      skor kuis, sisa waktu, sisa nyawa, atau status pemain&mdash;persis seperti
+      papan skor di ruang kelas.
+    </div>
+
+    <section class="m4-sec">
+      <div class="m4-sec-h">
+        <span class="m4-num">01</span>
+        <h2>Tiga Tipe Data Utama Variabel</h2>
+      </div>
+      <p class="m4-p">
+        GDevelop 5 mendukung tiga tipe data mendasar yang paling sering
+        digunakan dalam pembuatan media pembelajaran interaktif:
+      </p>
+      <div class="m4-grid-3">
+        <div class="m4-card">
+          <span class="m4-card-k">Tipe 1 &middot; Angka</span>
+          <h3><i>Number</i></h3>
+          <p>
+            Menyimpan nilai numerik (positif, negatif, atau desimal), misalnya
+            skor <code>100</code> (<code>Score</code>), nyawa
+            <code>3</code> (<code>Life</code>), atau sisa detik <code>60</code>
+            (<code>SisaWaktu</code>). Dapat dikenai operasi matematika langsung
+            seperti penjumlahan atau pengurangan.
+          </p>
+        </div>
+        <div class="m4-card">
+          <span class="m4-card-k">Tipe 2 &middot; Teks</span>
+          <h3><i>Text / String</i></h3>
+          <p>
+            Menyimpan huruf, kata, atau kalimat. Nilai teks statis selalu diapit
+            tanda kutip ganda (<code>"..."</code>), misalnya
+            <code>"Selamat Datang!"</code>, nama pemain <code>"Budi"</code>,
+            atau label kategori <code>"Organik"</code> dan
+            <code>"Anorganik"</code>.
+          </p>
+        </div>
+        <div class="m4-card">
+          <span class="m4-card-k">Tipe 3 &middot; Sakelar</span>
+          <h3><i>Boolean</i> (Ya/Tidak)</h3>
+          <p>
+            Menyimpan salah satu dari dua kondisi:
+            <code>true</code> (benar/aktif) atau
+            <code>false</code> (salah/nonaktif). Ideal untuk logika biner,
+            seperti apakah tombol suara aktif, status <code>SedangMain</code>,
+            atau apakah soal sudah pernah dijawab (<code>SudahDijawab</code>).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="m4-sec">
+      <div class="m4-sec-h">
+        <span class="m4-num">02</span>
+        <h2>Tiga Lingkup (<i>Scope</i>) Variabel Inti</h2>
+      </div>
+      <p class="m4-p">
+        Agar tidak membingungkan, pendidik cukup menguasai
+        <b>3 lingkup variabel</b> berikut (<i>Local</i> dan
+        <i>Instance variable</i> tidak diwajibkan pada pelatihan ini):
+      </p>
+      <div class="m4-tbl-wrap">
+        <table class="m4-tbl">
+          <thead>
+            <tr>
+              <th>Lingkup (<i>Scope</i>)</th>
+              <th>Analogi Kelas</th>
+              <th>Masa Hidup Data</th>
+              <th>Lokasi Membuat di GDevelop 5</th>
+              <th>Contoh Penerapan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Scene Variable</b></td>
+              <td>Papan tulis di satu ruang kelas</td>
+              <td>
+                Hidup hanya di 1 halaman/level (<i>Scene</i>) aktif;
+                <b>otomatis direset/dihapus dari memori</b> saat pindah ke level
+                lain
+              </td>
+              <td>
+                <i>Scene Editor</i> &rarr; properti <i>Scene</i> / menu
+                <b>Scene variables</b>
+              </td>
+              <td>
+                <code>SkorLevel</code>, <code>Score</code> (0),
+                <code>Life</code> (3), <code>SisaWaktu</code> (60)
+              </td>
+            </tr>
+            <tr>
+              <td><b>Global Variable</b></td>
+              <td>Buku rapor lintas kelas</td>
+              <td>
+                Milik keseluruhan proyek game;
+                <b
+                  >tetap tersimpan dan dapat diakses lintas semua
+                  <i>Scene</i></b
+                >
+                selama sesi bermain berjalan
+              </td>
+              <td><i>Project Manager</i> &rarr; <b>Global variables</b></td>
+              <td>
+                <code>SkorAkhir</code> (0), <code>GlobalHighScore</code> (0)
+              </td>
+            </tr>
+            <tr>
+              <td><b>Object Variable</b></td>
+              <td>Stiker label pada objek tertentu</td>
+              <td>
+                Ditempelkan langsung pada masing-masing salinan
+                (<i>instance</i>) objek tertentu
+              </td>
+              <td>
+                <i>Objects Panel</i> &rarr; titik tiga (<code>...</code>) /
+                dobel-klik objek &rarr; <b>Edit object variables</b>
+              </td>
+              <td>
+                <code>Karakter.Nyawa</code>, <code>Karakter.Kategori</code>,
+                <code>ItemSampah.Jenis</code>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="m4-callout">
+        <b>Aturan Penamaan:</b> Gunakan huruf &amp; angka tanpa spasi atau tanda
+        baca aneh (gaya <i>CamelCase</i>), misalnya <code>SkorAkhir</code>,
+        <code>SkorLevel</code>, atau <code>SisaWaktu</code>&mdash;jangan
+        <code>Skor Siswa 1!</code> agar ekspresi teks tidak pernah galat.
+      </div>
+    </section>
+
+    <section class="m4-sec">
+      <div class="m4-sec-h">
+        <span class="m4-num">03</span>
+        <h2>Langkah Deklarasi &amp; Mengubah Nilai Variabel</h2>
+      </div>
+      <h3 class="m4-subh">
+        A. Cara Mendeklarasikan Variabel di Menu GDevelop 5
+      </h3>
+      <div class="m4-grid-3">
+        <div class="m4-card">
+          <span class="m4-card-k">Lintas Scene</span>
+          <h3>Global Variable</h3>
+          <ol class="m4-steps">
+            <li>Klik ikon <b>Project Manager</b> di pojok kiri atas.</li>
+            <li>
+              Pilih menu <b>Global variables</b> (di bagian
+              <i>Game settings</i>).
+            </li>
+            <li>
+              Klik <b>Add a variable</b>, beri nama (misal
+              <code>SkorAkhir</code>), pilih tipe data (<b>Number</b>,
+              <b>Text</b>, atau <b>Boolean</b>), isi nilai awal (misal
+              <code>0</code>), lalu klik <b>Apply</b>.
+            </li>
+          </ol>
+        </div>
+        <div class="m4-card">
+          <span class="m4-card-k">Satu Level</span>
+          <h3>Scene Variable</h3>
+          <ol class="m4-steps">
+            <li>Buka halaman kerja <i>Scene</i> yang diinginkan.</li>
+            <li>
+              Buka panel properti <i>Scene</i> atau klik menu
+              <b>Scene variables</b>.
+            </li>
+            <li>
+              Klik <b>Add a variable</b>, beri nama (misal
+              <code>SkorLevel</code> atau <code>Score</code>), tentukan tipe
+              datanya, isi nilai awal, lalu simpan.
+            </li>
+          </ol>
+        </div>
+        <div class="m4-card">
+          <span class="m4-card-k">Per Objek</span>
+          <h3>Object Variable</h3>
+          <ol class="m4-steps">
+            <li>
+              Pada panel <b>Objects</b>, klik tanda titik tiga
+              (<code>...</code>) pada objek yang diinginkan (atau klik dua
+              kali).
+            </li>
+            <li>
+              Pilih menu <b>Edit object variables</b> (atau tab
+              <b>Variables</b>).
+            </li>
+            <li>
+              Tambahkan variabel baru, tentukan tipe data serta nilai awalnya,
+              lalu klik <b>Apply</b>.
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <h3 class="m4-subh">
+        B. Cara Mengubah Nilai Variabel di Lembar Logika (<i>Event Sheet</i>)
+      </h3>
+      <ol class="m4-list">
+        <li>
+          Pada <b>Event Sheet</b>, buat <i>Event</i> baru dan tentukan
+          kondisinya (misalnya: <i>Saat karakter bersentuhan dengan koin</i>,
+          atau saat <code>ItemSampah</code> menyentuh tong yang benar).
+        </li>
+        <li>Klik <b>Add action</b> pada sisi kanan blok kejadian tersebut.</li>
+        <li>
+          Untuk <i>Global</i> atau <i>Scene Variable</i>, pilih aksi
+          <b>Change variable value</b>. Untuk <i>Object Variable</i>, pilih aksi
+          <b>Change variable value of an object</b>.
+        </li>
+        <li>
+          Pilih nama variabel yang sudah dibuat, lalu pilih operator modifikasi
+          yang sesuai: <b><code>+</code> (Add)</b> untuk menambah,
+          <b><code>&minus;</code> (Subtract)</b> untuk mengurangi, atau
+          <b><code>=</code> (Set to)</b> untuk menyetel/menyalin nilai.
+        </li>
+        <li>
+          Masukkan nilai pengubahnya (misalnya <code>10</code>), lalu klik
+          <b>OK</b>.
+        </li>
+      </ol>
+    </section>
+
+    <section class="m4-sec">
+      <div class="m4-sec-h">
+        <span class="m4-num">04</span>
+        <h2>
+          Sintaks Ekspresi Menampilkan Variabel ke Text HUD (Baru vs. Lama)
+        </h2>
+      </div>
+      <p class="m4-p">
+        Untuk menampilkan nilai variabel ke objek teks HUD (<i
+          >Heads-Up Display</i
+        >) pada lapisan <code>UILayer</code>, gunakan aksi
+        <b>Modify the text</b> (<i>Change the text</i>) pada objek teks
+        tersebut.
+      </p>
+      <div class="m4-grid-2">
+        <div class="m4-card">
+          <span class="m4-card-k">GDevelop 5 Modern (Direkomendasikan)</span>
+          <h3>Sintaks Terbaru (Ringkas)</h3>
+          <p>
+            Nama variabel langsung diketik dan digabungkan memakai tanda tambah
+            (<code>+</code>) tanpa pembungkus fungsi yang rumit:
+          </p>
+          <ul class="m4-steps">
+            <li>
+              <b>Scene / Global Variable:</b> <code>"Skor: " + Skor</code> atau
+              <code>"Skor: " + Score</code>
+            </li>
+            <li>
+              <b>Object Variable (notasi titik):</b>
+              <code>"Kategori: " + Karakter.Kategori</code> atau
+              <code>"Jenis: " + ItemSampah.Jenis</code>
+            </li>
+          </ul>
+        </div>
+        <div class="m4-card">
+          <span class="m4-card-k">Tutorial Lawas (Untuk Referensi)</span>
+          <h3>Perbedaan dengan Sintaks Lama</h3>
+          <p>
+            Pada versi lama GDevelop, pengguna wajib menghafal rumus pembungkus
+            seperti <code>ToString(Variable(Skor))</code> (<i>Scene</i>),
+            <code>ToString(GlobalVariable(Skor))</code> (<i>Global</i>), atau
+            <code>VariableString(NamaVariabel)</code> khusus teks.
+          </p>
+          <p style="margin-top: 8px !important">
+            Di sistem terbaru, GDevelop otomatis mengenali variabel terdaftar,
+            mendukung notasi titik (<code>Objek.Variabel</code>), dan menyatukan
+            angka ke teks secara langsung.
+          </p>
+        </div>
+      </div>
+      <pre class="m4-pre">
+// Memperbarui tampilan HUD di UILayer (event tanpa kondisi / setiap skor berubah)
+CONDITIONS (JIKA)        | ACTIONS (MAKA)
+-------------------------+----------------------------------------------------
+(Tanpa kondisi)          | Modify the text of TextScore : "Skor: " + Score
+                         | Modify the text of TextLife  : "Nyawa: " + Life
+                         | Modify the text of TextWaktu : "Waktu: " + SisaWaktu</pre
+      >
+    </section>
+
+    <section class="m4-sec">
+      <div class="m4-sec-h">
+        <span class="m4-num">05</span>
+        <h2>Batasan <i>Global Variable</i> saat Browser Di-Refresh</h2>
+      </div>
+      <p class="m4-p">
+        Pendidik perlu memahami cara kerja memori game berbasis web agar tidak
+        kaget saat siswa menutup atau memuat ulang halaman peramban:
+      </p>
+      <div class="m4-warn">
+        <b
+          >Penting &mdash; Bersifat Sementara di RAM (<i>Runtime Memory</i>):</b
+        >
+        <i>Global Variable</i> memang aman ketika permainan berpindah dari
+        <i>Scene 1</i> ke <i>Scene 2</i> (misalnya dari
+        <code>GameplayScene</code> ke <code>GameOverScene</code>). Namun, jika
+        siswa menekan tombol <b>Refresh / Reload (F5)</b> atau menutup peramban,
+        seluruh status memori game akan
+        <b>terhapus dan direset kembali ke nilai awal (<i>Initial Value</i>)</b
+        >.
+      </div>
+      <div class="m4-callout">
+        <b>Solusinya:</b> Apabila Anda ingin progres belajar atau nilai
+        tertinggi (<i>high score</i>) tetap tersimpan permanen meskipun peramban
+        di-refresh atau komputer dimatikan, simpan data variabel tersebut ke
+        media penyimpanan lokal perangkat menggunakan fitur <b>Storage</b> di
+        GDevelop.
+      </div>
+    </section>
+
+    <section class="m4-sec">
+      <div class="m4-sec-h">
+        <span class="m4-num">06</span>
+        <h2>Cara Memantau &amp; Menguji Variabel via <i>Debugger</i></h2>
+      </div>
+      <p class="m4-p">
+        Jika logika game tidak berjalan sesuai rencana (misalnya skor tidak
+        bertambah saat jawaban benar), Anda tidak perlu menebak-nebak nilainya:
+      </p>
+      <ol class="m4-list">
+        <li>
+          Di bilah menu atas GDevelop, klik tanda panah kecil di sebelah tombol
+          <b>Preview</b> (ikon <i>Play</i>), lalu pilih
+          <b>Preview with Debugger</b> (atau buka menu <b>Debugger</b>).
+        </li>
+        <li>
+          Jendela <i>Debugger</i> akan terbuka berdampingan dengan game yang
+          sedang berjalan.
+        </li>
+        <li>
+          Klik tombol <b>Refresh</b> atau jeda (<b>Pause</b>) pada
+          <i>Debugger</i> untuk mengambil data terkini.
+        </li>
+        <li>
+          Buka tab atau bagian pada panel <i>Inspector</i>:
+          <ul class="m4-list" style="margin-top: 6px !important">
+            <li>
+              <b>Global variables:</b> melihat seluruh daftar dan nilai variabel
+              global secara <i>real-time</i>.
+            </li>
+            <li>
+              <b>Scene variables:</b> memantau variabel khusus pada
+              halaman/level yang sedang aktif.
+            </li>
+            <li>
+              <b>Instances / Objects:</b> klik objek tertentu untuk melihat
+              kondisi nilai dari <i>Object Variable</i>-nya secara langsung.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <b>Uji Skenario Instan:</b> Guru bahkan dapat
+          <b>menyunting langsung</b> angka atau teks variabel di dalam
+          <i>Debugger</i> saat game berjalan (misalnya mengubah
+          <code>Life</code> menjadi <code>1</code> untuk menguji layar
+          <i>Game Over</i>) tanpa perlu mengubah <i>Event Sheet</i>.
+        </li>
+      </ol>
+    </section>
+
+    <section class="m4-sec">
+      <div class="m4-sec-h">
+        <span class="m4-num">07</span>
+        <h2>3 Kesalahan Pemula yang Sering Terjadi</h2>
+      </div>
+      <ol class="m4-list">
+        <li>
+          <b>Lupa Tanda Petik pada Teks Judul:</b> menulis
+          <code>Skor: + Score</code> tanpa tanda petik akan ditolak GDevelop.
+          Tulis selalu <code>"Skor: " + Score</code> (perhatikan spasi di
+          belakang titik dua).
+        </li>
+        <li>
+          <b>Salah Pilih Lingkup untuk Skor Akhir:</b> menyimpan skor hanya di
+          <i>Scene Variable</i> lalu langsung pindah ke
+          <code>GameOverScene</code> membuat skor tidak terbaca di layar hasil.
+          Salin dulu ke <i>Global Variable</i> <code>SkorAkhir</code> sebelum
+          pindah adegan.
+        </li>
+        <li>
+          <b>Ejaan Nama Variabel Beda Huruf Besar/Kecil:</b>
+          <code>Score</code> dan <code>score</code> dianggap dua kotak berbeda
+          oleh komputer.
+        </li>
+      </ol>
+    </section>
+
+    <div class="m4-foot">
+      <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+      <span>Modul 4 &middot; Unit 4.1: Variabel &amp; HUD</span>
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .m4-doc ============ -->

@@ -1,0 +1,524 @@
+<!-- ============================================================= -->
+<!-- MATERI UNIT 3.2: ALUR LOGIKA BERTINGKAT & PERULANGAN          -->
+<!-- Versi 4 Unit Ramah Pemula (Non-IT) - Modul 3.                 -->
+<!-- Tempel MULAI dari <style> hingga akhir <div class="m3-doc">   -->
+<!-- ke editor Raw HTML Open edX Studio.                           -->
+<!-- Tema Minimalis & Lucu (TinyHandsPlay), font px !important,    -->
+<!-- murni ASCII + entitas HTML, tanpa script.                     -->
+<!-- ============================================================= -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  .m3-doc{
+    --bg-a:#E5DCFF;
+    --bg-b:#D2EDF4;
+    --bg-c:#FFE4D4;
+    --bg-d:#D4F3E2;
+    --surface:rgba(255,255,255,0.95);
+    --surface-soft:#F6F2FD;
+    --ink:#3D3D3D;
+    --ink-head:#4B3F9E;
+    --ink-soft:#4B485A;
+    --ink-muted:#716A84;
+    --accent:#7C6BBF;
+    --accent-dark:#5A4FA3;
+    --accent-soft:#EEE8FA;
+    --hero-1:#6E5BC2;
+    --hero-2:#53429E;
+    --tip-bg:#FFF6E5;
+    --tip-bd:#FFE2AE;
+    --border:#E9E3F8;
+    --border-strong:#D8CEF0;
+    --font-disp:'Fredoka','Nunito','Segoe UI',system-ui,sans-serif;
+    --font-body:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Consolas,monospace;
+    background:linear-gradient(135deg,var(--bg-a) 0%,var(--bg-b) 35%,var(--bg-c) 70%,var(--bg-d) 100%) !important;
+    color:var(--ink) !important;
+    font-family:var(--font-body) !important;
+    font-size:16px !important;
+    line-height:1.74 !important;
+    font-weight:600 !important;
+    font-style:normal !important;
+    text-transform:none !important;
+    text-align:left !important;
+    letter-spacing:normal !important;
+    padding:34px 20px 52px !important;
+    margin:0 auto !important;
+    border-radius:24px !important;
+    box-sizing:border-box !important;
+    -webkit-font-smoothing:antialiased;
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+  }
+  .m3-doc *{ box-sizing:border-box !important; }
+  .m3-doc .m3-wrap{ max-width:780px !important; margin:0 auto !important; }
+  .m3-doc p,.m3-doc h1,.m3-doc h2,.m3-doc h3,.m3-doc h4{ margin:0 !important; padding:0 !important; font-style:normal !important; text-transform:none !important; }
+  .m3-doc b,.m3-doc strong{ font-weight:800 !important; color:#2D2D2D !important; font-size:inherit !important; }
+  .m3-doc i,.m3-doc em{ font-style:italic !important; font-weight:inherit !important; font-size:inherit !important; }
+  .m3-doc code{ font-family:var(--font-mono) !important; font-size:13px !important; background:var(--accent-soft) !important; border:1px solid var(--border-strong) !important; border-radius:7px !important; padding:1px 6px !important; color:var(--ink-head) !important; font-weight:700 !important; }
+
+  .m3-doc .m3-head{
+    display:flex !important;
+    align-items:center !important;
+    gap:26px !important;
+    background:linear-gradient(135deg,var(--hero-1),var(--hero-2)) !important;
+    color:#FFFFFF !important;
+    border:none !important;
+    border-radius:28px !important;
+    padding:30px 34px !important;
+    box-shadow:0 10px 28px rgba(83,66,158,0.24) !important;
+  }
+  .m3-doc .m3-head-art{ flex:none !important; width:128px !important; display:flex !important; align-items:center !important; justify-content:center !important; }
+  .m3-doc .m3-head-body{ flex:1 !important; min-width:0 !important; }
+  .m3-doc .m3-kicker{
+    display:inline-block !important;
+    background:rgba(255,255,255,0.94) !important;
+    color:var(--hero-2) !important;
+    font-family:var(--font-body) !important;
+    font-size:13px !important;
+    font-weight:900 !important;
+    padding:4px 14px !important;
+    border-radius:999px !important;
+    margin-bottom:12px !important;
+  }
+  .m3-doc .m3-head h1{ font-family:var(--font-disp) !important; font-size:30px !important; line-height:1.18 !important; font-weight:700 !important; color:#FFFFFF !important; text-shadow:0 1px 2px rgba(0,0,0,0.12) !important; }
+  .m3-doc .m3-sub{ font-family:var(--font-body) !important; font-size:15.5px !important; line-height:1.62 !important; font-weight:700 !important; color:rgba(255,255,255,0.94) !important; margin-top:10px !important; }
+  .m3-doc .m3-head b{ color:#FFE8B8 !important; }
+  .m3-doc .m3-head code{ background:rgba(255,255,255,0.2) !important; border-color:rgba(255,255,255,0.42) !important; color:#FFFFFF !important; }
+
+  .m3-doc .m3-lead{
+    margin-top:20px !important;
+    padding:20px 26px !important;
+    background:var(--surface) !important;
+    border:none !important;
+    border-radius:22px !important;
+    box-shadow:0 6px 20px rgba(90,70,140,0.07) !important;
+    font-size:15.5px !important;
+    line-height:1.75 !important;
+    color:var(--ink) !important;
+  }
+
+  .m3-doc .m3-sec{
+    margin-top:24px !important;
+    background:var(--surface) !important;
+    border:none !important;
+    border-radius:28px !important;
+    padding:30px 32px !important;
+    box-shadow:0 6px 24px rgba(90,70,140,0.08) !important;
+  }
+  .m3-doc .m3-sec-h{
+    display:flex !important;
+    align-items:center !important;
+    gap:12px !important;
+    padding-bottom:14px !important;
+    border-bottom:1.5px dashed rgba(90,70,140,0.18) !important;
+    margin-bottom:20px !important;
+  }
+  .m3-doc .m3-num{
+    font-family:var(--font-body) !important;
+    font-size:12.5px !important;
+    font-weight:900 !important;
+    color:var(--accent-dark) !important;
+    background:var(--accent-soft) !important;
+    padding:4px 12px !important;
+    border-radius:999px !important;
+    flex:none !important;
+  }
+  .m3-doc .m3-sec-h h2{ font-family:var(--font-disp) !important; font-size:22px !important; line-height:1.28 !important; font-weight:700 !important; color:var(--ink-head) !important; }
+  .m3-doc .m3-p{ font-size:16px !important; line-height:1.75 !important; color:var(--ink) !important; }
+  .m3-doc .m3-p + .m3-p{ margin-top:16px !important; }
+
+  .m3-doc .m3-subblock{ margin-top:24px !important; padding-top:22px !important; border-top:1.5px dashed rgba(90,70,140,0.15) !important; }
+  .m3-doc .m3-subblock:first-of-type{ margin-top:20px !important; padding-top:0 !important; border-top:none !important; }
+  .m3-doc .m3-subblock h3{ font-family:var(--font-disp) !important; font-size:18.5px !important; line-height:1.35 !important; font-weight:700 !important; color:var(--ink-head) !important; margin-bottom:10px !important; }
+
+  .m3-doc ul.m3-list,.m3-doc ol.m3-list{ margin:14px 0 0 !important; padding:0 0 0 22px !important; }
+  .m3-doc ul.m3-list{ list-style:disc !important; }
+  .m3-doc ol.m3-list{ list-style:decimal !important; }
+  .m3-doc ul.m3-list li,.m3-doc ol.m3-list li{ font-size:15.5px !important; line-height:1.74 !important; color:var(--ink) !important; margin:12px 0 !important; padding-left:4px !important; list-style:inherit !important; }
+
+  .m3-doc .m3-grid-2{ display:grid !important; grid-template-columns:1fr 1fr !important; gap:14px !important; margin-top:18px !important; }
+  .m3-doc .m3-card{ background:var(--surface-soft) !important; border:none !important; border-radius:20px !important; padding:18px 20px !important; }
+  .m3-doc .m3-card-k{ display:inline-block !important; font-family:var(--font-body) !important; font-size:11.5px !important; font-weight:900 !important; color:var(--accent-dark) !important; background:var(--accent-soft) !important; padding:3px 10px !important; border-radius:999px !important; margin-bottom:8px !important; }
+  .m3-doc .m3-card-title{ font-family:var(--font-disp) !important; font-size:16.5px !important; font-weight:700 !important; color:var(--ink-head) !important; margin-bottom:6px !important; display:block !important; }
+  .m3-doc .m3-card p{ font-size:14.5px !important; line-height:1.66 !important; color:var(--ink-soft) !important; }
+
+  .m3-doc .m3-fig{
+    margin:18px 0 0 !important;
+    padding:12px !important;
+    background:var(--surface-soft) !important;
+    border:1.5px solid var(--border-strong) !important;
+    border-radius:20px !important;
+  }
+  .m3-doc .m3-fig img{
+    display:block !important;
+    width:100% !important;
+    height:auto !important;
+    border-radius:12px !important;
+    border:1px solid var(--border) !important;
+    background:#FFFFFF !important;
+  }
+  .m3-doc .m3-fig.m3-fig-sm img{
+    width:auto !important;
+    max-width:260px !important;
+    margin:0 auto !important;
+  }
+  .m3-doc .m3-figcap{
+    margin-top:10px !important;
+    font-size:13px !important;
+    line-height:1.58 !important;
+    color:var(--ink-muted) !important;
+    text-align:center !important;
+  }
+
+  .m3-doc .m3-callout{
+    margin-top:20px !important;
+    padding:18px 22px !important;
+    background:var(--tip-bg) !important;
+    border:none !important;
+    box-shadow:inset 0 0 0 1.5px var(--tip-bd) !important;
+    border-radius:20px !important;
+    font-size:15px !important;
+    line-height:1.72 !important;
+    color:#5C4626 !important;
+  }
+  .m3-doc .m3-callout b{ color:#5C3500 !important; }
+  .m3-doc .m3-callout code{ background:rgba(255,255,255,0.75) !important; border-color:var(--tip-bd) !important; color:#5C3500 !important; }
+  .m3-doc .m3-pre{
+    margin:16px 0 0 !important;
+    padding:16px 18px !important;
+    background:var(--surface-soft) !important;
+    border:1.5px dashed rgba(124,107,191,0.34) !important;
+    border-radius:18px !important;
+    font-family:var(--font-mono) !important;
+    font-size:12.5px !important;
+    line-height:1.6 !important;
+    color:#2D2A3E !important;
+    overflow-x:auto !important;
+    white-space:pre !important;
+  }
+
+  .m3-doc .m3-tbl-wrap{ margin-top:18px !important; overflow-x:auto !important; border:1.5px solid var(--border) !important; border-radius:18px !important; }
+  .m3-doc table.m3-tbl{ width:100% !important; border-collapse:collapse !important; background:#FFFFFF !important; font-size:14px !important; line-height:1.66 !important; }
+  .m3-doc table.m3-tbl th{ background:var(--surface-soft) !important; color:var(--ink-head) !important; font-family:var(--font-disp) !important; font-weight:700 !important; text-align:left !important; padding:13px 14px !important; border-bottom:1.5px solid var(--border-strong) !important; vertical-align:top !important; }
+  .m3-doc table.m3-tbl td{ color:var(--ink) !important; padding:13px 14px !important; border-bottom:1px solid var(--border) !important; vertical-align:top !important; }
+  .m3-doc table.m3-tbl tbody tr:last-child td{ border-bottom:none !important; }
+  .m3-doc table.m3-tbl td:first-child{ font-weight:800 !important; color:var(--ink-head) !important; }
+
+  .m3-doc .m3-meta-note{
+    margin-top:22px !important;
+    padding:16px 20px !important;
+    background:var(--surface-soft) !important;
+    border:1.5px dashed rgba(124,107,191,0.28) !important;
+    border-radius:18px !important;
+    font-size:14px !important;
+    line-height:1.68 !important;
+    color:var(--ink-muted) !important;
+  }
+  .m3-doc .m3-foot{
+    margin-top:26px !important;
+    padding:16px 22px !important;
+    background:var(--surface) !important;
+    border-top:none !important;
+    border-radius:999px !important;
+    box-shadow:0 4px 14px rgba(90,70,140,0.06) !important;
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:8px 16px !important;
+    font-size:13px !important;
+    font-weight:800 !important;
+    color:var(--ink-muted) !important;
+  }
+
+  @media (max-width:720px){
+    .m3-doc{ padding:20px 14px 36px !important; border-radius:18px !important; }
+    .m3-doc .m3-head{ flex-direction:column !important; text-align:center !important; padding:26px 20px !important; gap:16px !important; }
+    .m3-doc .m3-sec{ padding:24px 20px !important; border-radius:22px !important; }
+    .m3-doc .m3-head h1{ font-size:25px !important; }
+    .m3-doc .m3-grid-2{ grid-template-columns:1fr !important; }
+    .m3-doc .m3-foot{ border-radius:20px !important; justify-content:center !important; text-align:center !important; }
+  }
+  @media print{
+    .m3-doc{ background:#FFFFFF !important; padding:0 !important; }
+    .m3-doc .m3-head,.m3-doc .m3-sec,.m3-doc .m3-card,.m3-doc .m3-fig{ break-inside:avoid; }
+  }
+</style>
+
+<div class="m3-doc">
+  <div class="m3-wrap">
+    <!-- HEADER -->
+    <div class="m3-head">
+      <div class="m3-head-art" aria-hidden="true">
+        <svg width="122" height="114" viewBox="0 0 122 114" fill="none">
+          <circle cx="18" cy="20" r="4.5" fill="#FFE07D"/>
+          <circle cx="104" cy="22" r="4" fill="#9EE6FF"/>
+          <rect x="33" y="16" width="56" height="28" rx="12" fill="#FFFDF7"/>
+          <circle cx="53" cy="28" r="2.2" fill="#4B3F9E"/>
+          <circle cx="69" cy="28" r="2.2" fill="#4B3F9E"/>
+          <path d="M56 34C58.5 36.5 63.5 36.5 66 34" stroke="#4B3F9E" stroke-width="2" stroke-linecap="round"/>
+          <path d="M61 44V56M34 56H88M34 56V66M88 56V66" stroke="#FFE07D" stroke-width="3.2" stroke-linecap="round"/>
+          <rect x="14" y="66" width="40" height="30" rx="12" fill="#88ECA6"/>
+          <path d="M27 81L32 86L42 75" stroke="#1D5C34" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="68" y="66" width="40" height="30" rx="12" fill="#FFD152"/>
+          <path d="M82 81C82 77 85 74 89 74C93 74 96 77 96 81C96 85 93 88 89 88" stroke="#5C3500" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M89 85L86 88L89 91" stroke="#5C3500" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="m3-head-body">
+        <span class="m3-kicker">Modul 3 &middot; Unit 3.2</span>
+        <h1>Alur Logika Bertingkat &amp; Perulangan</h1>
+        <p class="m3-sub">
+          Menyusun penilaian bercabang (benar vs. koreksi <i>graceful
+          failure</i>) menggunakan <i>Sub-events</i>, pola <i>IF&ndash;ELSE</i>
+          dengan kondisi terbalik, serta perulangan praktis
+          <code>For each object</code> dan <code>Repeat</code>.
+        </p>
+      </div>
+    </div>
+
+    <div class="m3-lead">
+      Di ruang kelas, penilaian jarang hanya satu langkah. Biasanya kita
+      mengecek syarat utama dulu&mdash;lalu memeriksa cabang jawaban benar atau
+      memberi bimbingan jika keliru. Pola rubrik berjenjang itulah yang kita
+      bangun di unit ini.
+    </div>
+
+    <!-- 01. EVENT TANPA KONDISI & SUB-EVENTS -->
+    <section class="m3-sec">
+      <div class="m3-sec-h">
+        <span class="m3-num">01</span>
+        <h2>Event Tanpa Kondisi &amp; Cabang Bertingkat (<i>Sub-Events</i>)</h2>
+      </div>
+
+      <div class="m3-subblock">
+        <h3>1.1 Event Tanpa Kondisi (<i>Unconditioned Events</i>)</h3>
+        <p class="m3-p">
+          Bila kolom kiri dibiarkan kosong, aksinya berjalan terus-menerus 60
+          kali per detik. <b>Cocok</b> untuk gerak jatuh konstan atau kamera
+          mengikuti karakter, tetapi <b>jangan dipakai</b> untuk memutar suara
+          atau membuat objek baru karena akan terjadi puluhan kali per detik.
+        </p>
+      </div>
+
+      <div class="m3-subblock">
+        <h3>1.2 Cara Kerja <i>Sub-Events</i> (Analogi Rubrik Berjenjang)</h3>
+        <p class="m3-p">
+          <b><i>Sub-Event</i></b> adalah baris aturan yang diletakkan menjorok
+          di bawah aturan induk (klik aturan induk &rarr; tekan
+          <code>Shift + D</code> atau klik kanan &rarr; <i>Add sub-event</i>).
+          Cabang di bawahnya <b>hanya diperiksa jika syarat induknya benar</b>,
+          dan otomatis mewarisi objek yang sudah tersaring oleh induknya.
+        </p>
+        <pre class="m3-pre">         [ ATURAN INDUK: Apakah sampah menyentuh Tong Hijau? ]
+                                   |
+                   +---------------+---------------+
+                   v                               v
+               YA (Benar)                     TIDAK (Salah)
+                   |                               |
+                   v                               v
+     Cek Sub-Event 1 (Organik)             Lewati semua cabang!
+     Cek Sub-Event 2 (Anorganik)           (Rapi &amp; ringan di HP)</pre>
+      </div>
+    </section>
+
+    <!-- 02. POLA JIKA BENAR / JIKA SALAH -->
+    <section class="m3-sec">
+      <div class="m3-sec-h">
+        <span class="m3-num">02</span>
+        <h2>Pola <i>IF&ndash;ELSE</i> dengan Kondisi Terbalik (<i>Invert</i>)</h2>
+      </div>
+
+      <p class="m3-p">
+        GDevelop tidak memakai tombol khusus bernama <code>ELSE</code>. Untuk
+        membuat aturan <b>&ldquo;Jika benar lakukan A, jika tidak lakukan
+        B&rdquo;</b>, cukup buat dua <i>sub-event</i> berpasangan: yang pertama
+        kondisi normal, dan yang kedua aktifkan sakelar <b>Invert condition</b>
+        (ditandai ikon panah merah di samping kondisi).
+      </p>
+
+      <figure class="m3-fig">
+        <img src="https://wiki.gdevelop.io/gdevelop5/all-features/playerisonfloorevents.png" alt="Pola kondisi normal berpasangan dengan kondisi terbalik (Invert condition) di GDevelop 5" loading="lazy" />
+        <figcaption class="m3-figcap">
+          <b>Gambar 3.5.</b> Pasangan kondisi normal dan kondisi terbalik
+          (<i>Inverted condition</i> bertanda merah) membentuk pola
+          <i>IF&ndash;ELSE</i> yang tegas. Sumber: Dokumentasi Resmi GDevelop 5.
+        </figcaption>
+      </figure>
+
+      <div class="m3-callout">
+        <b>Aturan Emas Letak <code>Trigger once while true</code>:</b> Saat
+        memakai <i>sub-event</i>, letakkan <code>Trigger once while true</code>
+        di <b>cabang paling bawah</b> (tempat suara atau pesan koreksi berada),
+        bukan di induk teratas, agar setiap cabang tetap terbaca dengan benar.
+      </div>
+    </section>
+
+    <!-- 03. PERULANGAN PRAKTIS -->
+    <section class="m3-sec">
+      <div class="m3-sec-h">
+        <span class="m3-num">03</span>
+        <h2>Dua Perulangan Praktis untuk Pemula</h2>
+      </div>
+
+      <p class="m3-p">
+        Melalui tombol <b><code>+</code></b> di bilah atas <i>Event Sheet</i>
+        (atau pintasan <code>Shift + W</code>), Anda dapat memilih blok
+        perulangan khusus. Untuk pemula, cukup fokus pada dua blok yang paling
+        berguna berikut:
+      </p>
+
+      <div class="m3-grid-2">
+        <div class="m3-card">
+          <span class="m3-card-k">Wajib Dikenal &middot; Per Objek</span>
+          <span class="m3-card-title"><code>For each object</code></span>
+          <p>
+            Memeriksa setiap salinan objek <b>satu per satu</b>. Sangat berguna
+            saat dua kartu soal atau dua sampah menyentuh target di detik yang
+            sama, agar efek kilau muncul tepat di posisi masing-masing objek.
+          </p>
+        </div>
+        <div class="m3-card">
+          <span class="m3-card-k">Praktis &middot; Jumlah Pasti</span>
+          <span class="m3-card-title"><code>Repeat</code> (<i>N</i> kali)</span>
+          <p>
+            Mengulang aksi tepat sejumlah angka yang Anda tentukan (misalnya
+            dipasang di <code>At the beginning of the scene</code> untuk
+            memunculkan 4 kartu pilihan jawaban sekaligus).
+          </p>
+        </div>
+      </div>
+
+      <figure class="m3-fig m3-fig-sm">
+        <img src="https://wiki.gdevelop.io/gdevelop5/events/add-special-events.png" alt="Menu Choose and add an event di GDevelop 5 berisi For each object, Repeat, Group, dan Comment" loading="lazy" />
+        <figcaption class="m3-figcap">
+          <b>Gambar 3.6.</b> Menu <b>Choose and add an event</b>
+          (<code>Shift + W</code>) untuk menambah <i>Group</i>, <i>Comment</i>,
+          <code>For each object</code>, dan <code>Repeat</code>.
+        </figcaption>
+      </figure>
+
+      <div class="m3-callout">
+        <b>Catatan Pengayaan (Opsional &mdash; Blok <code>While</code>):</b> Di
+        menu tersebut juga ada blok <code>While</code> yang mengulang terus
+        selama syaratnya masih benar. Jika syaratnya lupa dimatikan, game bisa
+        macet total (<i>freeze</i>). Untuk kebutuhan guru pemula, cukup gunakan
+        <code>For each object</code> dan <code>Repeat</code>.
+      </div>
+    </section>
+
+    <!-- 04. CONTOH POHON KEPUTUSAN -->
+    <section class="m3-sec">
+      <div class="m3-sec-h">
+        <span class="m3-num">04</span>
+        <h2>Contoh Pohon Keputusan: <i>EcoSort</i> &amp; IPA/Biologi</h2>
+      </div>
+
+      <div class="m3-subblock">
+        <h3>4.1 <i>EcoSort</i>: Evaluasi Benar vs. Koreksi <i>Graceful Failure</i></h3>
+        <p class="m3-p">
+          Contoh ini memakai dua sampah praktikum Modul 3: <code>Apel</code>
+          (organik) dan <code>BotolPlastik</code> (anorganik).
+        </p>
+        <pre class="m3-pre">[INDUK] Collision between ItemSampah and TongOrganik
+  +-- [SUB-EVENT 1 - BENAR]
+  |   Animation (by name) of ItemSampah = "Apel" + Trigger once while true
+  |   -&gt; Create EfekBenar at ItemSampah.X(), ItemSampah.Y()
+  |   -&gt; Delete ItemSampah
+  +-- [SUB-EVENT 2 - KOREKSI / GRACEFUL FAILURE]
+      [INV] Animation (by name) of ItemSampah = "Apel" + Trigger once while true
+      -&gt; Ubah tulisan TextPetunjuk:
+         "Itu sampah anorganik. Coba Tong Biru!"
+      -&gt; Y position of ItemSampah = 120 (kembali ke atas, coba lagi)</pre>
+        <div class="m3-callout">
+          <b>Perhatikan batasnya:</b> cabang <i>Invert</i> berarti &ldquo;semua
+          yang <b>bukan</b> Apel&rdquo;. Ini tepat selama sampahnya hanya Apel
+          dan Botol. Jika nanti ada <code>Daun</code> (juga organik), daun
+          akan ikut dianggap salah. Karena itu, pada Modul 4 setiap sampah
+          diberi penanda jenis (<code>Organik</code>/<code>Anorganik</code>)
+          dan aturan memeriksa penanda itu, bukan nama sampah.
+        </div>
+      </div>
+
+      <div class="m3-subblock">
+        <h3>4.2 Lintas Mapel (IPA/Biologi): <i>JaringMakanan</i></h3>
+        <pre class="m3-pre">[INDUK] Collision between ItemPakan and HewanUji
+  +-- [SUB-EVENT 1] Animation of HewanUji is "Sapi"
+        +-- Animation of ItemPakan is "Rumput"
+        |   -&gt; TxtUmpanBalik = "Tepat! Sapi adalah Herbivora."
+        +-- [INV] Animation of ItemPakan is "Rumput"
+            -&gt; TxtUmpanBalik = "Belum tepat! Sapi memakan tumbuhan."</pre>
+      </div>
+    </section>
+
+    <!-- 05. TROUBLESHOOTING & RINGKASAN -->
+    <section class="m3-sec">
+      <div class="m3-sec-h">
+        <span class="m3-num">05</span>
+        <h2>4 <i>Troubleshooting</i> Alur &amp; Tabel Ringkasan</h2>
+      </div>
+
+      <ol class="m3-list">
+        <li><b><i>Sub-event</i> tidak pernah jalan:</b> Cek apakah syarat di baris induknya sudah pernah terpenuhi.</li>
+        <li><b>Suara berbunyi berkali-kali di cabang anak:</b> Tambahkan <code>Trigger once while true</code> pada <i>sub-event</i> terbawah.</li>
+        <li><b>Objek yang tidak disentuh ikut terhapus saat pakai <i>Invert</i>:</b> Saring dulu objek yang sedang disentuh/bertabrakan di aturan induk, baru pasang <i>Invert</i> di <i>sub-event</i>.</li>
+        <li><b>Pesan Benar dan Salah muncul bersamaan:</b> Pastikan dua cabang memakai syarat yang saling berlawanan secara tegas (misal normal vs. <i>Invert</i>).</li>
+      </ol>
+
+      <div class="m3-tbl-wrap">
+        <table class="m3-tbl">
+          <thead>
+            <tr>
+              <th>Struktur Alur</th>
+              <th>Cara Akses</th>
+              <th>Kegunaan Utama</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Unconditioned Event</b></td>
+              <td>Kolom kiri kosong</td>
+              <td>Instruksi terus-menerus (gerak jatuh, kamera).</td>
+            </tr>
+            <tr>
+              <td><b>Sub-Event</b></td>
+              <td><code>Shift + D</code></td>
+              <td>Evaluasi bertingkat &amp; cabang penilaian rapi.</td>
+            </tr>
+            <tr>
+              <td><b>Inverted Condition</b></td>
+              <td>Sakelar <i>Invert</i></td>
+              <td>Membentuk cabang <i>IF&ndash;ELSE</i> (benar vs. salah).</td>
+            </tr>
+            <tr>
+              <td><code>For each object</code></td>
+              <td>Menu <code>+</code> (<code>Shift + W</code>)</td>
+              <td>Menangani banyak objek sejenis secara terpisah.</td>
+            </tr>
+            <tr>
+              <td><code>Repeat</code></td>
+              <td>Menu <code>+</code> (<code>Shift + W</code>)</td>
+              <td>Mengulang aksi tepat <i>N</i> kali (misal membuat 4 kartu).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="m3-meta-note">
+        <b>Catatan Sumber (Unit 3.2):</b> Struktur <i>Sub-events</i>, sakelar
+        <i>Invert condition</i>, <code>For each object</code>, dan
+        <code>Repeat</code> merujuk pada dokumentasi resmi <b>GDevelop 5</b>.
+        Analogi rubrik berjenjang serta studi kasus <i>EcoSort</i> dan
+        <i>JaringMakanan</i> merupakan adaptasi instruksional.
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="m3-foot">
+      <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+      <span>Modul 3 &middot; Unit 3.2</span>
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .m3-doc ============ -->

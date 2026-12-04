@@ -1,0 +1,18 @@
+FORUM DISKUSI PENUTUP BAGIAN I: RANCANGAN RINGKAS GAME EDUKATIF BERBASIS MDA
+
+Pengantar Singkat:
+Setelah mempelajari keseluruhan materi Bagian I (konsep dasar game edukatif dan kerangka perancangan MDA), mari sintesiskan gagasan awal permainan untuk mata pelajaran yang Anda ampu secara ringkas.
+
+Pertanyaan Diskusi:
+Pilih satu topik pelajaran (boleh melanjutkan ide dari Diskusi 1.1.1), lalu tuliskan rancangan singkatnya dalam 3 poin berikut:
+1. Tujuan & Pengalaman Bermain (Aesthetics): Kemampuan apa yang harus dikuasai siswa dan pengalaman bermain apa yang ditonjolkan (misalnya: Discovery, Challenge, atau Narrative)?
+2. Aturan & Umpan Balik (Mechanics & Dynamics): Apa aturan main utamanya secara endogen (menyatu dengan konsep materi) dan bagaimana umpan balik bekerja saat siswa melakukan kesalahan (graceful failure)?
+3. Empat Kategori Objek Game: Sebutkan wujud singkat dari (a) Objek Materi/Tantangan, (b) Objek Kendali Pemain, (c) Objek Umpan Balik & Penyeimbang, serta (d) Objek Narasi & UI.
+
+Format Menjawab Cepat (75-150 kata):
+- Topik & Aesthetics (A): [...]
+- Aturan & Umpan Balik (M & D): [...]
+- 4 Objek Game: [Materi: ... | Kendali: ... | Umpan Balik: ... | UI: ...]
+
+Petunjuk:
+Klik tombol "Add a Post" pada komponen diskusi di bawah halaman ini untuk mengirim rancangan Anda (75-150 kata), dan berikan tanggapan singkat pada minimal 1 kiriman rekan peserta.

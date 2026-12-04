@@ -1,0 +1,233 @@
+<!-- ============================================================= -->
+<!-- PENUTUP, RANGKUMAN, & CEKLIS KESIAPAN MANDIRI - MODUL 4       -->
+<!-- Desain Minimalis & Lucu selaras Modul 1-3 (TinyHandsPlay).    -->
+<!-- Font px !important, murni ASCII + entitas HTML, tanpa script. -->
+<!-- ============================================================= -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  .m4-doc{
+    --bg-a:#E5DCFF;
+    --bg-b:#D2EDF4;
+    --bg-c:#FFE4D4;
+    --bg-d:#D4F3E2;
+    --surface:rgba(255,255,255,0.95);
+    --surface-soft:#F6F2FD;
+    --ink:#3D3D3D;
+    --ink-head:#4B3F9E;
+    --ink-soft:#4B485A;
+    --ink-muted:#716A84;
+    --accent-dark:#5A4FA3;
+    --accent-soft:#EEE8FA;
+    --hero-1:#6E4FB8;
+    --hero-2:#563A9C;
+    --tip-bg:#FFF6E5;
+    --tip-bd:#FFE2AE;
+    --border:#E9E3F8;
+    --border-strong:#D8CEF0;
+    --font-disp:'Fredoka','Nunito','Segoe UI',system-ui,sans-serif;
+    --font-body:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Consolas,monospace;
+    background:linear-gradient(135deg,var(--bg-a) 0%,var(--bg-b) 35%,var(--bg-c) 70%,var(--bg-d) 100%) !important;
+    color:var(--ink) !important;
+    font-family:var(--font-body) !important;
+    font-size:16px !important;
+    line-height:1.74 !important;
+    font-weight:600 !important;
+    font-style:normal !important;
+    text-transform:none !important;
+    text-align:left !important;
+    padding:34px 20px 52px !important;
+    margin:0 auto !important;
+    border-radius:24px !important;
+    box-sizing:border-box !important;
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+  }
+  .m4-doc *{ box-sizing:border-box !important; }
+  .m4-doc .m4-wrap{ max-width:780px !important; margin:0 auto !important; }
+  .m4-doc p,.m4-doc h1,.m4-doc h2,.m4-doc h3{ margin:0 !important; padding:0 !important; font-style:normal !important; text-transform:none !important; }
+  .m4-doc b,.m4-doc strong{ font-weight:800 !important; color:#2D2D2D !important; font-size:inherit !important; }
+  .m4-doc i,.m4-doc em{ font-style:italic !important; font-weight:inherit !important; font-size:inherit !important; }
+  .m4-doc code{ font-family:var(--font-mono) !important; font-size:13px !important; background:var(--accent-soft) !important; border:1px solid var(--border-strong) !important; border-radius:7px !important; padding:1px 6px !important; color:var(--ink-head) !important; font-weight:700 !important; }
+
+  .m4-doc .m4-head{ display:flex !important; align-items:center !important; gap:26px !important; background:linear-gradient(135deg,var(--hero-1),var(--hero-2)) !important; color:#FFFFFF !important; border-radius:28px !important; padding:30px 34px !important; box-shadow:0 10px 28px rgba(86,58,156,0.25) !important; }
+  .m4-doc .m4-head-art{ flex:none !important; width:122px !important; display:flex !important; align-items:center !important; justify-content:center !important; }
+  .m4-doc .m4-head-body{ flex:1 !important; min-width:0 !important; }
+  .m4-doc .m4-kicker{ display:inline-block !important; background:rgba(255,255,255,0.94) !important; color:var(--hero-2) !important; font-size:13px !important; font-weight:900 !important; padding:4px 14px !important; border-radius:999px !important; margin-bottom:12px !important; }
+  .m4-doc .m4-head h1{ font-family:var(--font-disp) !important; font-size:30px !important; line-height:1.18 !important; font-weight:700 !important; color:#FFFFFF !important; }
+  .m4-doc .m4-sub{ font-size:15.5px !important; line-height:1.62 !important; font-weight:700 !important; color:rgba(255,255,255,0.94) !important; margin-top:10px !important; }
+  .m4-doc .m4-head code{ background:rgba(255,255,255,0.2) !important; border-color:rgba(255,255,255,0.42) !important; color:#FFFFFF !important; }
+
+  .m4-doc .m4-sec{ margin-top:24px !important; background:var(--surface) !important; border-radius:28px !important; padding:30px 32px !important; box-shadow:0 6px 24px rgba(90,70,140,0.08) !important; }
+  .m4-doc .m4-sec-h{ display:flex !important; align-items:center !important; gap:12px !important; padding-bottom:14px !important; border-bottom:1.5px dashed rgba(90,70,140,0.18) !important; margin-bottom:20px !important; }
+  .m4-doc .m4-num{ font-size:12.5px !important; font-weight:900 !important; color:var(--accent-dark) !important; background:var(--accent-soft) !important; padding:4px 12px !important; border-radius:999px !important; flex:none !important; }
+  .m4-doc .m4-sec-h h2{ font-family:var(--font-disp) !important; font-size:22px !important; font-weight:700 !important; color:var(--ink-head) !important; }
+  .m4-doc .m4-p{ font-size:15.5px !important; line-height:1.75 !important; color:var(--ink) !important; }
+
+  .m4-doc .m4-grid-2{ display:grid !important; grid-template-columns:1fr 1fr !important; gap:14px !important; }
+  .m4-doc .m4-card{ background:var(--surface-soft) !important; border-radius:20px !important; padding:18px 20px !important; }
+  .m4-doc .m4-card-k{ display:inline-block !important; font-size:11.5px !important; font-weight:900 !important; color:var(--accent-dark) !important; background:var(--accent-soft) !important; padding:3px 10px !important; border-radius:999px !important; margin-bottom:8px !important; }
+  .m4-doc .m4-card h3{ font-family:var(--font-disp) !important; font-size:16.5px !important; font-weight:700 !important; color:var(--ink-head) !important; margin-bottom:6px !important; }
+  .m4-doc .m4-card p{ font-size:14.5px !important; line-height:1.66 !important; color:var(--ink-soft) !important; }
+
+  .m4-doc .m4-tbl-wrap{ margin-top:18px !important; overflow-x:auto !important; border:1.5px solid var(--border) !important; border-radius:18px !important; }
+  .m4-doc table.m4-tbl{ width:100% !important; border-collapse:collapse !important; background:#FFFFFF !important; font-size:14px !important; line-height:1.66 !important; }
+  .m4-doc table.m4-tbl th{ background:var(--surface-soft) !important; color:var(--ink-head) !important; font-family:var(--font-disp) !important; font-weight:700 !important; text-align:left !important; padding:13px 14px !important; border-bottom:1.5px solid var(--border-strong) !important; }
+  .m4-doc table.m4-tbl td{ color:var(--ink) !important; padding:13px 14px !important; border-bottom:1px solid var(--border) !important; vertical-align:top !important; }
+  .m4-doc table.m4-tbl tbody tr:last-child td{ border-bottom:none !important; }
+  .m4-doc table.m4-tbl td:first-child{ font-weight:800 !important; color:var(--ink-head) !important; }
+
+  .m4-doc ul.m4-list{ margin:14px 0 0 !important; padding:0 0 0 22px !important; list-style:disc !important; }
+  .m4-doc ul.m4-list li{ font-size:15.5px !important; line-height:1.74 !important; color:var(--ink) !important; margin:10px 0 !important; }
+
+  .m4-doc .m4-foot{ margin-top:26px !important; padding:16px 22px !important; background:var(--surface) !important; border-radius:999px !important; box-shadow:0 4px 14px rgba(90,70,140,0.06) !important; display:flex !important; flex-wrap:wrap !important; justify-content:space-between !important; align-items:center !important; gap:8px 16px !important; font-size:13px !important; font-weight:800 !important; color:var(--ink-muted) !important; }
+
+  @media (max-width:720px){
+    .m4-doc{ padding:20px 14px 36px !important; border-radius:18px !important; }
+    .m4-doc .m4-head{ flex-direction:column !important; text-align:center !important; padding:26px 20px !important; gap:16px !important; }
+    .m4-doc .m4-sec{ padding:24px 20px !important; border-radius:22px !important; }
+    .m4-doc .m4-grid-2{ grid-template-columns:1fr !important; }
+    .m4-doc .m4-foot{ border-radius:20px !important; justify-content:center !important; }
+  }
+</style>
+
+<div class="m4-doc">
+  <div class="m4-wrap">
+    <div class="m4-head">
+      <div class="m4-head-art" aria-hidden="true">
+        <svg width="118" height="110" viewBox="0 0 118 110" fill="none">
+          <circle cx="20" cy="24" r="4.5" fill="#FFE07D"/>
+          <circle cx="98" cy="22" r="4" fill="#9EE6FF"/>
+          <rect x="34" y="84" width="50" height="14" rx="7" fill="#9EE6FF"/>
+          <rect x="44" y="75" width="30" height="12" rx="5" fill="#C4B5FD"/>
+          <path d="M59 14L69 34L91 37L75 52L79 74L59 63L39 74L43 52L27 37L49 34L59 14Z" fill="#FFD152"/>
+          <circle cx="51" cy="46" r="2.8" fill="#5C3B00"/>
+          <circle cx="67" cy="46" r="2.8" fill="#5C3B00"/>
+          <path d="M53 54C56 57.5 62 57.5 65 54" stroke="#5C3B00" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="m4-head-body">
+        <span class="m4-kicker">Modul 4 &middot; Penutup</span>
+        <h1>Rangkuman Modul 4 &amp; Ceklis Kesiapan Menuju Modul 5</h1>
+        <p class="m4-sub">
+          Intisari pengelolaan 3 cakupan variabel inti, <i>Behaviors</i> siap
+          pakai, audio/timer, dan kuis refleksi pada <code>EcoSort2D</code>
+          sebelum melangkah ke uji main dan publikasi web pada Modul 5.
+        </p>
+      </div>
+    </div>
+
+    <section class="m4-sec">
+      <div class="m4-sec-h">
+        <span class="m4-num">01</span>
+        <h2>Empat Pilar Utama Modul 4</h2>
+      </div>
+      <div class="m4-grid-2">
+        <div class="m4-card">
+          <span class="m4-card-k">Pilar 1 &middot; Variabel &amp; HUD</span>
+          <h3>3 Cakupan Inti &amp; Teks Dinamis</h3>
+          <p>
+            <b>Scene Variable</b> (<code>Score</code>, <code>Life</code>,
+            <code>SisaWaktu</code>) otomatis ter-reset tiap babak, <b>Global
+            Variable</b> (<code>GlobalHighScore</code>) bertahan lintas layar,
+            dan <b>Object Variable</b> (<code>Jenis</code>) menempel di tiap
+            objek.
+          </p>
+        </div>
+        <div class="m4-card">
+          <span class="m4-card-k">Pilar 2 &middot; Behaviors &amp; Audio</span>
+          <h3>Interaksi Instan Ramah Kelas</h3>
+          <p>
+            <i>Behavior</i> <b>Draggable</b> langsung bekerja di mouse &amp; HP,
+            <b>Tween</b> memberi animasi halus, <i>Object Group</i> meringkas
+            aturan, <i>BGM</i> pelan (25&ndash;35), dan <i>Scene Timer</i>
+            mengatur hitung mundur.
+          </p>
+        </div>
+        <div class="m4-card">
+          <span class="m4-card-k">Pilar 3 &middot; Kuis &amp; 3 Scene</span>
+          <h3>Alur Bermain yang Utuh</h3>
+          <p>
+            Permainan lengkap bergerak dari <code>MenuScene</code> &rarr;
+            <code>GameplayScene</code> &rarr; <code>GameOverScene</code> berisi
+            skor akhir, rekor tertinggi, kuis refleksi berbasis tombol, dan
+            tombol <b>Main Lagi</b>.
+          </p>
+        </div>
+        <div class="m4-card">
+          <span class="m4-card-k">Pilar 4 &middot; Praktikum EcoSort 2D</span>
+          <h3>Game Siap Uji &amp; Siap Publikasi</h3>
+          <p>
+            Proyek <code>EcoSort2D</code> kini bukan lagi sekadar panggung atau
+            demo pendek, melainkan game edukatif fungsional yang siap diuji coba
+            dan diterbitkan di Modul 5.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="m4-sec">
+      <div class="m4-sec-h">
+        <span class="m4-num">02</span>
+        <h2>Daftar Periksa Kesiapan Mandiri (<i>Self-Check</i>) Menuju Modul 5</h2>
+      </div>
+      <p class="m4-p">
+        Penilaian berbobot Modul 4 dilakukan otomatis melalui <b>Kuis Pilihan
+        Ganda Modul 4 (20 soal)</b>. Pastikan proyek berjalan
+        <code>EcoSort2D</code> Anda lolos keempat ceklis mandiri berikut:
+      </p>
+      <div class="m4-tbl-wrap">
+        <table class="m4-tbl">
+          <thead>
+            <tr>
+              <th>Aspek Verifikasi Mandiri</th>
+              <th>Status Target</th>
+              <th>Indikator Kesiapan di <i>Preview</i></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Variabel &amp; Layar HUD</td>
+              <td><b>Wajib Siap</b></td>
+              <td><code>Score</code> naik (+10) saat benar, <code>Life</code> turun (&minus;1) saat salah/jatuh, dan <code>SisaWaktu</code> menghitung mundur rapi di <code>UILayer</code>.</td>
+            </tr>
+            <tr>
+              <td>2. <i>Draggable</i> &amp; Audio</td>
+              <td><b>Wajib Siap</b></td>
+              <td><code>ItemSampah</code> muncul acak, mulus diseret, tidak jatuh saat dipegang, dan baru dinilai setelah dilepas; musik latar berbunyi pelan setelah tombol <b>Mulai</b> diklik.</td>
+            </tr>
+            <tr>
+              <td>3. Kondisi <i>Game Over</i> &amp; Rekor Global</td>
+              <td><b>Wajib Siap</b></td>
+              <td>Saat <code>Life &le; 0</code> atau <code>SisaWaktu &le; 0</code>, layar pindah ke <code>GameOverScene</code> menampilkan <code>SkorAkhir</code> &amp; <code>GlobalHighScore</code>.</td>
+            </tr>
+            <tr>
+              <td>4. Kuis Refleksi &amp; Tombol Main Lagi</td>
+              <td><b>Wajib Siap</b></td>
+              <td>Kuis refleksi memberi umpan balik konsep yang jelas, dan tombol <b>Main Lagi</b> membuka babak baru dengan skor &amp; nyawa segar.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="m4-sec">
+      <div class="m4-sec-h">
+        <span class="m4-num">03</span>
+        <h2>Persiapan Menuju Modul 5 &amp; Proyek Akhir</h2>
+      </div>
+      <ul class="m4-list">
+        <li>Selesaikan <b>Kuis Modul 4 (20 Soal Pilihan Ganda)</b> pada LMS sebagai asesmen berbobot Modul 4.</li>
+        <li>Simpan cadangan (<i>backup</i>) folder proyek <code>EcoSort2D</code> Anda dengan rapi.</li>
+        <li>Pada <b>Modul 5</b>, Anda akan melakukan <i>playtesting</i> ringan, menerbitkan game dalam 1 klik ke <b>GD.games</b>, dan menuntaskan <b>Proyek Akhir</b> (boleh memilih <b>Jalur Adaptasi EcoSort</b> sesuai mata pelajaran Anda atau <b>Jalur Mandiri</b>).</li>
+      </ul>
+    </section>
+
+    <div class="m4-foot">
+      <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+      <span>Modul 4 &middot; Rangkuman &amp; Penutup</span>
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .m4-doc ============ -->

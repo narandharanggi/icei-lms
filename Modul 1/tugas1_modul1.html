@@ -1,0 +1,890 @@
+<!-- ============================================================= -->
+<!-- TUGAS 1 (MODUL 1): PENYUSUNAN DRAF GDD RINGKAS MDA & DPE      -->
+<!-- Siap pakai Open edX / ICE Institute (Raw HTML di atas ORA).   -->
+<!-- Tema Minimalis & Lucu terinspirasi TinyHandsPlay (LMS Locked) -->
+<!-- Font px !important, rubrik poin ORA 30/20/20/20/10 = 100,     -->
+<!-- murni ASCII + entitas HTML, tanpa script.                     -->
+<!-- ============================================================= -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  .m1-doc {
+    --bg-a: #e5dcff;
+    --bg-b: #d2edf4;
+    --bg-c: #ffe4d4;
+    --bg-d: #d4f3e2;
+    --surface: rgba(255, 255, 255, 0.95);
+    --surface-soft: #f6f2fd;
+    --ink: #3d3d3d;
+    --ink-head: #4b3f9e;
+    --ink-soft: #4b485a;
+    --ink-muted: #716a84;
+    --accent: #7c6bbf;
+    --accent-dark: #5a4fa3;
+    --accent-soft: #eee8fa;
+    --cta: #c4532e;
+    --cta-dark: #a64120;
+    --tip-bg: #fff6e5;
+    --tip-bd: #ffe2ae;
+    --border: #e9e3f8;
+    --border-strong: #d8cef0;
+    --font-disp: "Fredoka", "Nunito", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-mono:
+      "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+    background: linear-gradient(
+      135deg,
+      var(--bg-a) 0%,
+      var(--bg-b) 35%,
+      var(--bg-c) 70%,
+      var(--bg-d) 100%
+    ) !important;
+    color: var(--ink) !important;
+    font-family: var(--font-body) !important;
+    font-size: 16px !important;
+    line-height: 1.74 !important;
+    font-weight: 600 !important;
+    font-style: normal !important;
+    text-transform: none !important;
+    text-align: left !important;
+    letter-spacing: normal !important;
+    padding: 34px 20px 52px !important;
+    margin: 0 auto !important;
+    border-radius: 24px !important;
+    box-sizing: border-box !important;
+    -webkit-font-smoothing: antialiased;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  .m1-doc * {
+    box-sizing: border-box !important;
+  }
+  .m1-doc .m1-wrap {
+    max-width: 780px !important;
+    margin: 0 auto !important;
+  }
+  .m1-doc p,
+  .m1-doc h1,
+  .m1-doc h2,
+  .m1-doc h3,
+  .m1-doc h4 {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-style: normal !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+  }
+  .m1-doc b,
+  .m1-doc strong {
+    font-weight: 800 !important;
+    color: #2d2d2d !important;
+    font-size: inherit !important;
+  }
+  .m1-doc i,
+  .m1-doc em {
+    font-style: italic !important;
+    font-weight: inherit !important;
+    font-size: inherit !important;
+  }
+
+  /* Hero Header Card (Warm Terracotta CTA Palette) */
+  .m1-doc .m1-head {
+    display: flex !important;
+    align-items: center !important;
+    gap: 26px !important;
+    background: linear-gradient(135deg, var(--cta), var(--cta-dark)) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 28px !important;
+    padding: 30px 34px !important;
+    box-shadow: 0 10px 28px rgba(196, 83, 46, 0.26) !important;
+  }
+  .m1-doc .m1-head-art {
+    flex: none !important;
+    width: 128px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .m1-doc .m1-head-body {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+  .m1-doc .m1-kicker {
+    display: inline-block !important;
+    background: rgba(255, 255, 255, 0.94) !important;
+    color: var(--cta-dark) !important;
+    font-family: var(--font-body) !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    padding: 4px 14px !important;
+    border-radius: 999px !important;
+    margin-bottom: 12px !important;
+  }
+  .m1-doc .m1-head h1 {
+    font-family: var(--font-disp) !important;
+    font-size: 30px !important;
+    line-height: 1.18 !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.12) !important;
+  }
+  .m1-doc .m1-sub {
+    font-family: var(--font-body) !important;
+    font-size: 15.5px !important;
+    line-height: 1.62 !important;
+    font-weight: 700 !important;
+    color: rgba(255, 255, 255, 0.94) !important;
+    margin-top: 10px !important;
+  }
+  .m1-doc .m1-meta-bar {
+    margin-top: 16px !important;
+    padding-top: 0 !important;
+    border-top: none !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  .m1-doc .m1-meta-bar span {
+    display: inline-block !important;
+    font-family: var(--font-body) !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    background: rgba(0, 0, 0, 0.14) !important;
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.42) !important;
+    padding: 5px 13px !important;
+    border-radius: 999px !important;
+  }
+  .m1-doc .m1-meta-bar b {
+    color: #ffe8b8 !important;
+  }
+
+  /* Frosted White Section Card */
+  .m1-doc .m1-sec {
+    margin-top: 24px !important;
+    background: var(--surface) !important;
+    border: none !important;
+    border-radius: 28px !important;
+    padding: 30px 32px !important;
+    box-shadow: 0 6px 24px rgba(90, 70, 140, 0.08) !important;
+  }
+  .m1-doc .m1-sec-h {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding-bottom: 14px !important;
+    border-bottom: 1.5px dashed rgba(90, 70, 140, 0.18) !important;
+    margin-bottom: 20px !important;
+  }
+  .m1-doc .m1-num {
+    font-family: var(--font-body) !important;
+    font-size: 12.5px !important;
+    font-weight: 900 !important;
+    color: var(--accent-dark) !important;
+    background: var(--accent-soft) !important;
+    padding: 4px 12px !important;
+    border-radius: 999px !important;
+    flex: none !important;
+  }
+  .m1-doc .m1-sec-h h2 {
+    font-family: var(--font-disp) !important;
+    font-size: 22px !important;
+    line-height: 1.28 !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+  }
+  .m1-doc .m1-p {
+    font-size: 15.5px !important;
+    line-height: 1.75 !important;
+    color: var(--ink) !important;
+  }
+  .m1-doc .m1-p + .m1-p {
+    margin-top: 14px !important;
+  }
+
+  /* Lists */
+  .m1-doc ul.m1-list,
+  .m1-doc ol.m1-list {
+    margin: 14px 0 0 !important;
+    padding: 0 0 0 22px !important;
+  }
+  .m1-doc ul.m1-list {
+    list-style: disc !important;
+  }
+  .m1-doc ol.m1-list {
+    list-style: decimal !important;
+  }
+  .m1-doc ul.m1-list li,
+  .m1-doc ol.m1-list li {
+    font-size: 15.5px !important;
+    line-height: 1.74 !important;
+    color: var(--ink) !important;
+    margin: 12px 0 !important;
+    padding-left: 4px !important;
+    list-style: inherit !important;
+  }
+
+  /* Kotak ketentuan pengumpulan (Warm Cream Tip style) */
+  .m1-doc .m1-submit-box {
+    margin-top: 22px !important;
+    padding: 20px 22px !important;
+    background: var(--tip-bg) !important;
+    border: none !important;
+    box-shadow: inset 0 0 0 1.5px var(--tip-bd) !important;
+    border-radius: 20px !important;
+  }
+  .m1-doc .m1-submit-title {
+    display: inline-block !important;
+    font-family: var(--font-disp) !important;
+    font-size: 17px !important;
+    color: #8a5200 !important;
+    font-weight: 700 !important;
+    margin-bottom: 8px !important;
+  }
+  .m1-doc .m1-submit-box li {
+    color: #5c4626 !important;
+  }
+  .m1-doc .m1-submit-box b {
+    color: #5c3500 !important;
+  }
+  .m1-doc .m1-code {
+    font-family: var(--font-mono) !important;
+    font-size: 13px !important;
+    background: #ffffff !important;
+    border: 1.5px solid var(--tip-bd) !important;
+    border-radius: 8px !important;
+    padding: 2px 7px !important;
+    color: #5c3500 !important;
+    font-weight: 700 !important;
+  }
+
+  /* Tombol unduh berkas LMS (TinyHandsPlay Pill CTA) */
+  .m1-doc .m1-dl-bar {
+    margin-top: 18px !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px 12px !important;
+    align-items: center !important;
+  }
+  .m1-doc a.m1-btn,
+  .m1-doc a.m1-btn:link,
+  .m1-doc a.m1-btn:visited {
+    display: inline-block !important;
+    padding: 12px 26px !important;
+    background: var(--cta) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 999px !important;
+    font-family: var(--font-body) !important;
+    font-size: 15px !important;
+    font-weight: 900 !important;
+    line-height: 1.4 !important;
+    text-decoration: none !important;
+    box-shadow: 0 5px 14px rgba(196, 83, 46, 0.28) !important;
+  }
+  .m1-doc a.m1-btn:hover,
+  .m1-doc a.m1-btn:focus {
+    background: var(--cta-dark) !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+  }
+  .m1-doc a.m1-btn-sec,
+  .m1-doc a.m1-btn-sec:link,
+  .m1-doc a.m1-btn-sec:visited {
+    display: inline-block !important;
+    padding: 11px 22px !important;
+    background: #ffffff !important;
+    color: var(--accent-dark) !important;
+    border: 1.5px solid var(--border-strong) !important;
+    border-radius: 999px !important;
+    font-family: var(--font-body) !important;
+    font-size: 14.5px !important;
+    font-weight: 800 !important;
+    line-height: 1.4 !important;
+    text-decoration: none !important;
+  }
+  .m1-doc a.m1-btn-sec:hover,
+  .m1-doc a.m1-btn-sec:focus {
+    background: var(--accent-soft) !important;
+    border-color: var(--accent) !important;
+    color: var(--accent-dark) !important;
+    text-decoration: none !important;
+  }
+  .m1-doc a.m1-inline-link,
+  .m1-doc a.m1-inline-link:link,
+  .m1-doc a.m1-inline-link:visited {
+    color: var(--accent-dark) !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px !important;
+    font-weight: 800 !important;
+  }
+
+  /* Kotak templat siap salin */
+  .m1-doc pre.m1-tpl {
+    margin: 18px 0 0 !important;
+    padding: 20px 22px !important;
+    background: var(--surface-soft) !important;
+    border: 1.5px dashed rgba(124, 107, 191, 0.34) !important;
+    border-radius: 20px !important;
+    box-shadow: none !important;
+    font-family: var(--font-mono) !important;
+    font-size: 13px !important;
+    line-height: 1.66 !important;
+    color: #2d2a3e !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    overflow-x: auto !important;
+  }
+
+  /* Rubrik berbasis kartu lavender lembut */
+  .m1-doc .m1-rubric-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+    margin-top: 18px !important;
+  }
+  .m1-doc .m1-rcard {
+    background: var(--surface-soft) !important;
+    border: none !important;
+    border-radius: 22px !important;
+    padding: 20px 22px !important;
+  }
+  .m1-doc .m1-rcard-h {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 8px 14px !important;
+    padding-bottom: 12px !important;
+    border-bottom: 1.5px dashed rgba(90, 70, 140, 0.18) !important;
+    margin-bottom: 14px !important;
+  }
+  .m1-doc .m1-rcard-h h3 {
+    font-family: var(--font-disp) !important;
+    font-size: 17.5px !important;
+    line-height: 1.35 !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+  }
+  .m1-doc .m1-pts {
+    font-family: var(--font-body) !important;
+    font-size: 12.5px !important;
+    font-weight: 900 !important;
+    color: #ffffff !important;
+    background: var(--accent) !important;
+    border: none !important;
+    border-radius: 999px !important;
+    padding: 4px 13px !important;
+  }
+  .m1-doc .m1-levels {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+  }
+  .m1-doc .m1-lvl {
+    background: #ffffff !important;
+    border: none !important;
+    border-radius: 16px !important;
+    padding: 14px 16px !important;
+    box-shadow: 0 2px 8px rgba(90, 70, 140, 0.06) !important;
+  }
+  .m1-doc .m1-lvl-t {
+    display: inline-block !important;
+    font-family: var(--font-body) !important;
+    font-size: 12.5px !important;
+    font-weight: 900 !important;
+    color: var(--accent-dark) !important;
+    background: var(--accent-soft) !important;
+    padding: 3px 10px !important;
+    border-radius: 999px !important;
+    margin-bottom: 6px !important;
+  }
+  .m1-doc .m1-lvl p {
+    font-size: 14px !important;
+    line-height: 1.62 !important;
+    color: var(--ink-soft) !important;
+  }
+
+  /* Callout Krem Hangat */
+  .m1-doc .m1-callout {
+    margin-top: 22px !important;
+    padding: 18px 22px !important;
+    background: var(--tip-bg) !important;
+    border: none !important;
+    box-shadow: inset 0 0 0 1.5px var(--tip-bd) !important;
+    border-radius: 20px !important;
+    font-size: 15px !important;
+    line-height: 1.72 !important;
+    color: #5c4626 !important;
+  }
+  .m1-doc .m1-callout b {
+    color: #5c3500 !important;
+  }
+
+  /* Footer Pill */
+  .m1-doc .m1-foot {
+    margin-top: 26px !important;
+    padding: 16px 22px !important;
+    background: var(--surface) !important;
+    border-top: none !important;
+    border-radius: 999px !important;
+    box-shadow: 0 4px 14px rgba(90, 70, 140, 0.06) !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px 16px !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    color: var(--ink-muted) !important;
+  }
+
+  @media (max-width: 680px) {
+    .m1-doc {
+      padding: 20px 14px 36px !important;
+      border-radius: 18px !important;
+    }
+    .m1-doc .m1-head {
+      flex-direction: column !important;
+      text-align: center !important;
+      padding: 26px 20px !important;
+      gap: 16px !important;
+    }
+    .m1-doc .m1-meta-bar {
+      justify-content: center !important;
+    }
+    .m1-doc .m1-sec {
+      padding: 24px 20px !important;
+      border-radius: 22px !important;
+    }
+    .m1-doc .m1-head h1 {
+      font-size: 25px !important;
+    }
+    .m1-doc .m1-levels {
+      grid-template-columns: 1fr !important;
+    }
+    .m1-doc .m1-foot {
+      border-radius: 20px !important;
+      justify-content: center !important;
+      text-align: center !important;
+    }
+  }
+  @media print {
+    .m1-doc {
+      background: #ffffff !important;
+      padding: 0 !important;
+    }
+    .m1-doc .m1-head,
+    .m1-doc .m1-sec,
+    .m1-doc .m1-rcard {
+      break-inside: avoid;
+    }
+  }
+</style>
+
+<div class="m1-doc">
+  <div class="m1-wrap">
+    <!-- HEADER -->
+    <div class="m1-head">
+      <div class="m1-head-art" aria-hidden="true">
+        <svg width="122" height="118" viewBox="0 0 122 118" fill="none">
+          <circle cx="20" cy="24" r="4.5" fill="#FFE07D"/>
+          <circle cx="104" cy="24" r="4" fill="#A7F3B5"/>
+          <!-- Cute Clipboard -->
+          <rect x="24" y="22" width="74" height="84" rx="18" fill="#FFFDF7"/>
+          <rect x="44" y="14" width="34" height="16" rx="8" fill="#FFB938"/>
+          <circle cx="61" cy="22" r="3" fill="#FFFDF7"/>
+          <!-- Cute Checkboxes & Lines -->
+          <circle cx="40" cy="48" r="7" fill="#52D17A"/>
+          <path d="M37 48L39.2 50.2L43.4 45.8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="53" y="45" width="32" height="6" rx="3" fill="#DDD0FF"/>
+          <circle cx="40" cy="68" r="7" fill="#52D17A"/>
+          <path d="M37 68L39.2 70.2L43.4 65.8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="53" y="65" width="28" height="6" rx="3" fill="#DDD0FF"/>
+          <circle cx="40" cy="88" r="7" fill="#FFB938"/>
+          <rect x="53" y="85" width="24" height="6" rx="3" fill="#FFE2AE"/>
+        </svg>
+      </div>
+      <div class="m1-head-body">
+        <span class="m1-kicker">Modul 1 &middot; Tugas 1</span>
+        <h1>Penyusunan Draf GDD Ringkas Berbasis Kerangka MDA &amp; DPE</h1>
+        <p class="m1-sub">
+          Susun cetak biru game edukatif ringkas (1&ndash;2 halaman) untuk satu
+          topik mata pelajaran pilihan Anda dengan mengacu pada standar studi
+          kasus <i>EcoSort</i>.
+        </p>
+        <div class="m1-meta-bar">
+          <span><b>Luaran:</b> GDD Ringkas (1&ndash;2 hal.)</span>
+          <span><b>Berkas:</b> PDF / DOCX (maks. 5 MB)</span>
+          <span><b>Skor Maks.:</b> 100 Poin</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. PETUNJUK PENGERJAAN -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">01</span>
+        <h2>Petunjuk Pengerjaan Langkah demi Langkah</h2>
+      </div>
+
+      <ol class="m1-list">
+        <li>
+          <b>Pilih Topik &amp; Masalah Kognitif:</b> tentukan 1 mata pelajaran,
+          jenjang usia siswa, dan 1 Capaian Pembelajaran yang sering memicu
+          miskonsepsi.
+        </li>
+        <li>
+          <b>Pelajari Acuan (<i>Benchmarking EcoSort</i>):</b> perhatikan
+          bagaimana <i>EcoSort</i> pada Unit 1.5 menerjemahkan klasifikasi
+          sampah menjadi aksi seret-lepas langsung ke tong, bukan kuis pilihan
+          ganda teks.
+        </li>
+        <li>
+          <b>Susun Konsep <i>One-Sheet</i>:</b> rumuskan judul, target audiens,
+          <i>elevator pitch</i> (&ldquo;X bertemu Y&rdquo;), 5 USP edukatif, dan
+          2 produk pembanding (<i>comps</i>).
+        </li>
+        <li>
+          <b>Petakan <i>Core Gameplay Loop</i>:</b> rinci siklus mikro (<i
+            >Challenge &rarr; Response &rarr; Feedback</i
+          >) dan siklus makro secara endogen.
+        </li>
+        <li>
+          <b>Bedah Matriks MDA &amp; 4 Lapisan DPE:</b> petakan
+          <i>Learning, Storytelling, Gameplay,</i> dan
+          <i>User Experience Layer</i> beserta rancangan
+          <i>graceful failure</i>.
+        </li>
+        <li>
+          <b>Kumpulkan Berkas Tugas:</b> isikan rancangan Anda menggunakan
+          berkas template yang telah tersedia di Bagian 02, simpan dalam format
+          <b>PDF</b> atau <b>DOCX</b>, kemudian unggah pada kolom pengumpulan
+          tugas di bagian bawah halaman ini.
+        </li>
+      </ol>
+
+      <div class="m1-submit-box">
+        <span class="m1-submit-title">Ketentuan Pengumpulan pada LMS</span>
+        <ul class="m1-list" style="margin-top: 4px !important">
+          <li>
+            <b>Panjang dokumen:</b> 1&ndash;2 halaman (ringkas dan komunikatif
+            sesuai prinsip <i>living document</i>).
+          </li>
+          <li>
+            <b>Format &amp; ukuran berkas:</b>
+            <span class="m1-code">.pdf</span> (disarankan) atau
+            <span class="m1-code">.docx</span>, ukuran maksimal <b>5 MB</b>.
+          </li>
+          <li>
+            <b>Penamaan berkas:</b>
+            <span class="m1-code">Tugas1_GDD_NamaLengkap.pdf</span> (contoh:
+            <span class="m1-code">Tugas1_GDD_RinaWijaya.pdf</span>).
+          </li>
+          <li>
+            <b>Alat bantu opsional:</b> Anda dapat menggunakan kanvas sketsa
+            pada <b>Halaman 7 Buku Saku Modul 1</b> untuk mencoret-coret draf
+            awal sebelum mengetiknya.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. TEMPLAT ISIAN -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">02</span>
+        <h2>
+          Templat Isian Ringkas: Draf GDD Game Edukatif (1&ndash;2 Halaman)
+        </h2>
+      </div>
+      <p class="m1-p">
+        Unduh berkas siap ketik di bawah ini atau salin kerangka teks berikut ke
+        pengolah kata Anda, lalu lengkapi setiap bagian di dalam tanda kurung
+        siku:
+      </p>
+      <div class="m1-dl-bar">
+        <a class="m1-btn" href="/static/Templat_Tugas1_GDD_Modul1.docx" download
+          >Unduh Template Tugas 1 (.docx)</a
+        >
+      </div>
+      <pre class="m1-tpl">
+DRAF DOKUMEN DESAIN GAME EDUKATIF (GDD RINGKAS)
+======================================================================
+
+BAGIAN 1: IDENTITAS PROYEK &amp; ONE-SHEET PROPOSAL
+1. Judul Game           : [Nama game yang memikat dan relevan]
+2. Mata Pelajaran/Topik : [Contoh: IPA / Matematika / Bahasa / Sejarah]
+3. Sasaran Siswa &amp; Usia : [Contoh: Siswa SMP Kelas 7, Usia 12-13 Tahun]
+4. Platform Sasaran     : [Web HTML5 / Android / Tablet]
+5. Peringkat Kelayakan  : [Everyone (E) / Early Childhood]
+6. Ringkasan &amp; Elevator Pitch:
+   - Elevator Pitch ("X meets Y"):
+     "[Game X] bertemu [Materi Y]; pemain melakukan [Aksi Kunci] untuk [Tujuan]."
+   - Narasi Ringkas:
+     [1-2 paragraf latar dunia game, masalah, dan peran siswa]
+7. 5 Poin Keunggulan Unik (USP):
+   1. [Integrasi mekanika dengan materi]
+   2. [Perancah kognitif / scaffolding]
+   3. [Asesmen terselubung / stealth assessment]
+   4. [Narasi kontekstual]
+   5. [Aksesibilitas kontrol intuitif]
+8. Produk Pembanding Serupa (Comps):
+   - [Judul 1]: [Aspek mekanika pembanding]
+   - [Judul 2]: [Aspek visual/antarmuka pembanding]
+
+BAGIAN 2: SIKLUS INTI BELAJAR-BERMAIN (CORE GAMEPLAY LOOP)
+A. Siklus Mikro (Hitungan Detik):
+   1. Tantangan (Challenge) : [Persoalan/objek yang muncul]
+   2. Tindakan (Response)   : [Aksi fisik/input siswa]
+   3. Umpan Balik (Feedback): [Reaksi visual, audio, skor]
+B. Siklus Makro (Sesi 5-15 Menit):
+   [Bagaimana akumulasi keberhasilan membuka level/topik/lencana]
+
+BAGIAN 3: MATRIKS DEKONSTRUKSI MDA &amp; 4 LAPISAN DPE
+1. LEARNING LAYER:
+   - Capaian Belajar (Bloom): [Kata kerja operasional terukur]
+   - Materi Pembelajaran    : [Konsep materi pokok]
+   - Learning Mechanics     : [Aksi bermain yang melatih konsep]
+   - Assessment Mechanics   : [Bukti penguasaan yang terekam]
+2. STORYTELLING LAYER:
+   - Peran Siswa &amp; Latar    : [Tokoh, dunia, dan konflik naratif]
+3. GAMEPLAY LAYER (MDA):
+   - Mekanika Inti (Rules)  : [Aturan menang/kalah, skor, nyawa]
+   - Dinamika &amp; Affect      : [Perilaku saat main &amp; emosi sasaran]
+   - Graceful Failure       : [Umpan balik korektif saat siswa salah]
+4. USER EXPERIENCE &amp; TECHNOLOGY LAYER:
+   - Skema Kontrol &amp; HUD    : [Cara kendali &amp; informasi utama layar]
+   - Kesiapan Teknologi     : [Alasan pemilihan platform bagi sekolah]</pre
+      >
+    </section>
+
+    <!-- 3. RUBRIK PENILAIAN (POIN LANGSUNG ORA = 100 POIN) -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">03</span>
+        <h2>Rubrik Penilaian Analitik (Total 100 Poin)</h2>
+      </div>
+      <p class="m1-p">
+        Penilaian menggunakan lima kriteria dengan bobot poin langsung (total
+        maksimal <b>100 poin</b>) yang selaras dengan komponen penilaian tugas
+        pada LMS:
+      </p>
+
+      <div class="m1-rubric-list">
+        <!-- K1 -->
+        <div class="m1-rcard">
+          <div class="m1-rcard-h">
+            <h3>
+              1. Integrasi Tujuan Belajar &amp; Mekanika (<i
+                >Learning Mechanics</i
+              >)
+            </h3>
+            <span class="m1-pts">Maks. 30 Poin</span>
+          </div>
+          <div class="m1-levels">
+            <div class="m1-lvl">
+              <span class="m1-lvl-t">Sangat Baik (30 Poin)</span>
+              <p>
+                Tujuan terukur (Bloom); mekanika <b>endogen murni</b> di mana
+                aksi bermain menyatu dengan konsep materi tanpa kuis tempelan.
+              </p>
+            </div>
+            <div class="m1-lvl">
+              <span class="m1-lvl-t">Baik (24 Poin)</span>
+              <p>
+                Tujuan jelas; mekanika terkait erat dengan materi meski masih
+                ada sedikit jeda kuis teks yang memotong alur.
+              </p>
+            </div>
+            <div class="m1-lvl">
+              <span class="m1-lvl-t">Cukup (18 Poin)</span>
+              <p>
+                Tujuan terlalu umum; mekanika sebagian besar bersifat eksogen
+                (kuis tempelan di sela game acak).
+              </p>
+            </div>
+            <div class="m1-lvl">
+              <span class="m1-lvl-t">Perlu Perbaikan (10 Poin)</span>
+              <p>
+                Belum ada integrasi materi dengan mekanika bermain (materi hanya
+                berupa teks bacaan pasif).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- K2 -->
+        <div class="m1-rcard">
+          <div class="m1-rcard-h">
+            <h3>2. Kelengkapan &amp; Ketajaman <i>One-Sheet Proposal</i></h3>
+            <span class="m1-pts">Maks. 20 Poin</span>
+          </div>
+          <div class="m1-levels">
+            <div class="m1-lvl">
+              <span class="m1-lvl-t">Sangat Baik (20 Poin)</span>
+              <p>
+                8 komponen lengkap; <i>elevator pitch</i> berpola &ldquo;X
+                bertemu Y&rdquo; tajam; 5 USP inovatif dan bernilai edukatif.
+              </p>
+            </div>
+            <div class="m1-lvl">
+              <span class="m1-lvl-t">Baik (16 Poin)</span>
+              <p>
+                Seluruh komponen wajib terisi; <i>pitch</i> jelas namun analogi
+                komparasinya kurang tajam; USP logis.
+              </p>
+            </div>
+            <div class="m1-lvl">
+              <span class="m1-lvl-t">Cukup (12 Poin)</span>
+              <p>
+                1&ndash;2 komponen minor terlewat; <i>pitch</i> masih berupa
+                paragraf umum tanpa gambaran mekanika.
+              </p>
+            </div>
+            <div class="m1-lvl">
+              <span class="m1-lvl-t">Perlu Perbaikan (6 Poin)</span>
+              <p>
+                Komponen tidak lengkap; proposal belum mampu menggambarkan
+                bentuk dan alur permainan.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- K3 -->
+        <div class="m1-rcard">
+          <div class="m1-rcard-h">
+            <h3>
+              3. Ketuntasan Siklus Bermain (<i>Core Loop</i> &amp; <i>Flow</i>)
+            </h3>
+            <span class="m1-pts">Maks. 20 Poin</span>
+          </div>
+          <div class="m1-levels">
+            <div class="m1-lvl">
+              <span class="m1-lvl-t">Sangat Baik (20 Poin)</span>
+              <p>
+                Siklus mikro (<i>Challenge&ndash;Response&ndash;Feedback</i>)
+                dan progresi makro sangat jelas, logis, dan mendukung kondisi
+                <i>Flow</i>.
+              </p>
+            </div>
+            <div class="m1-lvl">
+              <span class="m1-lvl-t">Baik (16 Poin)</span>
+              <p>
+                Siklus mikro antara aksi dan umpan balik jelas, namun progresi
+                makro jangka panjang belum terurai mendalam.
+              </p>
+            </div>
+            <div class="m1-lvl">
+              <span class="m1-lvl-t">Cukup (12 Poin)</span>
+              <p>
+                Alur bermain terlalu linier atau monoton; umpan balik sistem
+                belum dijelaskan secara konkret.
+              </p>
+            </div>
+            <div class="m1-lvl">
+              <span class="m1-lvl-t">Perlu Perbaikan (6 Poin)</span>
+              <p>
+                Tidak tampak siklus bermain berulang atau alur membingungkan
+                (menemui jalan buntu).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- K4 -->
+        <div class="m1-rcard">
+          <div class="m1-rcard-h">
+            <h3>4. Keselarasan Matriks DPE &amp; <i>Graceful Failure</i></h3>
+            <span class="m1-pts">Maks. 20 Poin</span>
+          </div>
+          <div class="m1-levels">
+            <div class="m1-lvl">
+              <span class="m1-lvl-t">Sangat Baik (20 Poin)</span>
+              <p>
+                Seluruh 4 lapisan DPE selaras; kesalahan ditangani secara
+                mendidik dengan petunjuk konsep dan ruang coba ulang.
+              </p>
+            </div>
+            <div class="m1-lvl">
+              <span class="m1-lvl-t">Baik (16 Poin)</span>
+              <p>
+                Memetakan 4 lapisan DPE dengan baik; sudah ada umpan balik
+                korektif meski kesempatan mencoba ulang terbatas.
+              </p>
+            </div>
+            <div class="m1-lvl">
+              <span class="m1-lvl-t">Cukup (12 Poin)</span>
+              <p>
+                Pemetaan lapisan tumpang tindih; saat siswa gagal konsekuensi
+                masih cenderung menghukum (<i>game over</i> instan).
+              </p>
+            </div>
+            <div class="m1-lvl">
+              <span class="m1-lvl-t">Perlu Perbaikan (6 Poin)</span>
+              <p>
+                Matriks DPE belum dipahami; rancangan belum memuat aspek
+                pedagogis yang jelas.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- K5 -->
+        <div class="m1-rcard">
+          <div class="m1-rcard-h">
+            <h3>5. Format <i>Living Document</i> &amp; Kelayakan Teknis</h3>
+            <span class="m1-pts">Maks. 10 Poin</span>
+          </div>
+          <div class="m1-levels">
+            <div class="m1-lvl">
+              <span class="m1-lvl-t">Sangat Baik (10 Poin)</span>
+              <p>
+                Ringkas (1&ndash;2 halaman), jelas, komunikatif; skema kontrol
+                ramah kognitif siswa dan realistis bagi sekolah.
+              </p>
+            </div>
+            <div class="m1-lvl">
+              <span class="m1-lvl-t">Baik (8 Poin)</span>
+              <p>
+                Dokumen rapi dan terstruktur baik; skema kontrol jelas serta
+                layak diterapkan di sekolah sasaran.
+              </p>
+            </div>
+            <div class="m1-lvl">
+              <span class="m1-lvl-t">Cukup (6 Poin)</span>
+              <p>
+                Agak bertele-tele atau menuntut spesifikasi perangkat yang
+                terlalu tinggi bagi siswa.
+              </p>
+            </div>
+            <div class="m1-lvl">
+              <span class="m1-lvl-t">Perlu Perbaikan (3 Poin)</span>
+              <p>
+                Kaku, sulit dipahami, atau menuntut teknologi yang tidak
+                realistis diakses sekolah target.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="m1-callout">
+        <b>Total Nilai = K1 + K2 + K3 + K4 + K5 (Maksimal 100 Poin)</b><br />
+        <b>90&ndash;100:</b> Istimewa (cetak biru siap masuk tahap produksi
+        Modul 2) &middot; <b>80&ndash;89:</b> Sangat Baik (penyesuaian minor
+        umpan balik) &middot; <b>70&ndash;79:</b> Cukup (tajamkan mekanika
+        endogen) &middot; <b>&lt; 70:</b> Remediasi Desain.
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="m1-foot">
+      <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+      <span>Modul 1 &middot; Tugas 1: Penyusunan Draf GDD Ringkas</span>
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .m1-doc ============ -->

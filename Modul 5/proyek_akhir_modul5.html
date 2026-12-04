@@ -1,0 +1,238 @@
+<!-- ============================================================= -->
+<!-- PROYEK AKHIR (CAPSTONE TUNGGAL) - MODUL 5                     -->
+<!-- Desain Minimalis & Lucu selaras Modul 1-5 (TinyHandsPlay).    -->
+<!-- Font px !important, murni ASCII + entitas HTML, tanpa script. -->
+<!-- ============================================================= -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  .m5-doc{
+    --bg-a:#E5DCFF; --bg-b:#D2EDF4; --bg-c:#FFE4D4; --bg-d:#D4F3E2;
+    --surface:rgba(255,255,255,0.95); --surface-soft:#F6F2FD;
+    --ink:#3D3D3D; --ink-head:#4B3F9E; --ink-soft:#4B485A; --ink-muted:#716A84;
+    --accent-dark:#5A4FA3; --accent-soft:#EEE8FA;
+    --hero-1:#4B3F9E; --hero-2:#372C7A;
+    --tip-bg:#FFF6E5; --tip-bd:#FFE2AE;
+    --border:#E9E3F8; --border-strong:#D8CEF0;
+    --font-disp:'Fredoka','Nunito','Segoe UI',system-ui,sans-serif;
+    --font-body:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Consolas,monospace;
+    background:linear-gradient(135deg,var(--bg-a) 0%,var(--bg-b) 35%,var(--bg-c) 70%,var(--bg-d) 100%) !important;
+    color:var(--ink) !important; font-family:var(--font-body) !important;
+    font-size:16px !important; line-height:1.74 !important; font-weight:600 !important;
+    font-style:normal !important; text-transform:none !important; text-align:left !important;
+    padding:34px 20px 52px !important; margin:0 auto !important; border-radius:24px !important;
+    box-sizing:border-box !important; word-wrap:break-word; overflow-wrap:break-word;
+  }
+  .m5-doc *{ box-sizing:border-box !important; }
+  .m5-doc .m5-wrap{ max-width:780px !important; margin:0 auto !important; }
+  .m5-doc p,.m5-doc h1,.m5-doc h2,.m5-doc h3{ margin:0 !important; padding:0 !important; font-style:normal !important; text-transform:none !important; }
+  .m5-doc b,.m5-doc strong{ font-weight:800 !important; color:#2D2D2D !important; font-size:inherit !important; }
+  .m5-doc i,.m5-doc em{ font-style:italic !important; font-weight:inherit !important; font-size:inherit !important; }
+  .m5-doc code{ font-family:var(--font-mono) !important; font-size:13px !important; background:var(--accent-soft) !important; border:1px solid var(--border-strong) !important; border-radius:7px !important; padding:1px 6px !important; color:var(--ink-head) !important; font-weight:700 !important; }
+
+  .m5-doc .m5-head{ display:flex !important; align-items:center !important; gap:26px !important; background:linear-gradient(135deg,var(--hero-1),var(--hero-2)) !important; color:#FFFFFF !important; border-radius:28px !important; padding:30px 34px !important; box-shadow:0 10px 28px rgba(55,44,122,0.28) !important; }
+  .m5-doc .m5-head-art{ flex:none !important; width:120px !important; display:flex !important; align-items:center !important; justify-content:center !important; }
+  .m5-doc .m5-head-body{ flex:1 !important; min-width:0 !important; }
+  .m5-doc .m5-kicker{ display:inline-block !important; background:#FFE07D !important; color:#5C3500 !important; font-size:13px !important; font-weight:900 !important; padding:4px 14px !important; border-radius:999px !important; margin-bottom:12px !important; }
+  .m5-doc .m5-head h1{ font-family:var(--font-disp) !important; font-size:29px !important; line-height:1.18 !important; font-weight:700 !important; color:#FFFFFF !important; }
+  .m5-doc .m5-sub{ font-size:15.5px !important; line-height:1.62 !important; font-weight:700 !important; color:rgba(255,255,255,0.94) !important; margin-top:10px !important; }
+  .m5-doc .m5-head b{ color:#FFE8B8 !important; }
+
+  .m5-doc .m5-sec{ margin-top:24px !important; background:var(--surface) !important; border-radius:28px !important; padding:30px 32px !important; box-shadow:0 6px 24px rgba(90,70,140,0.08) !important; }
+  .m5-doc .m5-sec-h{ display:flex !important; align-items:center !important; gap:12px !important; padding-bottom:14px !important; border-bottom:1.5px dashed rgba(90,70,140,0.18) !important; margin-bottom:20px !important; }
+  .m5-doc .m5-num{ font-size:12.5px !important; font-weight:900 !important; color:var(--accent-dark) !important; background:var(--accent-soft) !important; padding:4px 12px !important; border-radius:999px !important; flex:none !important; }
+  .m5-doc .m5-sec-h h2{ font-family:var(--font-disp) !important; font-size:22px !important; font-weight:700 !important; color:var(--ink-head) !important; }
+  .m5-doc .m5-p{ font-size:16px !important; line-height:1.75 !important; color:var(--ink) !important; }
+
+  .m5-doc .m5-grid-2{ display:grid !important; grid-template-columns:1fr 1fr !important; gap:14px !important; margin-top:18px !important; }
+  .m5-doc .m5-card{ background:var(--surface-soft) !important; border-radius:20px !important; padding:18px 20px !important; }
+  .m5-doc .m5-card-k{ display:inline-block !important; font-size:11.5px !important; font-weight:900 !important; color:#FFFFFF !important; background:#2B8445 !important; padding:3px 10px !important; border-radius:999px !important; margin-bottom:8px !important; }
+  .m5-doc .m5-card-k.alt{ background:#6E4FB8 !important; }
+  .m5-doc .m5-card h3{ font-family:var(--font-disp) !important; font-size:16.5px !important; font-weight:700 !important; color:var(--ink-head) !important; margin-bottom:6px !important; }
+  .m5-doc .m5-card p{ font-size:14.5px !important; line-height:1.66 !important; color:var(--ink-soft) !important; }
+
+  .m5-doc ol.m5-list{ margin:14px 0 0 !important; padding:0 0 0 22px !important; list-style:decimal !important; }
+  .m5-doc ol.m5-list li{ font-size:15.5px !important; line-height:1.74 !important; margin:10px 0 !important; }
+
+  .m5-doc .m5-tbl-wrap{ margin-top:18px !important; overflow-x:auto !important; border:1.5px solid var(--border) !important; border-radius:18px !important; }
+  .m5-doc table.m5-tbl{ width:100% !important; border-collapse:collapse !important; background:#FFFFFF !important; font-size:14px !important; line-height:1.66 !important; }
+  .m5-doc table.m5-tbl th{ background:var(--surface-soft) !important; color:var(--ink-head) !important; font-family:var(--font-disp) !important; font-weight:700 !important; text-align:left !important; padding:13px 14px !important; border-bottom:1.5px solid var(--border-strong) !important; }
+  .m5-doc table.m5-tbl td{ color:var(--ink) !important; padding:13px 14px !important; border-bottom:1px solid var(--border) !important; vertical-align:top !important; }
+  .m5-doc table.m5-tbl tbody tr:last-child td{ border-bottom:none !important; }
+  .m5-doc table.m5-tbl td:first-child{ font-weight:800 !important; color:var(--ink-head) !important; }
+
+  .m5-doc .m5-callout{ margin-top:18px !important; padding:18px 22px !important; background:var(--tip-bg) !important; box-shadow:inset 0 0 0 1.5px var(--tip-bd) !important; border-radius:20px !important; font-size:15px !important; line-height:1.72 !important; color:#5C4626 !important; }
+  .m5-doc .m5-callout b{ color:#5C3500 !important; }
+
+  .m5-doc .m5-foot{ margin-top:26px !important; padding:16px 22px !important; background:var(--surface) !important; border-radius:999px !important; box-shadow:0 4px 14px rgba(90,70,140,0.06) !important; display:flex !important; flex-wrap:wrap !important; justify-content:space-between !important; align-items:center !important; gap:8px 16px !important; font-size:13px !important; font-weight:800 !important; color:var(--ink-muted) !important; }
+
+  @media (max-width:720px){
+    .m5-doc{ padding:20px 14px 36px !important; border-radius:18px !important; }
+    .m5-doc .m5-head{ flex-direction:column !important; text-align:center !important; padding:26px 20px !important; }
+    .m5-doc .m5-sec{ padding:24px 20px !important; border-radius:22px !important; }
+    .m5-doc .m5-grid-2{ grid-template-columns:1fr !important; }
+    .m5-doc .m5-foot{ border-radius:20px !important; justify-content:center !important; }
+  }
+</style>
+
+<div class="m5-doc">
+  <div class="m5-wrap">
+    <div class="m5-head">
+      <div class="m5-head-art" aria-hidden="true">
+        <svg width="114" height="106" viewBox="0 0 114 106" fill="none">
+          <path d="M57 14L67 36L91 39L73 55L78 79L57 67L36 79L41 55L23 39L47 36L57 14Z" fill="#FFD152"/>
+          <circle cx="49" cy="48" r="3" fill="#5C3500"/>
+          <circle cx="65" cy="48" r="3" fill="#5C3500"/>
+          <path d="M51 57C54 60 60 60 63 57" stroke="#5C3500" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="34" y="84" width="46" height="12" rx="6" fill="#9EE6FF"/>
+        </svg>
+      </div>
+      <div class="m5-head-body">
+        <span class="m5-kicker">Modul 5 &middot; Proyek Akhir (Bobot 40%)</span>
+        <h1>Panduan Proyek Akhir (<i>Capstone</i>): Publikasi Game Edukatif Siap Main</h1>
+        <p class="m5-sub">
+          Kumpulkan <b>1 tautan game aktif di GD.games</b> dan <b>1 lembar
+          evaluasi kelas (1 halaman)</b> sebagai bukti penguasaan utuh seluruh
+          program microcredential.
+        </p>
+      </div>
+    </div>
+
+    <section class="m5-sec">
+      <div class="m5-sec-h">
+        <span class="m5-num">01</span>
+        <h2>Pilih Satu Jalur Produk yang Paling Nyaman Bagi Anda</h2>
+      </div>
+      <div class="m5-grid-2">
+        <div class="m5-card">
+          <span class="m5-card-k">Rekomendasi Utama Non-IT</span>
+          <h3>Jalur A: Adaptasi <i>EcoSort 2D</i></h3>
+          <p>
+            Modifikasi langsung proyek berjalan <code>EcoSort2D</code> dari
+            Modul 2&ndash;4 dengan mengganti judul, gambar objek, label
+            kategori, umpan balik, dan kuis refleksi sesuai mata pelajaran Anda
+            (misalnya: pilah kalimat aktif/pasif, pilah bilangan prima/komposit,
+            atau pilah hewan herbivora/karnivora).
+          </p>
+        </div>
+        <div class="m5-card">
+          <span class="m5-card-k alt">Opsional Eksploratif</span>
+          <h3>Jalur B: Karya Mandiri Baru</h3>
+          <p>
+            Membangun dan menerbitkan game edukatif baru sesuai rancangan GDD
+            Tugas 1 Anda dengan mekanik pilihan sendiri (kuis pilihan ganda,
+            cocokkan kartu, atau petualangan ringan) yang memenuhi alur 3 layar
+            lengkap.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="m5-sec">
+      <div class="m5-sec-h">
+        <span class="m5-num">02</span>
+        <h2>Format Pengumpulan (Hanya 2 Item Ringkas)</h2>
+      </div>
+      <ol class="m5-list">
+        <li><b>Tautan Game Aktif di GD.games:</b> tempel tautan <code>https://gd.games/...</code> yang bisa langsung dimainkan di browser tanpa perlu login atau mengunduh berkas.</li>
+        <li><b>Lembar Evaluasi &amp; Refleksi Kelas (1 halaman PDF/DOCX):</b> memuat identitas &amp; tujuan belajar, 3&ndash;5 soal <i>pre/post-test</i> singkat, 2 pertanyaan refleksi siswa, serta 2&ndash;3 catatan perbaikan hasil <i>playtesting</i>. Cara menyusunnya ada di bagian 03.</li>
+      </ol>
+    </section>
+
+    <section class="m5-sec">
+      <div class="m5-sec-h">
+        <span class="m5-num">03</span>
+        <h2>Cara Menyusun Lembar Evaluasi Kelas (1 Halaman)</h2>
+      </div>
+      <p class="m5-p">
+        Skor tinggi di dalam game belum tentu berarti siswa paham konsepnya.
+        Lembar ini membantu Anda membuktikan dampak belajar dengan cara
+        sederhana: bandingkan jawaban siswa <b>sebelum</b> dan <b>sesudah</b>
+        bermain. Tulis di Word atau Google Docs, cukup satu halaman, lalu
+        simpan sebagai PDF atau DOCX.
+      </p>
+      <div class="m5-tbl-wrap">
+        <table class="m5-tbl">
+          <thead>
+            <tr><th>Bagian</th><th>Isi</th><th>Contoh (<i>EcoSort</i>)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Identitas &amp; Tujuan</td>
+              <td>Mata pelajaran, jenjang, 1 tujuan belajar, dan cara pakai di kelas (berapa menit, kapan).</td>
+              <td>IPA kelas 4; siswa dapat membedakan sampah organik dan anorganik; 10 menit sebagai latihan penguatan.</td>
+            </tr>
+            <tr>
+              <td>2. 3&ndash;5 Soal <i>Pre-Test</i> &amp; <i>Post-Test</i></td>
+              <td>Soal singkat yang sama (atau setara) diberikan sebelum dan sesudah bermain. Pakai contoh baru yang tidak ada di game.</td>
+              <td>Kelompokkan: kulit jeruk, sedotan plastik, daun kering, kaca, sisa nasi.</td>
+            </tr>
+            <tr>
+              <td>3. 2 Pertanyaan Refleksi Siswa</td>
+              <td>Pertanyaan terbuka tentang apa yang dipelajari dan apa yang perlu diperbaiki.</td>
+              <td>&ldquo;Konsep apa yang paling kamu ingat setelah bermain?&rdquo; &ldquo;Bagian mana yang paling seru atau perlu diperbaiki?&rdquo;</td>
+            </tr>
+            <tr>
+              <td>4. Catatan <i>Playtesting</i></td>
+              <td>2&ndash;3 hal yang Anda ubah setelah uji main (Unit 5.1 dan praktikum Unit 5.3 Langkah 1).</td>
+              <td>Gaya jatuh diturunkan dari 60 ke 45; ukuran huruf petunjuk diperbesar.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="m5-callout">
+        <b>Tip di kelas:</b> setelah siswa bermain, sisihkan 3 menit untuk
+        membahas bersama kesalahan yang paling sering muncul di game, lalu
+        berikan <i>post-test</i>. Hasil sebelum&ndash;sesudah ini boleh
+        dirangkum singkat di lembar yang sama bila sudah diuji ke siswa.
+      </div>
+    </section>
+
+    <section class="m5-sec">
+      <div class="m5-sec-h">
+        <span class="m5-num">04</span>
+        <h2>Rubrik Penilaian Proyek Akhir (Skala 100)</h2>
+      </div>
+      <div class="m5-tbl-wrap">
+        <table class="m5-tbl">
+          <thead>
+            <tr>
+              <th>Kriteria Penilaian</th>
+              <th>Bobot</th>
+              <th>Indikator Sangat Baik (86&ndash;100)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Keselarasan Pedagogi &amp; Ketepatan Materi</td>
+              <td><b>25%</b></td>
+              <td>Tujuan belajar menyatu dengan tindakan bermain; materi akurat tanpa kekeliruan konsep; tersedia umpan balik <i>graceful failure</i> yang mendidik.</td>
+            </tr>
+            <tr>
+              <td>2. Kualitas Visual, UI, &amp; Kemudahan Main</td>
+              <td><b>25%</b></td>
+              <td>Tampilan rapi dan kontras; tulisan mudah dibaca di laptop maupun ponsel; alur 3 layar (<code>Menu</code> &rarr; <code>Gameplay</code> &rarr; <code>GameOver</code>) jelas tanpa membingungkan.</td>
+            </tr>
+            <tr>
+              <td>3. Fungsionalitas Mekanika, Skor, Nyawa, &amp; Kuis</td>
+              <td><b>30%</b></td>
+              <td>Tautan GD.games langsung dapat dimainkan lancar tanpa macet; interaksi (<i>Draggable</i>/tombol), skor, nyawa/waktu, audio, kuis refleksi, dan tombol <b>Main Lagi</b> bekerja tepat.</td>
+            </tr>
+            <tr>
+              <td>4. Lembar Evaluasi Kelas &amp; Catatan <i>Playtest</i></td>
+              <td><b>20%</b></td>
+              <td>Tersedia 3&ndash;5 soal <i>pre/post-test</i> relevan, 2 pertanyaan refleksi siswa, serta bukti perbaikan konkret berdasarkan hasil uji main.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="m5-foot">
+      <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+      <span>Modul 5 &middot; Panduan Proyek Akhir</span>
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .m5-doc ============ -->

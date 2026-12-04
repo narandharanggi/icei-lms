@@ -1,0 +1,174 @@
+>>1. Sebuah aktivitas bermain dapat dikategorikan sebagai sistem game edukatif yang utuh apabila memiliki capaian pembelajaran yang jelas serta memuat tiga komponen utama sistem game, yaitu ....<<
+
+( ) cerita fiksi, grafik tiga dimensi, dan musik latar yang menarik
+(x) konflik artifisial (tantangan), aturan tertentu (rules), dan hasil akhir yang terukur (quantifiable outcome)
+( ) papan peringkat (leaderboard), lencana penghargaan (badges), dan batas waktu pengerjaan
+( ) lembar kerja siswa, soal pilihan ganda, dan nilai ujian akhir
+
+>>2. Selain game penuh, terdapat konsep "playful learning" (pembelajaran bermuatan bermain). Pernyataan yang paling tepat menggambarkan konsep playful learning adalah ....<<
+
+( ) aktivitas bermain bebas tanpa tujuan pembelajaran maupun aturan sama sekali
+( ) ujian akhir sekolah yang dilaksanakan menggunakan perangkat komputer
+(x) aktivitas pembelajaran yang menyertakan satu atau beberapa elemen game untuk membantu pembelajar membangun model mental, meskipun belum tentu memuat seluruh elemen formal sebuah game
+( ) pemberian hukuman kepada siswa yang gagal menjawab pertanyaan kuis di kelas
+
+>>3. Sebuah game edukatif menyajikan informasi penting tepat pada saat siswa membutuhkannya untuk memecahkan masalah (just-in-time), memberikan bantuan bertahap (scaffolding) ketika siswa kesulitan, lalu memudarkan bantuan tersebut (fading) saat penguasaan siswa meningkat. Prinsip desain ini berakar pada ....<<
+
+(x) Fondasi Kognitif (Cognitive Foundations)
+( ) Fondasi Sosiokultural murni tanpa pemrosesan informasi
+( ) Gamifikasi Eksternal (Extrinsic Gamification)
+( ) Desain Estetika Audio (Musical Score)
+
+>>4. Dalam fondasi motivasional, apabila mekanisme permainan tidak terhubung secara erat dengan konsep materi pelajaran, siswa sering kali mencari celah atau menebak-nebak secara acak agar cepat menang tanpa mempelajari materinya. Fenomena ini disebut sebagai ....<<
+
+( ) productive failure
+( ) dynamic assessment
+( ) high-road transfer
+(x) gaming the system
+
+>>5. Dalam perancangan emosional (emotional design) pada fondasi afektif, elemen visual tertentu terbukti mampu memicu emosi positif yang memperluas kapasitas kognitif dan meningkatkan pemahaman siswa, yaitu penggunaan ....<<
+
+( ) bentuk runcing tajam dengan warna gelap monokrom
+(x) bentuk membulat (round shapes) dan warna hangat (warm colors)
+( ) teks panjang berukuran kecil tanpa ilustrasi visual
+( ) animasi latar belakang yang berkedip cepat di seluruh layar
+
+>>6. Dalam struktur pembelajaran di dalam ruang permainan (Magic Circle), interaksi inti yang terjadi secara berulang dan memicu keterlibatan kognitif, afektif, perilaku, serta sosiokultural pembelajar berjalan melalui siklus tiga tahap, yaitu ....<<
+
+( ) Perencanaan (Planning) - Pelaksanaan (Action) - Evaluasi Akhir (Final Test)
+( ) Materi (Content) - Latihan Soal (Drill) - Pemberian Skor (Scoring)
+(x) Tantangan (Challenge) - Respons Pemain (Response) - Umpan Balik Sistem (Feedback)
+( ) Aturan (Rules) - Hukuman (Punishment) - Hadiah (Reward)
+
+>>7. Seorang guru memindahkan 20 soal latihan pilihan ganda dari buku cetak ke dalam aplikasi kuis daring, lalu menambahkan fitur hitung mundur waktu, poin bintang, dan papan peringkat (leaderboard) tanpa mengubah bentuk tugas belajarnya. Pendekatan yang dilakukan guru tersebut termasuk ke dalam kategori ....<<
+
+( ) Game Edukatif (Educational Game)
+( ) Game-Based Learning (GBL)
+( ) Epistemic Game
+(x) Gamifikasi (Gamification)
+
+>>8. Dalam kerangka perancangan MDA, komponen yang berada di bawah kendali langsung perancang (seperti aturan permainan, atribut materi pada objek, aksi yang diizinkan kepada pemain, dan syarat menang atau kalah) disebut sebagai ....<<
+
+(x) Mechanics (M)
+( ) Dynamics (D)
+( ) Aesthetics (A)
+( ) Flow Channel
+
+>>9. Ketika game dimainkan oleh siswa (run-time), aturan dan objek yang telah dirancang pembuat game berinteraksi dengan keputusan pemain, menghasilkan perilaku sistem seperti siklus umpan balik (feedback loop), tekanan waktu, serta munculnya bantuan saat pemain kesulitan. Dalam kerangka MDA, perilaku saat dimainkan ini merupakan komponen ....<<
+
+( ) Mechanics (M)
+(x) Dynamics (D)
+( ) Aesthetics (A)
+( ) Subject Matter Outline
+
+>>10. Agar perancang tidak terjebak pada kata "seru" (fun) yang terlalu abstrak, kerangka MDA merinci delapan taksonomi Aesthetics. Apabila sebuah game edukatif dirancang agar siswa merasakan kepuasan saat menyelidiki sifat objek baru dan kebebasan merancang solusi kreatif mereka sendiri, maka dua target Aesthetics utama yang dituju adalah ....<<
+
+( ) Submission dan Fellowship
+( ) Sensation dan Submission
+(x) Discovery dan Expression
+( ) Narrative dan Routine
+
+>>11. Ketika merancang game edukatif menggunakan dua lensa perspektif MDA, urutan berpikir yang tepat saat MERENCANAKAN konsep dibanding saat MENYUSUN aturan dan objek permainannya adalah ....<<
+
+( ) Merencanakan konsep dari Mechanics - Dynamics - Aesthetics, lalu menyusun objek dari Aesthetics - Dynamics - Mechanics
+( ) Merencanakan dan menyusun game cukup dengan berfokus pada tampilan visual tanpa perlu mengatur aturan
+( ) Merencanakan objek dan tombol di layar terlebih dahulu, baru menentukan tujuan pembelajaran setelah game selesai dibuat
+(x) Merencanakan konsep dari Aesthetics dan Tujuan Belajar (A) - Dynamics (D) - Mechanics (M), lalu menyusun objek dari Mechanics (M) - Dynamics (D) - Aesthetics (A)
+
+>>12. Untuk menjaga pemain tetap berada di jalur tantangan optimal (Flow) dan tidak kewalahan di awal permainan, terdapat tiga prinsip penyeimbangan (balancing) pada sistem game edukatif, yaitu ....<<
+
+(x) memberikan penghargaan lebih sering saat kurva belajar paling curam, membatasi pilihan di awal lalu meningkatkannya secara bertahap (ramping choices), serta merancang antarmuka yang transparan (transparent UI)
+( ) membuka seluruh alat dan pilihan sejak level pertama, menyembunyikan petunjuk tombol, dan memberikan hadiah hanya di akhir permainan
+( ) membuat tingkat kesulitan yang sama rata dari awal hingga akhir level tanpa umpan balik penjelasan
+( ) mengurangi waktu bermain secara drastis setiap kali siswa melakukan kesalahan pada percobaan pertama
+
+>>13. Seorang guru Biologi merancang game simulasi ekosistem dengan aturan interaksi antarspesies yang sangat presisi dan berharap seluruh siswa merasakan kepuasan intelektual yang seragam. Namun saat dimainkan di kelas, sekelompok siswa justru merasa cemas karena gaya bermain mereka yang impulsif. Berdasarkan relasi Designer - Design - Play - Experience dalam kerangka DPE, mengapa fenomena ini terjadi?<<
+
+( ) Guru melakukan kesalahan teknis dalam menyusun media sehingga aturan gagal dijalankan
+(x) Guru hanya memiliki kendali langsung atas lapisan Design, sedangkan Play merupakan pengalaman yang dimediasi karakteristik individual siswa sehingga memunculkan Experience yang beragam
+( ) Guru mengabaikan lapisan Technology sehingga perangkat sekolah membatasi terciptanya emosi positif siswa
+( ) Guru gagal merancang narasi, padahal narasi adalah satu-satunya lapisan yang menentukan emosi pemain
+
+>>14. Tim pengembang game sejarah mendapati benturan desain: mekanisme pertempuran cepat (Gameplay Layer) yang sangat seru menuntut siswa menang dalam 3 menit, tetapi memotong fakta historis penting tentang perundingan diplomasi yang wajib dipelajari sesuai kurikulum (Learning Layer). Sesuai pedoman resolusi konflik antarlapisan DPE, langkah keputusan apa yang wajib diambil?<<
+
+( ) Mengorbankan tujuan pembelajaran sejarah demi mempertahankan keseruan mekanisme bermain
+( ) Mengubah narasi cerita agar sejarah tampak fiktif sehingga siswa tidak bingung
+(x) Menyesuaikan mekanisme gameplay agar tunduk pada capaian belajar, karena Learning Layer adalah lapisan teratas yang paling tidak boleh mengalah (least malleable)
+( ) Mengganti perangkat teknologi agar pertempuran dan perundingan berjalan bersamaan
+
+>>15. Dalam menyusun rancangan game edukasi Matematika, seorang perancang menuliskan bahwa "Aesthetics" permainannya adalah grafis tiga dimensi yang indah dan musik megah. Evaluator mengoreksi pemahaman tersebut menggunakan kerangka DPE. Mengapa kerangka DPE secara eksplisit mengganti istilah "Aesthetics" dari MDA menjadi "Affect" pada lapisan Gameplay Layer?<<
+
+( ) Karena istilah estetika hanya berlaku untuk karya seni rupa murni, bukan untuk media pembelajaran
+( ) Karena game edukasi tidak membutuhkan elemen visual grafis dan musik latar sama sekali
+( ) Agar istilah tersebut dapat diselaraskan dengan fungsi pengaturan variabel pada perangkat lunak
+(x) Untuk menegaskan bahwa esensinya adalah respons emosional dan psikologis siswa (seperti rasa penasaran, tertantang, atau puas) akibat aturan main, bukan sekadar keindahan grafis
+
+>>16. Seorang desainer game komersial diminta membantu sekolah merancang game pembelajaran sains dan bersikeras hanya menggunakan kerangka MDA murni tanpa kerangka DPE karena menganggap keduanya identik. Kelemahan mendasar yang berisiko muncul jika hanya mengandalkan MDA murni adalah ....<<
+
+(x) MDA berfokus pada optimalisasi kesenangan game hiburan dan tidak memiliki kosakata terpadu untuk mengintegrasikan capaian pedagogis, narasi edukatif, dan antarmuka pembelajaran
+( ) MDA tidak dapat diterapkan pada pembuatan game digital modern
+( ) MDA melarang penggunaan sistem skor dan pencatatan nyawa bagi pemain
+( ) MDA hanya dapat diterapkan pada permainan papan fisik (board game)
+
+>>17. Sebuah game edukasi Fisika memiliki materi yang akurat dan mekanika teka-teki yang baik, tetapi saat dimainkan siswa kebingungan karena tombol terlalu kecil, petunjuk rumus tertutup animasi, dan tidak ada tombol kembali sehingga siswa menyerah sebelum mencapai materi inti. Berdasarkan kerangka DPE, kegagalan ini berakar pada ketidakmampuan perancang menyelaraskan ....<<
+
+( ) elemen Pedagogy pada Learning Layer yang terlalu rumit bagi siswa
+(x) elemen User Interface pada User Experience Layer yang menghambat Interactivity sehingga menggagalkan terciptanya Engagement
+( ) elemen Narrative pada Storytelling Layer yang tidak memiliki konflik dramatis
+( ) elemen Dynamics pada Gameplay Layer yang durasinya terlalu lambat
+
+>>18. Seorang guru ingin menguji ide game matematika interaktif secara cepat sebelum membuatnya dalam bentuk aplikasi digital dengan cara membuat kartu cetak dan papan kertas (paper prototype). Bagaimana kerangka DPE memandang peran Technology Layer pada prototipe kertas tersebut?<<
+
+( ) Prototipe kertas menyalahi kerangka DPE karena DPE hanya berlaku untuk perangkat lunak digital
+( ) Prototipe kertas tidak memiliki lapisan Technology dan langsung melompat ke lapisan Gameplay
+(x) Kertas dan papan berfungsi sebagai Technology Layer untuk memvalidasi Learning Layer dan Gameplay secara cepat, meskipun antarmukanya berbeda saat dipindahkan ke media digital
+( ) Media fisik membuat lapisan Storytelling tidak dapat diuji secara valid
+
+>>19. Sebelum produksi game edukasi dimulai, seorang perancang menghabiskan 4 bulan menyusun dokumen rancangan setebal 350 halaman yang mendikte setiap detail dialog dan animasi. Saat diuji coba, siswa merasa mekanika utamanya membosankan, tetapi perancang menolak mengubahnya karena sudah tertulis resmi di dokumen. Kesalahan utama perancang tersebut adalah ....<<
+
+( ) menggunakan format berkas digital alih-alih mencetaknya menjadi buku panduan
+( ) tidak menyertakan rumus algoritma teknis pada setiap bab dokumen
+( ) menyusun dokumen terlalu singkat sehingga tim produksi kekurangan data
+(x) terjebak dalam Doorstop Syndrome dan melupakan hakikat GDD sebagai living document yang cair dan wajib beradaptasi terhadap hasil uji main (playtesting)
+
+>>20. Seorang guru mempresentasikan proposal game membaca kepada kepala sekolah: "Game kami adalah media edukasi digital berbasis gamifikasi abad 21 yang memanfaatkan teknologi interaktif untuk meningkatkan literasi secara komprehensif." Kepala sekolah kesulitan membayangkan cara mainnya. Perbaikan elevator pitch yang paling tepat untuk One-Sheet Proposal adalah ....<<
+
+(x) menggunakan formula komparasi konkret "X bertemu Y" yang langsung menggambarkan mekanika inti, misalnya "Scrabble bertemu Tetris; siswa menyusun balok huruf yang jatuh menjadi kata sebelum menumpuk"
+( ) membacakan seluruh rancangan Ten-Page Design Document dari halaman pertama hingga terakhir
+( ) menambahkan rincian anggaran server dan spesifikasi perangkat keras
+( ) mengganti istilah "game" menjadi "lembar kerja elektronik" tanpa mengubah isi uraian
+
+>>21. Saat mengadaptasi struktur Ten-Page Design Document untuk game edukasi IPA tentang rantai makanan, seorang guru bingung mengisi bagian Power-ups serta Enemies dan Bosses karena materi tersebut tidak mengandung unsur kekerasan atau senjata. Adaptasi pedagogis yang paling tepat untuk kedua komponen tersebut adalah ....<<
+
+( ) menghapus total kedua bagian tersebut tanpa menggantinya dengan elemen desain lain
+(x) mengadaptasi Power-ups menjadi instrumen bantuan belajar (scaffolding atau hints), serta Enemies dan Bosses menjadi rintangan miskonsepsi siswa dan tugas unjuk kerja integratif
+( ) mengubah Power-ups menjadi senjata peluru dan Enemies menjadi monster luar angkasa
+( ) mengganti kedua bagian tersebut dengan daftar nilai ulangan harian siswa
+
+>>22. Sebuah game matematika dirancang dengan alur berikut: pemain mengendarai mobil balap di lintasan, lalu setiap 30 detik mobil berhenti mendadak dan muncul jendela kuis pilihan ganda teks tentang pecahan; jika benar, mobil kembali melaju. Mengapa rancangan ini dikritik mengalami sindrom "Chocolate-Coated Cabbage"?<<
+
+( ) Karena tema mobil balap tidak cocok untuk semua jenjang usia siswa
+( ) Karena jeda waktu 30 detik terlalu singkat untuk membaca soal pecahan
+(x) Karena mekanika bermainnya bersifat eksogen; aksi mengemudi mobil tidak memiliki keterkaitan intrinsik dengan pemahaman konsep pecahan
+( ) Karena game tersebut belum dilengkapi papan peringkat antarsiswa
+
+>>23. Seorang guru Sejarah merumuskan tujuan belajar: "Siswa mampu mengevaluasi (C5) keabsahan sumber sejarah primer dan sekunder." Di dalam game, guru menetapkan mekanika utama berupa menembak balon bertuliskan tahun peristiwa sejarah secepat mungkin. Kelemahan paling mendasar dari rancangan tersebut adalah ....<<
+
+( ) game sejarah seharusnya selalu berbentuk permainan kartu fisik
+( ) siswa tidak diberikan batasan jumlah percobaan saat menembak balon
+( ) balon bukan representasi visual yang menarik untuk pelajaran sejarah
+(x) mekanika menembak balon hanya melatih refleks motorik dan hafalan (C1), sehingga terjadi ketidakselarasan antara Learning Mechanics dengan target kognitif evaluasi (C5)
+
+>>24. Pada game pemilahan zat kimia, ketika siswa keliru memasukkan larutan ke wadah yang salah, sistem membunyikan sirine keras, menampilkan layar merah "KAMU GAGAL TOTAL! NILAI 0!", dan memaksa siswa mengulang dari awal babak 1 sehingga siswa enggan mencoba lagi. Perbaikan umpan balik yang sesuai dengan prinsip Graceful Failure adalah ....<<
+
+(x) menyajikan konsekuensi visual yang wajar, memberikan umpan balik formatif yang menjelaskan alasan ilmiah kekeliruannya, serta menyediakan kesempatan mencoba kembali (retry)
+( ) menghapus seluruh kondisi salah agar siswa selalu menang tanpa rintangan
+( ) menambahkan waktu hukuman menunggu selama 5 menit sebelum boleh mencoba lagi
+( ) mengurangi jumlah variasi larutan menjadi satu jenis saja
+
+>>25. Dalam rancangan studi kasus EcoSort (Petualangan Pilah Sampah), Level 1 menyajikan apel dan botol plastik dengan petunjuk kedip warna tong yang aktif, sedangkan Level 2 mulai memasukkan kertas, kardus, dan stik kayu sembari menarik petunjuk warna secara bertahap. Strategi perancangan pada Level 2 tersebut menggabungkan dua prinsip penting, yaitu ....<<
+
+( ) gamifikasi eksogen dan peningkatan hukuman skor
+(x) pengujian miskonsepsi spesifik siswa (sering mengira kertas sebagai anorganik) dan pemudaran bantuan bertahap (fading)
+( ) penghapusan siklus umpan balik dan pembatasan kontrol layar sentuh
+( ) peningkatan beban kognitif luar (extraneous cognitive load) agar permainan lebih rumit

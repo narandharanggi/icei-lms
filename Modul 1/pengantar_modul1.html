@@ -1,0 +1,600 @@
+<!-- ============================================================= -->
+<!-- MODUL 1 - BAGIAN 1/3: PENGANTAR MODUL                         -->
+<!-- Desain Minimalis & Lucu terinspirasi TinyHandsPlay.           -->
+<!-- Tempel MULAI dari <style> hingga akhir <div class="th-m1">    -->
+<!-- ke editor Raw HTML Open edX Studio.                           -->
+<!-- Font px !important, murni ASCII + entitas HTML, tanpa script. -->
+<!-- ============================================================= -->
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap");
+
+  .th-m1 {
+    --bg-a: #e5dcff;
+    --bg-b: #d2edf4;
+    --bg-c: #ffe4d4;
+    --bg-d: #d4f3e2;
+    --surface: rgba(255, 255, 255, 0.95);
+    --tile: #f6f2fd;
+    --tip-bg: #fff6e5;
+    --tip-bd: #ffe2ae;
+    --ink: #3d3d3d;
+    --ink-head: #4b3f9e;
+    --ink-muted: #6f6964;
+    --purple: #7c6bbf;
+    --purple-soft: #eee8fa;
+    --purple-dark: #5a4fa3;
+    --green-1: #2b8445;
+    --green-2: #246f3a;
+    --green-chk: #2e9a5a;
+    --font-disp: "Fredoka", "Nunito", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: linear-gradient(
+      135deg,
+      var(--bg-a) 0%,
+      var(--bg-b) 35%,
+      var(--bg-c) 70%,
+      var(--bg-d) 100%
+    ) !important;
+    color: var(--ink) !important;
+    font-family: var(--font-body) !important;
+    font-size: 16px !important;
+    line-height: 1.72 !important;
+    font-weight: 600 !important;
+    font-style: normal !important;
+    text-transform: none !important;
+    text-align: left !important;
+    letter-spacing: normal !important;
+    padding: 32px 20px 48px !important;
+    margin: 0 auto !important;
+    border-radius: 24px !important;
+    box-sizing: border-box !important;
+    -webkit-font-smoothing: antialiased;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  .th-m1 * {
+    box-sizing: border-box !important;
+  }
+  .th-m1 .th-wrap {
+    max-width: 780px !important;
+    margin: 0 auto !important;
+  }
+  .th-m1 p,
+  .th-m1 h1,
+  .th-m1 h2,
+  .th-m1 h3 {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-style: normal !important;
+    text-transform: none !important;
+  }
+  .th-m1 b,
+  .th-m1 strong {
+    font-weight: 800 !important;
+    color: #2d2d2d !important;
+    font-size: inherit !important;
+  }
+  .th-m1 i,
+  .th-m1 em {
+    font-style: italic !important;
+    font-weight: inherit !important;
+    font-size: inherit !important;
+  }
+
+  /* Trust / highlight strip */
+  .th-m1 .th-strip {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 8px 18px !important;
+    margin-bottom: 18px !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+  .th-m1 .th-strip li {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    font-family: var(--font-body) !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    color: var(--purple-dark) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+  .th-m1 .th-chk {
+    width: 18px !important;
+    height: 18px !important;
+    border-radius: 999px !important;
+    background: var(--green-chk) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: none !important;
+  }
+
+  /* Hero Card (Eco Green - TinyHandsPlay style) */
+  .th-m1 .th-hero {
+    display: flex !important;
+    align-items: center !important;
+    gap: 28px !important;
+    background: linear-gradient(
+      135deg,
+      var(--green-1),
+      var(--green-2)
+    ) !important;
+    color: #ffffff !important;
+    border-radius: 28px !important;
+    padding: 32px 34px !important;
+    box-shadow: 0 10px 28px rgba(40, 140, 70, 0.26) !important;
+  }
+  .th-m1 .th-hero-art {
+    flex: none !important;
+    width: 150px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .th-m1 .th-hero-body {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+  .th-m1 .th-pill-top {
+    display: inline-block !important;
+    background: rgba(255, 255, 255, 0.94) !important;
+    color: var(--green-2) !important;
+    font-family: var(--font-body) !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    padding: 4px 14px !important;
+    border-radius: 999px !important;
+    margin-bottom: 12px !important;
+  }
+  .th-m1 .th-hero h1 {
+    font-family: var(--font-disp) !important;
+    font-size: 32px !important;
+    line-height: 1.15 !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.12) !important;
+  }
+  .th-m1 .th-hero-sub {
+    font-family: var(--font-body) !important;
+    font-size: 16px !important;
+    line-height: 1.58 !important;
+    font-weight: 700 !important;
+    color: rgba(255, 255, 255, 0.95) !important;
+    margin-top: 10px !important;
+  }
+  .th-m1 .th-badges {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    margin-top: 16px !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+  .th-m1 .th-badges li {
+    display: inline-block !important;
+    font-family: var(--font-body) !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    background: rgba(0, 0, 0, 0.12) !important;
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.45) !important;
+    padding: 5px 13px !important;
+    border-radius: 999px !important;
+    margin: 0 !important;
+    list-style: none !important;
+  }
+
+  /* Main White Card */
+  .th-m1 .th-card {
+    margin-top: 22px !important;
+    background: var(--surface) !important;
+    border-radius: 28px !important;
+    padding: 30px 32px !important;
+    box-shadow: 0 6px 24px rgba(90, 70, 140, 0.08) !important;
+  }
+  .th-m1 .th-card h2 {
+    font-family: var(--font-disp) !important;
+    font-size: 23px !important;
+    line-height: 1.25 !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+    margin-bottom: 14px !important;
+  }
+  .th-m1 .th-p {
+    font-family: var(--font-body) !important;
+    font-size: 16px !important;
+    line-height: 1.75 !important;
+    font-weight: 600 !important;
+    color: var(--ink) !important;
+  }
+  .th-m1 .th-p + .th-p {
+    margin-top: 14px !important;
+  }
+
+  /* Soft Lavender Bento Tiles */
+  .th-m1 .th-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 14px !important;
+    margin-top: 22px !important;
+  }
+  .th-m1 .th-tile {
+    background: var(--tile) !important;
+    border-radius: 20px !important;
+    padding: 18px 20px !important;
+  }
+  .th-m1 .th-tile-top {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin-bottom: 8px !important;
+  }
+  .th-m1 .th-ico {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(90, 70, 140, 0.08) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: none !important;
+  }
+  .th-m1 .th-tile h3 {
+    font-family: var(--font-disp) !important;
+    font-size: 17px !important;
+    line-height: 1.3 !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+  }
+  .th-m1 .th-tile p {
+    font-family: var(--font-body) !important;
+    font-size: 14.5px !important;
+    line-height: 1.65 !important;
+    font-weight: 600 !important;
+    color: #4b485a !important;
+  }
+
+  /* Warm Cream Callout (Tips style) */
+  .th-m1 .th-tip {
+    margin-top: 22px !important;
+    background: var(--tip-bg) !important;
+    box-shadow: inset 0 0 0 1.5px var(--tip-bd) !important;
+    border-radius: 20px !important;
+    padding: 20px 22px !important;
+  }
+  .th-m1 .th-tip-head {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin-bottom: 8px !important;
+  }
+  .th-m1 .th-tip h3 {
+    font-family: var(--font-disp) !important;
+    font-size: 18px !important;
+    line-height: 1.3 !important;
+    font-weight: 700 !important;
+    color: #8a5200 !important;
+  }
+  .th-m1 .th-tip p {
+    font-family: var(--font-body) !important;
+    font-size: 15px !important;
+    line-height: 1.7 !important;
+    font-weight: 600 !important;
+    color: #5c4626 !important;
+  }
+  .th-m1 .th-tip b {
+    color: #5c3500 !important;
+  }
+
+  /* Footer pill */
+  .th-m1 .th-foot {
+    margin-top: 20px !important;
+    padding-top: 16px !important;
+    border-top: 1.5px dashed rgba(90, 70, 140, 0.18) !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px 14px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    color: #716a84 !important;
+  }
+  .th-m1 .th-foot-tag {
+    background: var(--purple-soft) !important;
+    color: var(--purple-dark) !important;
+    padding: 4px 12px !important;
+    border-radius: 999px !important;
+    font-size: 12.5px !important;
+    font-weight: 800 !important;
+  }
+
+  @media (max-width: 680px) {
+    .th-m1 {
+      padding: 20px 14px 32px !important;
+      border-radius: 18px !important;
+    }
+    .th-m1 .th-hero {
+      flex-direction: column !important;
+      text-align: center !important;
+      padding: 26px 22px !important;
+      gap: 18px !important;
+    }
+    .th-m1 .th-badges {
+      justify-content: center !important;
+    }
+    .th-m1 .th-card {
+      padding: 24px 20px !important;
+      border-radius: 22px !important;
+    }
+    .th-m1 .th-hero h1 {
+      font-size: 26px !important;
+    }
+    .th-m1 .th-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+  @media print {
+    .th-m1 {
+      background: #ffffff !important;
+      padding: 0 !important;
+    }
+    .th-m1 .th-hero,
+    .th-m1 .th-card,
+    .th-m1 .th-tile,
+    .th-m1 .th-tip {
+      break-inside: avoid;
+    }
+  }
+</style>
+
+<div class="th-m1">
+  <div class="th-wrap">
+    <!-- TRUST / QUICK STRIP -->
+    <ul class="th-strip">
+      <li>
+        <span class="th-chk" aria-hidden="true">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
+            <path
+              d="M2.5 6.2L5 8.7L9.5 3.5"
+              stroke="#FFFFFF"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        Tanpa coding
+      </li>
+      <li>
+        <span class="th-chk" aria-hidden="true">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
+            <path
+              d="M2.5 6.2L5 8.7L9.5 3.5"
+              stroke="#FFFFFF"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        Ramah pemula
+      </li>
+      <li>
+        <span class="th-chk" aria-hidden="true">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
+            <path
+              d="M2.5 6.2L5 8.7L9.5 3.5"
+              stroke="#FFFFFF"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        Lintas mata pelajaran
+      </li>
+      <li>
+        <span class="th-chk" aria-hidden="true">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
+            <path
+              d="M2.5 6.2L5 8.7L9.5 3.5"
+              stroke="#FFFFFF"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        Studi kasus EcoSort
+      </li>
+    </ul>
+
+    <!-- HERO FEATURE CARD -->
+    <div class="th-hero">
+      <div class="th-hero-art" aria-hidden="true">
+        <svg width="144" height="128" viewBox="0 0 144 128" fill="none">
+          <!-- Soft floating sparkle & leaf -->
+          <circle cx="30" cy="24" r="6" fill="#FFE07D" />
+          <circle cx="116" cy="22" r="5" fill="#9EE6FF" />
+          <path
+            d="M72 14C80 14 86 20 86 28C78 28 72 22 72 14Z"
+            fill="#A7F3B5"
+          />
+          <!-- Left bin (blue) -->
+          <rect x="14" y="54" width="34" height="52" rx="10" fill="#4BA3F7" />
+          <rect x="10" y="46" width="42" height="11" rx="5.5" fill="#77BEFF" />
+          <circle cx="26" cy="76" r="2.6" fill="#1E3A5F" />
+          <circle cx="36" cy="76" r="2.6" fill="#1E3A5F" />
+          <path
+            d="M27 83C29 86 33 86 35 83"
+            stroke="#1E3A5F"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+          <!-- Center bin (mint green, taller hero bin) -->
+          <rect x="52" y="46" width="40" height="60" rx="12" fill="#52D17A" />
+          <rect x="47" y="38" width="50" height="12" rx="6" fill="#88ECA6" />
+          <circle cx="65" cy="72" r="3" fill="#164A29" />
+          <circle cx="79" cy="72" r="3" fill="#164A29" />
+          <path
+            d="M67 80C70 84 74 84 77 80"
+            stroke="#164A29"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          />
+          <!-- Right bin (sunny amber) -->
+          <rect x="96" y="54" width="34" height="52" rx="10" fill="#FFB938" />
+          <rect x="92" y="46" width="42" height="11" rx="5.5" fill="#FFD36E" />
+          <circle cx="108" cy="76" r="2.6" fill="#5C3A00" />
+          <circle cx="118" cy="76" r="2.6" fill="#5C3A00" />
+          <path
+            d="M109 83C111 86 115 86 117 83"
+            stroke="#5C3A00"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+          <!-- Ground shadow -->
+          <ellipse cx="72" cy="112" rx="56" ry="7" fill="rgba(0,0,0,0.16)" />
+        </svg>
+      </div>
+      <div class="th-hero-body">
+        <span class="th-pill-top">Modul 1 &middot; Pengantar</span>
+        <h1>Merancang Game Edukatif dari Ide Jadi Cetak Biru</h1>
+        <p class="th-hero-sub">
+          Sebelum menyentuh perangkat lunak, yuk bangun fondasi pedagogi,
+          kerangka MDA &amp; DPE, serta Dokumen Desain Game (GDD) yang asyik dan
+          bermakna!
+        </p>
+        <ul class="th-badges">
+          <li>Pedagogi GBL</li>
+          <li>MDA &amp; DPE</li>
+          <li>Core Gameplay Loop</li>
+          <li>One-Sheet GDD</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- MAIN WHITE ARTICLE CARD -->
+    <div class="th-card">
+      <h2>Selamat Datang di Modul 1!</h2>
+      <p class="th-p">
+        Saat merencanakan pembuatan game edukatif, dorongan pertama yang sering
+        muncul adalah langsung membuka perangkat lunak pembuat game dan menata
+        tampilan layar. Padahal, kekuatan utama game pembelajaran tidak
+        ditentukan oleh kerumitan efek visual, melainkan oleh seberapa erat
+        <b>tujuan belajar menyatu dengan tindakan pemain</b> di dalam aturan
+        permainan.
+      </p>
+      <p class="th-p">
+        Di Modul 1 ini, pembahasan teknis perangkat lunak diabaikan terlebih
+        dahulu dan memusatkan perhatian pada fondasi perancangan. Anda akan
+        mengenal prinsip <i>Game-Based Learning</i> (GBL), membedah pengalaman
+        bermain dengan kerangka <b>MDA</b> dan <b>DPE</b>, menyusun siklus inti
+        bermain (<i>Core Gameplay Loop</i>), hingga merangkai
+        <b><i>Game Design Document</i> (GDD)</b> yang ringkas dan mudah
+        dipraktikkan.
+      </p>
+
+      <!-- TWO CUTE LAVENDER TILES -->
+      <div class="th-grid">
+        <div class="th-tile">
+          <div class="th-tile-top">
+            <span class="th-ico" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z"
+                  stroke="#7C6BBF"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M12 12L20 7.5M12 12V21M12 12L4 7.5"
+                  stroke="#7C6BBF"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <h3>Siapa Sasaran Modul Ini?</h3>
+          </div>
+          <p>
+            Guru, dosen, pengembang instruksional, dan mahasiswa tingkat pemula
+            dari berbagai bidang&mdash;tanpa perlu latar belakang pemrograman
+            sama sekali.
+          </p>
+        </div>
+
+        <div class="th-tile">
+          <div class="th-tile-top">
+            <span class="th-ico" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="9"
+                  stroke="#7C6BBF"
+                  stroke-width="2"
+                />
+                <path
+                  d="M12 7V12L15.5 14"
+                  stroke="#7C6BBF"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+            <h3>Fokus Utama Modul 1</h3>
+          </div>
+          <p>
+            Sepenuhnya berfokus pada perancangan pedagogis, dinamika bermain,
+            dan penyusunan cetak biru konsep&mdash;belum membahas teknis
+            <i>game engine</i> maupun pengkodean.
+          </p>
+        </div>
+      </div>
+
+      <!-- WARM CREAM TIP CALLOUT -->
+      <div class="th-tip">
+        <div class="th-tip-head">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M9 18H15M10 21H14M12 3C8.7 3 6 5.7 6 9C6 11.2 7.2 13.1 9 14.2V15.5C9 16.1 9.4 16.5 10 16.5H14C14.6 16.5 15 16.1 15 15.5V14.2C16.8 13.1 18 11.2 18 9C18 5.7 15.3 3 12 3Z"
+              stroke="#D97706"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <h3>Proyek Contoh Berkesinambungan: EcoSort</h3>
+        </div>
+        <p>
+          Sepanjang Modul 1 hingga Modul 5, kita menggunakan satu contoh nyata
+          yang utuh: <b>&ldquo;EcoSort: Petualangan Pilah Sampah&rdquo;</b>.
+          Pada Modul 1 ini, Anda akan melihat bagaimana ide game pilah sampah
+          dibedah memakai MDA, DPE, dan
+          <i>One-Sheet Game Design Document</i> untuk mata pelajaran atau bidang
+          Anda sendiri.
+        </p>
+      </div>
+
+      <div class="th-foot">
+        <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+        <span class="th-foot-tag">Modul 1 &middot; Pengantar (1/3)</span>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .th-m1 ============ -->

@@ -1,0 +1,878 @@
+<!-- ============================================================= -->
+<!-- MATERI UNIT 2.3: PAPAN SKOR, PETUNJUK, & TOMBOL ECOSORT      -->
+<!-- Berdasarkan materi_modul2.md (Bagian C), revisi 3 Des 2026:  -->
+<!-- cakupan dipusatkan pada dasar merakit EcoSort.               -->
+<!-- Tema minimalis-lucu selaras Modul 1, font px !important,     -->
+<!-- murni ASCII + entitas HTML, tanpa script.                    -->
+<!-- ============================================================= -->
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap");
+
+  .m2-doc {
+    --bg-a: #e5dcff;
+    --bg-b: #d2edf4;
+    --bg-c: #ffe4d4;
+    --bg-d: #d4f3e2;
+    --surface: rgba(255, 255, 255, 0.95);
+    --surface-soft: #f6f2fd;
+    --ink: #3d3d3d;
+    --ink-head: #4b3f9e;
+    --ink-soft: #4b485a;
+    --ink-muted: #716a84;
+    --accent: #7c6bbf;
+    --accent-dark: #5a4fa3;
+    --accent-soft: #eee8fa;
+    --hero-1: #c86428;
+    --hero-2: #a94e1b;
+    --tip-bg: #fff6e5;
+    --tip-bd: #ffe2ae;
+    --border: #e9e3f8;
+    --border-strong: #d8cef0;
+    --font-disp: "Fredoka", "Nunito", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-mono:
+      "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+    background: linear-gradient(
+      135deg,
+      var(--bg-a) 0%,
+      var(--bg-b) 35%,
+      var(--bg-c) 70%,
+      var(--bg-d) 100%
+    ) !important;
+    color: var(--ink) !important;
+    font-family: var(--font-body) !important;
+    font-size: 16px !important;
+    line-height: 1.74 !important;
+    font-weight: 600 !important;
+    font-style: normal !important;
+    text-transform: none !important;
+    text-align: left !important;
+    letter-spacing: normal !important;
+    padding: 34px 20px 52px !important;
+    margin: 0 auto !important;
+    border-radius: 24px !important;
+    box-sizing: border-box !important;
+    -webkit-font-smoothing: antialiased;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  .m2-doc * {
+    box-sizing: border-box !important;
+  }
+  .m2-doc .m2-wrap {
+    max-width: 780px !important;
+    margin: 0 auto !important;
+  }
+  .m2-doc p,
+  .m2-doc h1,
+  .m2-doc h2,
+  .m2-doc h3,
+  .m2-doc h4 {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-style: normal !important;
+    text-transform: none !important;
+  }
+  .m2-doc b,
+  .m2-doc strong {
+    font-weight: 800 !important;
+    color: #2d2d2d !important;
+    font-size: inherit !important;
+  }
+  .m2-doc i,
+  .m2-doc em {
+    font-style: italic !important;
+    font-weight: inherit !important;
+    font-size: inherit !important;
+  }
+  .m2-doc code {
+    font-family: var(--font-mono) !important;
+    font-size: 13px !important;
+    background: var(--accent-soft) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 7px !important;
+    padding: 1px 6px !important;
+    color: var(--ink-head) !important;
+    font-weight: 700 !important;
+  }
+  .m2-doc a {
+    color: var(--accent-dark) !important;
+    font-weight: 800 !important;
+    text-decoration: underline !important;
+  }
+
+  .m2-doc .m2-head {
+    display: flex !important;
+    align-items: center !important;
+    gap: 26px !important;
+    background: linear-gradient(
+      135deg,
+      var(--hero-1),
+      var(--hero-2)
+    ) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 28px !important;
+    padding: 30px 34px !important;
+    box-shadow: 0 10px 28px rgba(169, 78, 27, 0.24) !important;
+  }
+  .m2-doc .m2-head-art {
+    flex: none !important;
+    width: 128px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .m2-doc .m2-head-body {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+  .m2-doc .m2-kicker {
+    display: inline-block !important;
+    background: rgba(255, 255, 255, 0.94) !important;
+    color: var(--hero-2) !important;
+    font-family: var(--font-body) !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    padding: 4px 14px !important;
+    border-radius: 999px !important;
+    margin-bottom: 12px !important;
+  }
+  .m2-doc .m2-head h1 {
+    font-family: var(--font-disp) !important;
+    font-size: 30px !important;
+    line-height: 1.18 !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.12) !important;
+  }
+  .m2-doc .m2-sub {
+    font-family: var(--font-body) !important;
+    font-size: 15.5px !important;
+    line-height: 1.62 !important;
+    font-weight: 700 !important;
+    color: rgba(255, 255, 255, 0.94) !important;
+    margin-top: 10px !important;
+  }
+  .m2-doc .m2-head b {
+    color: #ffe8b8 !important;
+  }
+  .m2-doc .m2-lead {
+    margin-top: 20px !important;
+    padding: 20px 26px !important;
+    background: var(--surface) !important;
+    border: none !important;
+    border-radius: 22px !important;
+    box-shadow: 0 6px 20px rgba(90, 70, 140, 0.07) !important;
+    font-size: 15.5px !important;
+    line-height: 1.75 !important;
+    color: var(--ink) !important;
+  }
+
+  .m2-doc .m2-sec {
+    margin-top: 24px !important;
+    background: var(--surface) !important;
+    border: none !important;
+    border-radius: 28px !important;
+    padding: 30px 32px !important;
+    box-shadow: 0 6px 24px rgba(90, 70, 140, 0.08) !important;
+  }
+  .m2-doc .m2-sec-h {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding-bottom: 14px !important;
+    border-bottom: 1.5px dashed rgba(90, 70, 140, 0.18) !important;
+    margin-bottom: 20px !important;
+  }
+  .m2-doc .m2-num {
+    font-family: var(--font-body) !important;
+    font-size: 12.5px !important;
+    font-weight: 900 !important;
+    color: var(--accent-dark) !important;
+    background: var(--accent-soft) !important;
+    padding: 4px 12px !important;
+    border-radius: 999px !important;
+    flex: none !important;
+  }
+  .m2-doc .m2-sec-h h2 {
+    font-family: var(--font-disp) !important;
+    font-size: 22px !important;
+    line-height: 1.28 !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+  }
+  .m2-doc .m2-p {
+    font-size: 16px !important;
+    line-height: 1.75 !important;
+    color: var(--ink) !important;
+  }
+  .m2-doc .m2-p + .m2-p {
+    margin-top: 16px !important;
+  }
+
+  .m2-doc .m2-subblock {
+    margin-top: 24px !important;
+    padding-top: 22px !important;
+    border-top: 1.5px dashed rgba(90, 70, 140, 0.15) !important;
+  }
+  .m2-doc .m2-subblock:first-of-type {
+    margin-top: 20px !important;
+    padding-top: 0 !important;
+    border-top: none !important;
+  }
+  .m2-doc .m2-subblock h3 {
+    font-family: var(--font-disp) !important;
+    font-size: 18.5px !important;
+    line-height: 1.35 !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+    margin-bottom: 10px !important;
+  }
+
+  .m2-doc .m2-subblock h4 {
+    font-family: var(--font-disp) !important;
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+    font-weight: 700 !important;
+    color: var(--accent-dark) !important;
+    margin-top: 16px !important;
+    margin-bottom: 8px !important;
+  }
+  .m2-doc .m2-lab-box {
+    margin-top: 18px !important;
+    background: var(--surface-soft) !important;
+    border: none !important;
+    border-radius: 20px !important;
+    padding: 20px 22px !important;
+  }
+  .m2-doc .m2-lab-tag {
+    display: inline-block !important;
+    font-family: var(--font-body) !important;
+    font-size: 11.5px !important;
+    font-weight: 900 !important;
+    color: var(--accent-dark) !important;
+    background: var(--accent-soft) !important;
+    padding: 3px 11px !important;
+    border-radius: 999px !important;
+    margin-bottom: 8px !important;
+  }
+  .m2-doc .m2-lab-box h3 {
+    font-family: var(--font-disp) !important;
+    font-size: 17.5px !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+    margin-bottom: 10px !important;
+  }
+  .m2-doc .m2-check {
+    margin-top: 18px !important;
+    padding: 18px 22px !important;
+    background: #eaf7ee !important;
+    border: none !important;
+    box-shadow: inset 0 0 0 1.5px #bfe5c9 !important;
+    border-radius: 20px !important;
+    font-size: 15px !important;
+    line-height: 1.72 !important;
+    color: #234a2f !important;
+  }
+  .m2-doc .m2-check b {
+    color: #1b3d25 !important;
+  }
+
+  .m2-doc ul.m2-list,
+  .m2-doc ol.m2-list {
+    margin: 14px 0 0 !important;
+    padding: 0 0 0 22px !important;
+  }
+  .m2-doc ul.m2-list {
+    list-style: disc !important;
+  }
+  .m2-doc ol.m2-list {
+    list-style: decimal !important;
+  }
+  .m2-doc ul.m2-list li,
+  .m2-doc ol.m2-list li {
+    font-size: 15.5px !important;
+    line-height: 1.74 !important;
+    color: var(--ink) !important;
+    margin: 12px 0 !important;
+    padding-left: 4px !important;
+    list-style: inherit !important;
+  }
+
+  .m2-doc .m2-grid-2 {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 14px !important;
+    margin-top: 18px !important;
+  }
+  .m2-doc .m2-card {
+    background: var(--surface-soft) !important;
+    border: none !important;
+    border-radius: 20px !important;
+    padding: 18px 20px !important;
+  }
+  .m2-doc .m2-card-k {
+    display: inline-block !important;
+    font-family: var(--font-body) !important;
+    font-size: 11.5px !important;
+    font-weight: 900 !important;
+    color: var(--accent-dark) !important;
+    background: var(--accent-soft) !important;
+    padding: 3px 10px !important;
+    border-radius: 999px !important;
+    margin-bottom: 8px !important;
+  }
+  .m2-doc .m2-card-title {
+    font-family: var(--font-disp) !important;
+    font-size: 16.5px !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+    margin-bottom: 6px !important;
+    display: block !important;
+  }
+  .m2-doc .m2-card p {
+    font-size: 14.5px !important;
+    line-height: 1.66 !important;
+    color: var(--ink-soft) !important;
+  }
+
+  .m2-doc .m2-callout {
+    margin-top: 20px !important;
+    padding: 18px 22px !important;
+    background: var(--tip-bg) !important;
+    border: none !important;
+    box-shadow: inset 0 0 0 1.5px var(--tip-bd) !important;
+    border-radius: 20px !important;
+    font-size: 15px !important;
+    line-height: 1.72 !important;
+    color: #5c4626 !important;
+  }
+  .m2-doc .m2-callout b {
+    color: #5c3500 !important;
+  }
+  .m2-doc .m2-pre {
+    margin: 16px 0 0 !important;
+    padding: 16px 18px !important;
+    background: var(--surface-soft) !important;
+    border: 1.5px dashed rgba(124, 107, 191, 0.34) !important;
+    border-radius: 18px !important;
+    font-family: var(--font-mono) !important;
+    font-size: 12.5px !important;
+    line-height: 1.6 !important;
+    color: #2d2a3e !important;
+    overflow-x: auto !important;
+    white-space: pre !important;
+  }
+
+  .m2-doc .m2-tbl-wrap {
+    margin-top: 18px !important;
+    overflow-x: auto !important;
+    border: 1.5px solid var(--border) !important;
+    border-radius: 18px !important;
+  }
+  .m2-doc table.m2-tbl {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    background: #ffffff !important;
+    font-size: 14px !important;
+    line-height: 1.66 !important;
+  }
+  .m2-doc table.m2-tbl th {
+    background: var(--surface-soft) !important;
+    color: var(--ink-head) !important;
+    font-family: var(--font-disp) !important;
+    font-weight: 700 !important;
+    text-align: left !important;
+    padding: 13px 14px !important;
+    border-bottom: 1.5px solid var(--border-strong) !important;
+    vertical-align: top !important;
+  }
+  .m2-doc table.m2-tbl td {
+    color: var(--ink) !important;
+    padding: 13px 14px !important;
+    border-bottom: 1px solid var(--border) !important;
+    vertical-align: top !important;
+  }
+  .m2-doc table.m2-tbl tbody tr:last-child td {
+    border-bottom: none !important;
+  }
+  .m2-doc table.m2-tbl td:first-child {
+    font-weight: 800 !important;
+    color: var(--ink-head) !important;
+  }
+
+  .m2-doc .m2-meta-note {
+    margin-top: 22px !important;
+    padding: 16px 20px !important;
+    background: var(--surface-soft) !important;
+    border: 1.5px dashed rgba(124, 107, 191, 0.28) !important;
+    border-radius: 18px !important;
+    font-size: 14px !important;
+    line-height: 1.68 !important;
+    color: var(--ink-muted) !important;
+  }
+
+  .m2-doc .m2-fig {
+    margin: 16px 0 0 !important;
+    padding: 12px !important;
+    background: var(--surface-soft) !important;
+    border: 1.5px solid var(--border-strong) !important;
+    border-radius: 20px !important;
+  }
+  .m2-doc .m2-fig img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border) !important;
+  }
+  .m2-doc .m2-figcap {
+    margin-top: 9px !important;
+    font-size: 12.5px !important;
+    line-height: 1.55 !important;
+    color: var(--ink-muted) !important;
+    text-align: center !important;
+  }
+  .m2-doc .m2-fig-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 14px !important;
+    margin-top: 16px !important;
+  }
+  .m2-doc .m2-fig-grid .m2-fig {
+    margin: 0 !important;
+  }
+
+  .m2-doc .m2-foot {
+    margin-top: 26px !important;
+    padding: 16px 22px !important;
+    background: var(--surface) !important;
+    border-top: none !important;
+    border-radius: 999px !important;
+    box-shadow: 0 4px 14px rgba(90, 70, 140, 0.06) !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px 16px !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    color: var(--ink-muted) !important;
+  }
+
+  @media (max-width: 720px) {
+    .m2-doc {
+      padding: 20px 14px 36px !important;
+      border-radius: 18px !important;
+    }
+    .m2-doc .m2-head {
+      flex-direction: column !important;
+      text-align: center !important;
+      padding: 26px 20px !important;
+      gap: 16px !important;
+    }
+    .m2-doc .m2-sec {
+      padding: 24px 20px !important;
+      border-radius: 22px !important;
+    }
+    .m2-doc .m2-head h1 {
+      font-size: 25px !important;
+    }
+    .m2-doc .m2-grid-2,
+    .m2-doc .m2-fig-grid {
+      grid-template-columns: 1fr !important;
+    }
+    .m2-doc .m2-foot {
+      border-radius: 20px !important;
+      justify-content: center !important;
+      text-align: center !important;
+    }
+  }
+  @media print {
+    .m2-doc {
+      background: #ffffff !important;
+      padding: 0 !important;
+    }
+    .m2-doc .m2-head,
+    .m2-doc .m2-sec,
+    .m2-doc .m2-card,
+    .m2-doc .m2-lab-box {
+      break-inside: avoid;
+    }
+  }
+</style>
+
+<div class="m2-doc">
+  <div class="m2-wrap">
+    <!-- HEADER -->
+    <div class="m2-head">
+      <div class="m2-head-art" aria-hidden="true">
+        <svg width="122" height="114" viewBox="0 0 122 114" fill="none">
+          <circle cx="20" cy="20" r="4.5" fill="#FFE07D" />
+          <circle cx="104" cy="22" r="4" fill="#9EE6FF" />
+          <!-- Cute 9-Patch UI Panel Card -->
+          <rect
+            x="16"
+            y="24"
+            width="90"
+            height="74"
+            rx="20"
+            fill="#FFFFFF"
+            fill-opacity="0.96"
+          />
+          <!-- Header text bar -->
+          <rect x="28" y="36" width="46" height="9" rx="4.5" fill="#6E5BC2" />
+          <rect x="28" y="51" width="66" height="6" rx="3" fill="#D8CEF0" />
+          <!-- Cute Slider -->
+          <rect x="28" y="65" width="66" height="7" rx="3.5" fill="#EEE8FA" />
+          <rect x="28" y="65" width="38" height="7" rx="3.5" fill="#52D17A" />
+          <circle
+            cx="66"
+            cy="68.5"
+            r="6"
+            fill="#FFB938"
+            stroke="#FFFFFF"
+            stroke-width="2.5"
+          />
+          <!-- Cute Pill Button -->
+          <rect x="38" y="79" width="46" height="13" rx="6.5" fill="#FF8C52" />
+          <rect x="49" y="84" width="24" height="3" rx="1.5" fill="#FFFFFF" />
+          <!-- Sparkle -->
+          <path
+            d="M98 38L100 42.5L104.5 43.2L101.2 46.4L102 51L98 48.8L94 51L94.8 46.4L91.5 43.2L96 42.5L98 38Z"
+            fill="#FFB938"
+          />
+        </svg>
+      </div>
+      <div class="m2-head-body">
+        <span class="m2-kicker">Modul 2 &middot; Unit 2.3</span>
+        <h1>Papan Skor, Petunjuk, &amp; Tombol EcoSort</h1>
+        <p class="m2-sub">
+          Merakit antarmuka (UI) di <code>UILayer</code> dengan dua jenis
+          objek saja: <b><i>Text</i></b> untuk skor, nyawa, waktu, dan
+          petunjuk, serta <b><i>Panel Sprite</i></b> untuk papan skor dan
+          tombol.
+        </p>
+      </div>
+    </div>
+
+    <div class="m2-lead">
+      Antarmuka game edukatif bertugas menyampaikan informasi dengan jelas:
+      berapa skor siswa, berapa sisa kesempatan, dan apa yang harus
+      dilakukan. Siswa sebaiknya tidak perlu berpikir keras mencari skor atau
+      tombol, agar perhatiannya tertuju pada materi pelajaran.
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 01. TIGA ATURAN UI                                        -->
+    <!-- ========================================================= -->
+    <section class="m2-sec">
+      <div class="m2-sec-h">
+        <span class="m2-num">01</span>
+        <h2>Tiga Aturan Antarmuka yang Ramah Siswa</h2>
+      </div>
+      <div class="m2-tbl-wrap">
+        <table class="m2-tbl">
+          <thead>
+            <tr>
+              <th>Aturan</th>
+              <th>Praktiknya di <i>EcoSort</i></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Semua UI di <code>UILayer</code></td>
+              <td>
+                Papan skor, teks, dan tombol tidak tertutup gambar lain dan
+                tetap diam saat kamera bergerak.
+              </td>
+            </tr>
+            <tr>
+              <td>2. Mudah dibaca</td>
+              <td>
+                Huruf minimal 20 piksel, warna kontras (teks gelap di atas
+                panel terang), dan kalimat petunjuk pendek.
+              </td>
+            </tr>
+            <tr>
+              <td>3. Beri jarak dari tepi</td>
+              <td>
+                Sisakan sekitar 24 piksel dari tepi layar agar tidak
+                terpotong proyektor atau bingkai ponsel. Tombol untuk layar
+                sentuh minimal 48 &times; 48 piksel.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 02. OBJEK TEXT                                            -->
+    <!-- ========================================================= -->
+    <section class="m2-sec">
+      <div class="m2-sec-h">
+        <span class="m2-num">02</span>
+        <h2>Objek <i>Text</i>: Skor, Nyawa, Waktu, &amp; Petunjuk</h2>
+      </div>
+      <p class="m2-p">
+        Objek <b><i>Text</i></b> menampilkan tulisan. Isinya bisa diubah
+        otomatis oleh aturan game: pada Modul 3&ndash;4, tulisan
+        <code>Skor: 0</code> akan berubah sendiri menjadi <code>Skor: 10</code>,
+        <code>Skor: 20</code>, dan seterusnya. Di Modul 2 kita cukup membuat
+        objeknya dengan tulisan awal.
+      </p>
+      <ol class="m2-list">
+        <li>
+          <b>+ Add a new object</b> &rarr; pilih <b>Text</b> &rarr; beri nama,
+          misalnya <code>TextScore</code>.
+        </li>
+        <li>
+          Ketik tulisan awal (misalnya <code>Skor: 0</code>), lalu atur
+          <b>ukuran</b> huruf, <b>warna</b>, dan <b>tebal</b> (<i>bold</i>).
+        </li>
+        <li>
+          Klik <b>Apply</b>, seret ke kanvas, lalu pastikan <i>Layer</i>-nya
+          <code>UILayer</code>.
+        </li>
+      </ol>
+      <div class="m2-tbl-wrap">
+        <table class="m2-tbl">
+          <thead>
+            <tr>
+              <th>Objek Teks</th>
+              <th>Tulisan Awal</th>
+              <th>Diubah Otomatis di</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>TextScore</code></td>
+              <td><code>Skor: 0</code></td>
+              <td>Modul 3&ndash;4 (bertambah saat benar)</td>
+            </tr>
+            <tr>
+              <td><code>TextLife</code></td>
+              <td><code>Nyawa: 3</code></td>
+              <td>Modul 4 (berkurang saat salah)</td>
+            </tr>
+            <tr>
+              <td><code>TextWaktu</code></td>
+              <td><code>Waktu: 60</code></td>
+              <td>Modul 4 (hitung mundur)</td>
+            </tr>
+            <tr>
+              <td><code>TextPetunjuk</code></td>
+              <td><code>Seret sampah ke tong yang tepat!</code></td>
+              <td>Modul 3 (pesan koreksi saat salah)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="m2-callout">
+        <b>Font:</b> font bawaan sudah cukup. Jika ingin font lain yang ramah
+        anak, simpan berkas <code>.ttf</code> atau <code>.otf</code> di folder
+        <code>assets/</code> lalu pilih sebagai font objek teks. Pastikan
+        semua teks <i>EcoSort</i> memakai font yang sama agar seragam.
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 03. PANEL SPRITE                                          -->
+    <!-- ========================================================= -->
+    <section class="m2-sec">
+      <div class="m2-sec-h">
+        <span class="m2-num">03</span>
+        <h2>Objek <i>Panel Sprite</i>: Papan yang Sudutnya Tidak Gepeng</h2>
+      </div>
+      <p class="m2-p">
+        Papan skor biasanya berupa kotak bersudut lengkung. Jika dibuat dari
+        <i>Sprite</i> biasa lalu dilebarkan, sudutnya ikut melar.
+        <b><i>Panel Sprite</i></b> memotong gambar kecil menjadi 9 bagian:
+        <b>keempat sudut tetap utuh</b>, sedangkan tepi dan bagian tengah
+        mengikuti ukuran kotak.
+      </p>
+      <figure class="m2-fig">
+        <img
+          src="https://wiki.gdevelop.io/gdevelop5/objects/panel_sprite/9panel3.png"
+          alt="Perbandingan kotak dari Panel Sprite di kiri yang sudutnya tetap rapi dan Sprite biasa di kanan yang melar"
+          loading="lazy"
+        />
+        <figcaption class="m2-figcap">
+          Kiri: <i>Panel Sprite</i>, sudut tetap rapi. Kanan: <i>Sprite</i>
+          biasa, sudut melar. Sumber:
+          <a
+            href="https://wiki.gdevelop.io/gdevelop5/objects/panel_sprite/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GDevelop 5 Panel Sprite Wiki</a
+          >.
+        </figcaption>
+      </figure>
+      <ol class="m2-list">
+        <li>
+          <b>+ Add a new object</b> &rarr; pilih <b>Panel Sprite</b> &rarr; beri
+          nama <code>PanelHUD</code>.
+        </li>
+        <li>
+          Pilih gambar <code>assets/Background/panel_hud.png</code>
+          (64 &times; 64 piksel dengan sudut lengkung setebal 16 piksel).
+        </li>
+        <li>
+          Isi keempat <b>margin</b> (<i>Top, Bottom, Left, Right</i>) dengan
+          <b>16</b>, yaitu sama dengan tebal sudut gambar. Klik <b>Apply</b>.
+        </li>
+        <li>
+          Seret ke kanvas pada <code>UILayer</code>, lalu lebarkan sesuai
+          kebutuhan. Sudutnya tetap rapi.
+        </li>
+      </ol>
+      <figure class="m2-fig">
+        <img
+          src="https://wiki.gdevelop.io/gdevelop5/objects/panel_sprite/PanelSpritePropertiesPanel.png"
+          alt="Jendela properti Panel Sprite yang menampilkan empat kolom margin"
+          loading="lazy"
+        />
+        <figcaption class="m2-figcap">
+          Jendela properti <i>Panel Sprite</i>: empat kolom <i>margin</i>
+          diisi sesuai tebal sudut gambar. Sumber:
+          <a
+            href="https://wiki.gdevelop.io/gdevelop5/objects/panel_sprite/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GDevelop 5 Panel Sprite Wiki</a
+          >.
+        </figcaption>
+      </figure>
+      <div class="m2-callout">
+        <b>Sudut masih melar?</b> Margin kemungkinan masih <code>0</code> atau
+        terlalu kecil. Samakan margin dengan tebal sudut gambar.
+        <i>Panel Sprite</i> khusus untuk kotak dan papan diam; gambar yang
+        berganti tampilan tetap memakai <i>Sprite</i>.
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 04. TOMBOL                                                -->
+    <!-- ========================================================= -->
+    <section class="m2-sec">
+      <div class="m2-sec-h">
+        <span class="m2-num">04</span>
+        <h2>Membuat Tombol dari Dua Objek yang Sudah Dikenal</h2>
+      </div>
+      <p class="m2-p">
+        <i>EcoSort</i> membutuhkan tombol <b>Mulai</b> di
+        <code>MenuScene</code> (serta tombol <b>Main Lagi</b> dan tombol
+        jawaban di <code>GameOverScene</code> pada Modul 4). Cara paling
+        sederhana: <b>tumpuk teks di atas papan</b>.
+      </p>
+      <div class="m2-grid-2">
+        <div class="m2-card">
+          <span class="m2-card-k">Bagian Bawah</span>
+          <span class="m2-card-title">Papan Tombol: <code>BtnMulai</code></span>
+          <p>
+            Objek <i>Panel Sprite</i> (boleh memakai gambar panel yang sama),
+            ukuran sekitar 240 &times; 72 piksel. Objek inilah yang nanti
+            &ldquo;diklik&rdquo; pada aturan Modul 4.
+          </p>
+        </div>
+        <div class="m2-card">
+          <span class="m2-card-k">Bagian Atas</span>
+          <span class="m2-card-title">Label: <code>TextMulai</code></span>
+          <p>
+            Objek <i>Text</i> bertuliskan <code>Mulai</code>, diletakkan di
+            tengah papan dengan <i>Z-Order</i> lebih besar agar tampil di
+            depan papan.
+          </p>
+        </div>
+      </div>
+      <div class="m2-callout">
+        <b>Ingat penamaan:</b> awalan <code>Btn</code> untuk papan tombol dan
+        <code>Text</code> untuk labelnya. Pola yang sama dipakai lagi untuk
+        <code>BtnMainLagi</code> di Modul 4.
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 05. PENGAYAAN                                             -->
+    <!-- ========================================================= -->
+    <section class="m2-sec">
+      <div class="m2-sec-h">
+        <span class="m2-num">05</span>
+        <h2>Ringkasan &amp; Bahan Pengayaan</h2>
+      </div>
+      <div class="m2-tbl-wrap">
+        <table class="m2-tbl">
+          <thead>
+            <tr>
+              <th>Jenis Objek</th>
+              <th>Pakai Untuk</th>
+              <th>Objek <i>EcoSort</i></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><i>Text</i></td>
+              <td>Tulisan yang bisa berubah otomatis</td>
+              <td>
+                <code>TextScore</code>, <code>TextLife</code>,
+                <code>TextWaktu</code>, <code>TextPetunjuk</code>,
+                <code>TextMulai</code>
+              </td>
+            </tr>
+            <tr>
+              <td><i>Panel Sprite</i></td>
+              <td>Papan atau kotak yang dilebarkan tanpa sudut gepeng</td>
+              <td><code>PanelHUD</code>, <code>BtnMulai</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="m2-meta-note">
+        <b>Pengayaan (boleh dilewati):</b> objek <i>BBText</i> (teks dengan
+        beberapa warna/gaya dalam satu kalimat), <i>Bitmap Text</i> (huruf
+        bergaya piksel retro), serta komponen siap pakai seperti
+        <i>Slider</i>, <i>Resource Bar</i>, dan tombol dari <i>Asset
+        Store</i>. Komponen ini tidak diujikan. Kotak isian jawaban
+        (<i>Text Input</i>) akan dikenalkan langsung saat membuat kuis pada
+        Modul 4.
+      </div>
+
+      <div class="m2-check">
+        <b>Ceklis Unit 2.3:</b> semua teks dan papan berada di
+        <code>UILayer</code> &bull; huruf minimal 20 piksel dan kontras &bull;
+        margin <code>PanelHUD</code> = 16 &bull; tombol berukuran minimal 48
+        &times; 48 piksel dengan label di depannya.
+      </div>
+
+      <div class="m2-meta-note">
+        <b>Catatan Sumber:</b> objek <i>Text</i> dan <i>Panel Sprite</i>
+        (termasuk gambar perbandingan dan jendela properti) merujuk pada
+        dokumentasi resmi GDevelop 5
+        (<a
+          href="https://wiki.gdevelop.io/gdevelop5/objects/text/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Text</a
+        >,
+        <a
+          href="https://wiki.gdevelop.io/gdevelop5/objects/panel_sprite/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Panel Sprite</a
+        >). Tiga aturan UI, ukuran tombol 48 &times; 48 piksel, dan pola
+        tombol &ldquo;papan + label&rdquo; adalah adaptasi instruksional
+        pelatihan ini.
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="m2-foot">
+      <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+      <span>Modul 2 &middot; Unit 2.3</span>
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .m2-doc ============ -->

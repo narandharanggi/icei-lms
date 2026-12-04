@@ -1,0 +1,770 @@
+<!-- ============================================================= -->
+<!-- MATERI UNIT 1.3: METODOLOGI PERANCANGAN ALUR PERMAINAN        -->
+<!-- Berdasarkan materi_modul1.md (Bagian B).                      -->
+<!-- Tema Minimalis & Lucu terinspirasi TinyHandsPlay (LMS Locked) -->
+<!-- Font px !important, murni ASCII + entitas HTML, tanpa script. -->
+<!-- ============================================================= -->
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap");
+
+  .m1-doc {
+    --bg-a: #e5dcff;
+    --bg-b: #d2edf4;
+    --bg-c: #ffe4d4;
+    --bg-d: #d4f3e2;
+    --surface: rgba(255, 255, 255, 0.95);
+    --surface-soft: #f6f2fd;
+    --ink: #3d3d3d;
+    --ink-head: #4b3f9e;
+    --ink-soft: #4b485a;
+    --ink-muted: #716a84;
+    --accent: #7c6bbf;
+    --accent-dark: #5a4fa3;
+    --accent-soft: #eee8fa;
+    --hero-1: #2678b8;
+    --hero-2: #1d5e94;
+    --tip-bg: #fff6e5;
+    --tip-bd: #ffe2ae;
+    --border: #e9e3f8;
+    --border-strong: #d8cef0;
+    --font-disp: "Fredoka", "Nunito", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-mono: "Nunito", "Segoe UI", system-ui, sans-serif;
+    background: linear-gradient(
+      135deg,
+      var(--bg-a) 0%,
+      var(--bg-b) 35%,
+      var(--bg-c) 70%,
+      var(--bg-d) 100%
+    ) !important;
+    color: var(--ink) !important;
+    font-family: var(--font-body) !important;
+    font-size: 16px !important;
+    line-height: 1.74 !important;
+    font-weight: 600 !important;
+    font-style: normal !important;
+    text-transform: none !important;
+    text-align: left !important;
+    letter-spacing: normal !important;
+    padding: 34px 20px 52px !important;
+    margin: 0 auto !important;
+    border-radius: 24px !important;
+    box-sizing: border-box !important;
+    -webkit-font-smoothing: antialiased;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  .m1-doc * {
+    box-sizing: border-box !important;
+  }
+  .m1-doc .m1-wrap {
+    max-width: 780px !important;
+    margin: 0 auto !important;
+  }
+  .m1-doc p,
+  .m1-doc h1,
+  .m1-doc h2,
+  .m1-doc h3,
+  .m1-doc h4 {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-style: normal !important;
+    text-transform: none !important;
+  }
+  .m1-doc b,
+  .m1-doc strong {
+    font-weight: 800 !important;
+    color: #2d2d2d !important;
+    font-size: inherit !important;
+  }
+  .m1-doc i,
+  .m1-doc em {
+    font-style: italic !important;
+    font-weight: inherit !important;
+    font-size: inherit !important;
+  }
+
+  .m1-doc .m1-head {
+    display: flex !important;
+    align-items: center !important;
+    gap: 26px !important;
+    background: linear-gradient(
+      135deg,
+      var(--hero-1),
+      var(--hero-2)
+    ) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 28px !important;
+    padding: 30px 34px !important;
+    box-shadow: 0 10px 28px rgba(30, 96, 150, 0.24) !important;
+  }
+  .m1-doc .m1-head-art {
+    flex: none !important;
+    width: 128px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .m1-doc .m1-head-body {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+  .m1-doc .m1-kicker {
+    display: inline-block !important;
+    background: rgba(255, 255, 255, 0.94) !important;
+    color: var(--hero-2) !important;
+    font-family: var(--font-body) !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    padding: 4px 14px !important;
+    border-radius: 999px !important;
+    margin-bottom: 12px !important;
+  }
+  .m1-doc .m1-head h1 {
+    font-family: var(--font-disp) !important;
+    font-size: 30px !important;
+    line-height: 1.18 !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.12) !important;
+  }
+  .m1-doc .m1-sub {
+    font-family: var(--font-body) !important;
+    font-size: 15.5px !important;
+    line-height: 1.62 !important;
+    font-weight: 700 !important;
+    color: rgba(255, 255, 255, 0.94) !important;
+    margin-top: 10px !important;
+  }
+  .m1-doc .m1-lead {
+    margin-top: 20px !important;
+    padding: 20px 26px !important;
+    background: var(--surface) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 6px 20px rgba(90, 70, 140, 0.07) !important;
+    font-size: 15.5px !important;
+    line-height: 1.75 !important;
+    color: var(--ink) !important;
+  }
+
+  .m1-doc .m1-sec {
+    margin-top: 24px !important;
+    background: var(--surface) !important;
+    border: none !important;
+    border-radius: 28px !important;
+    padding: 30px 32px !important;
+    box-shadow: 0 6px 24px rgba(90, 70, 140, 0.08) !important;
+  }
+  .m1-doc .m1-sec-h {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding-bottom: 14px !important;
+    border-bottom: 1.5px dashed rgba(90, 70, 140, 0.18) !important;
+    margin-bottom: 20px !important;
+  }
+  .m1-doc .m1-num {
+    font-family: var(--font-body) !important;
+    font-size: 12.5px !important;
+    font-weight: 900 !important;
+    color: var(--accent-dark) !important;
+    background: var(--accent-soft) !important;
+    padding: 4px 12px !important;
+    border-radius: 999px !important;
+    flex: none !important;
+  }
+  .m1-doc .m1-sec-h h2 {
+    font-family: var(--font-disp) !important;
+    font-size: 22px !important;
+    line-height: 1.28 !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+  }
+  .m1-doc .m1-p {
+    font-size: 16px !important;
+    line-height: 1.75 !important;
+    color: var(--ink) !important;
+  }
+  .m1-doc .m1-p + .m1-p {
+    margin-top: 16px !important;
+  }
+
+  .m1-doc .m1-subblock {
+    margin-top: 24px !important;
+    padding-top: 22px !important;
+    border-top: 1.5px dashed rgba(90, 70, 140, 0.15) !important;
+  }
+  .m1-doc .m1-subblock:first-of-type {
+    margin-top: 20px !important;
+    padding-top: 0 !important;
+    border-top: none !important;
+  }
+  .m1-doc .m1-subblock h3 {
+    font-family: var(--font-disp) !important;
+    font-size: 18.5px !important;
+    line-height: 1.35 !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+    margin-bottom: 10px !important;
+  }
+
+  .m1-doc ul.m1-list,
+  .m1-doc ol.m1-list {
+    margin: 14px 0 0 !important;
+    padding: 0 0 0 22px !important;
+  }
+  .m1-doc ul.m1-list {
+    list-style: disc !important;
+  }
+  .m1-doc ol.m1-list {
+    list-style: decimal !important;
+  }
+  .m1-doc ul.m1-list li,
+  .m1-doc ol.m1-list li {
+    font-size: 15.5px !important;
+    line-height: 1.74 !important;
+    color: var(--ink) !important;
+    margin: 12px 0 !important;
+    padding-left: 4px !important;
+    list-style: inherit !important;
+  }
+
+  .m1-doc .m1-grid-2 {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 14px !important;
+    margin-top: 18px !important;
+  }
+  .m1-doc .m1-card {
+    background: var(--surface-soft) !important;
+    border: none !important;
+    border-radius: 20px !important;
+    padding: 18px 20px !important;
+  }
+  .m1-doc .m1-card-k {
+    display: inline-block !important;
+    font-family: var(--font-body) !important;
+    font-size: 11.5px !important;
+    font-weight: 900 !important;
+    color: var(--accent-dark) !important;
+    background: var(--accent-soft) !important;
+    padding: 3px 10px !important;
+    border-radius: 999px !important;
+    margin-bottom: 8px !important;
+  }
+  .m1-doc .m1-card-title {
+    font-family: var(--font-disp) !important;
+    font-size: 16.5px !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+    margin-bottom: 6px !important;
+    display: block !important;
+  }
+  .m1-doc .m1-card p {
+    font-size: 14.5px !important;
+    line-height: 1.66 !important;
+    color: var(--ink-soft) !important;
+  }
+
+  .m1-doc .m1-callout {
+    margin-top: 22px !important;
+    padding: 18px 22px !important;
+    background: var(--tip-bg) !important;
+    border: none !important;
+    box-shadow: inset 0 0 0 1.5px var(--tip-bd) !important;
+    border-radius: 20px !important;
+    font-size: 15px !important;
+    line-height: 1.72 !important;
+    color: #5c4626 !important;
+  }
+  .m1-doc .m1-callout b {
+    color: #5c3500 !important;
+  }
+
+  .m1-doc .m1-tbl-wrap {
+    margin-top: 18px !important;
+    overflow-x: auto !important;
+    border: 1.5px solid var(--border) !important;
+    border-radius: 18px !important;
+  }
+  .m1-doc table.m1-tbl {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    background: #ffffff !important;
+    font-size: 14px !important;
+    line-height: 1.66 !important;
+  }
+  .m1-doc table.m1-tbl th {
+    background: var(--surface-soft) !important;
+    color: var(--ink-head) !important;
+    font-family: var(--font-disp) !important;
+    font-weight: 700 !important;
+    text-align: left !important;
+    padding: 13px 14px !important;
+    border-bottom: 1.5px solid var(--border-strong) !important;
+    vertical-align: top !important;
+  }
+  .m1-doc table.m1-tbl td {
+    color: var(--ink) !important;
+    padding: 13px 14px !important;
+    border-bottom: 1px solid var(--border) !important;
+    vertical-align: top !important;
+  }
+  .m1-doc table.m1-tbl tbody tr:last-child td {
+    border-bottom: none !important;
+  }
+  .m1-doc table.m1-tbl td:first-child {
+    font-weight: 800 !important;
+    color: var(--ink-head) !important;
+  }
+
+  .m1-doc .m1-foot {
+    margin-top: 26px !important;
+    padding: 16px 22px !important;
+    background: var(--surface) !important;
+    border-radius: 999px !important;
+    box-shadow: 0 4px 14px rgba(90, 70, 140, 0.06) !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px 16px !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    color: var(--ink-muted) !important;
+  }
+
+  @media (max-width: 720px) {
+    .m1-doc {
+      padding: 20px 14px 36px !important;
+      border-radius: 18px !important;
+    }
+    .m1-doc .m1-head {
+      flex-direction: column !important;
+      text-align: center !important;
+      padding: 26px 20px !important;
+      gap: 16px !important;
+    }
+    .m1-doc .m1-sec {
+      padding: 24px 20px !important;
+      border-radius: 22px !important;
+    }
+    .m1-doc .m1-head h1 {
+      font-size: 25px !important;
+    }
+    .m1-doc .m1-grid-2 {
+      grid-template-columns: 1fr !important;
+    }
+    .m1-doc .m1-foot {
+      border-radius: 20px !important;
+      justify-content: center !important;
+      text-align: center !important;
+    }
+  }
+  @media print {
+    .m1-doc {
+      background: #ffffff !important;
+      padding: 0 !important;
+    }
+    .m1-doc .m1-head,
+    .m1-doc .m1-sec,
+    .m1-doc .m1-card {
+      break-inside: avoid;
+    }
+  }
+</style>
+
+<div class="m1-doc">
+  <div class="m1-wrap">
+    <!-- HEADER -->
+    <div class="m1-head">
+      <div class="m1-head-art" aria-hidden="true">
+        <svg width="122" height="114" viewBox="0 0 122 114" fill="none">
+          <circle cx="20" cy="24" r="4.5" fill="#FFE07D" />
+          <circle cx="102" cy="88" r="4.5" fill="#88ECA6" />
+          <!-- Cute Core Gameplay Loop Ring -->
+          <circle
+            cx="61"
+            cy="57"
+            r="36"
+            stroke="#9EE6FF"
+            stroke-width="10"
+            stroke-dasharray="48 16"
+            stroke-linecap="round"
+          />
+          <circle cx="61" cy="21" r="10" fill="#FFB938" />
+          <circle cx="93" cy="73" r="10" fill="#52D17A" />
+          <circle cx="29" cy="73" r="10" fill="#FF8468" />
+          <circle cx="61" cy="57" r="13" fill="#FFFFFF" />
+          <path d="M57 52L67 57L57 62V52Z" fill="#2678B8" />
+        </svg>
+      </div>
+      <div class="m1-head-body">
+        <span class="m1-kicker">Modul 1 &middot; Unit 1.3</span>
+        <h1>Metodologi Perancangan Alur Game Edukatif</h1>
+        <p class="m1-sub">
+          Analisis pemain dan tujuan belajar, perumusan
+          <i>Core Gameplay Loop</i> yang endogen, pemetaan
+          <i>Learning Mechanics</i> ke <i>Game Mechanics</i> (LM&ndash;GM),
+          serta pengaturan progresi kesulitan, <i>Flow</i>, <i>scaffolding</i>,
+          dan skema kontrol.
+        </p>
+      </div>
+    </div>
+
+    <div class="m1-lead">
+      Unit ini menjembatani tujuan pembelajaran (<i>learning objectives</i>)
+      menjadi alur permainan yang terstruktur, berdasarkan sintesis George
+      Kalmpourtzis (2018), Jan L. Plass dkk. (2015), Brian M. Winn (2009), dan
+      Wandah Wibawanto.
+    </div>
+
+    <!-- 1. ANALISIS PEMAIN & TUJUAN BELAJAR -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">01</span>
+        <h2>Analisis Pemain &amp; Tujuan Belajar Sebelum Merancang</h2>
+      </div>
+
+      <p class="m1-p">
+        Perancang game edukatif bekerja di dalam
+        <b>Segitiga Game Edukatif (<i>Educational Game Triangle</i>)</b> yang
+        menyeimbangkan relasi antara <b>Pemain</b>, <b>Game</b>, dan
+        <b>Aspek Pembelajaran</b> dalam konteks belajar tertentu. Sebelum
+        menetapkan aturan, lima aspek berikut perlu dipetakan:
+      </p>
+
+      <ul class="m1-list">
+        <li>
+          <b>Karakteristik Usia &amp; Perkembangan Kognitif</b> &mdash; Usia
+          menentukan kapasitas memori kerja, kontrol motorik, dan cara berpikir.
+          Anak usia dini dan SD mengandalkan representasi visual konkret dan
+          manipulasi langsung, sedangkan siswa lebih matang siap dengan
+          penalaran sistemik dan abstrak.
+        </li>
+        <li>
+          <b>Pengetahuan Awal (<i>Prior Knowledge</i>)</b> &mdash; Pengalaman
+          baru selalu bertumpu pada pemahaman sebelumnya (<i
+            >principle of continuity</i
+          >). Memetakan pengetahuan awal mencegah pengulangan yang membosankan.
+        </li>
+        <li>
+          <b>Kesulitan Belajar &amp; Miskonsepsi Spesifik</b> &mdash; Hal paling
+          penting bukan sekadar apa yang belum diketahui siswa, melainkan
+          <b>apa yang siswa kira benar padahal keliru (miskonsepsi)</b>. Game
+          yang efektif merancang tantangan untuk menguji dan membenahi
+          miskonsepsi tersebut.
+        </li>
+        <li>
+          <b>Konteks Penggunaan di Kelas (<i>Didactical Situation</i>)</b>
+          &mdash; Skenario pembelajaran umumnya terbagi menjadi tiga fase:
+          <b>Pengenalan (<i>Introduction</i>)</b>,
+          <b>Aktivitas Bermain (<i>Gameplay</i>)</b>, dan
+          <b>Refleksi (<i>Debriefing</i>)</b>. Konteks kelas menuntut durasi
+          mikro yang jelas (misalnya 5&ndash;15 menit) serta peran guru sebagai
+          fasilitator.
+        </li>
+        <li>
+          <b>Indikator Keberhasilan Terukur (<i>Measurable Objectives</i>)</b>
+          &mdash; Bedakan tujuan umum (<i>learning aims</i>) dari tujuan khusus
+          yang terukur dan berorientasi tindakan siswa menggunakan Taksonomi
+          Bloom (misalnya membedakan, menganalisis, mengevaluasi). Keterukuran
+          inilah dasar kondisi menang di dalam game.
+        </li>
+      </ul>
+    </section>
+
+    <!-- 2. CORE GAMEPLAY LOOP -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">02</span>
+        <h2><i>Core Gameplay Loop</i> &amp; Integrasi Endogen</h2>
+      </div>
+
+      <p class="m1-p">
+        Siklus inti permainan (<i>Core Gameplay Loop</i>) adalah perulangan
+        <b
+          >Tantangan (<i>Challenge</i>) &rarr; Tindakan/Respon (<i>Response</i>)
+          &rarr; Umpan Balik (<i>Feedback</i>)</b
+        >
+        di dalam <i>magic circle</i>, di mana umpan balik mendorong perbaikan
+        strategi atau memunculkan tantangan berikutnya.
+      </p>
+
+      <div class="m1-grid-2">
+        <div class="m1-card">
+          <span class="m1-card-k">Lapisan 1 &middot; Detik hingga Menit</span>
+          <span class="m1-card-title">Mikro-Loop</span>
+          <p>
+            Tindakan mekanis berulang dalam hitungan detik (mengarahkan kursor,
+            menyeret objek ke wadah klasifikasi, atau mengetik jawaban). Di
+            sinilah interaksi kognitif dan motorik langsung berlangsung.
+          </p>
+        </div>
+        <div class="m1-card">
+          <span class="m1-card-k">Lapisan 2 &middot; Sesi hingga Jam</span>
+          <span class="m1-card-title">Makro-Loop</span>
+          <p>
+            Progresi jangka panjang hasil rangkaian mikro-loop (akumulasi poin
+            membuka level baru, membangun ekosistem utuh, menuntaskan peta
+            materi, atau meraih lencana kompetensi).
+          </p>
+        </div>
+      </div>
+
+      <div class="m1-subblock">
+        <h3>Langkah Merumuskan <i>Core Loop</i> yang Endogen (Intrinsik)</h3>
+        <p class="m1-p">
+          Hindari <b><i>Chocolate-Coated Cabbage Syndrome</i></b
+          >, yakni ketika materi pelajaran hanya disisipkan sebagai jeda teks
+          terpisah dari mekanik bermainnya. Pada <b>game edukatif endogen</b>,
+          aturan bermain itu sendiri mengejawantahkan konsep materi melalui tiga
+          langkah:
+        </p>
+        <ol class="m1-list">
+          <li>
+            <b>Dekomposisi Pengetahuan Menjadi Sistem Aturan</b> &mdash; Ubah
+            materi dari teks statis menjadi sistem sebab-akibat (contoh: pecahan
+            dijadikan sifat fisik balok yang bisa dipotong dan digabung pada
+            <i>Slice Fractions</i>).
+          </li>
+          <li>
+            <b>Kaitkan Aksi Pemain dengan Operasi Kognitif</b> &mdash; Tindakan
+            fisik pada mikro-loop harus mencerminkan proses berpikir sasaran
+            (memotong balok melatih pembagian; menyeimbangkan timbangan melatih
+            persamaan aljabar).
+          </li>
+          <li>
+            <b>Umpan Balik Kausalitas Alami (<i>Inherent Causality</i>)</b>
+            &mdash; Konsekuensi muncul secara logis dari sifat materi (reaksi
+            kimia berubah warna atau gagal bereaksi), bukan sekadar layar teks
+            &ldquo;Jawaban Salah&rdquo;.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. PEMETAAN LM-GM -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">03</span>
+        <h2>Pemetaan Aktivitas Belajar ke Mekanik Permainan (LM&ndash;GM)</h2>
+      </div>
+
+      <p class="m1-p">
+        Plass dkk. (2015) menekankan keselarasan antara
+        <b><i>Learning Mechanics</i> (LM)</b>,
+        <b><i>Game Mechanics</i> (GM)</b>, dan
+        <b><i>Assessment Mechanics</i> (AM)</b>. Berikut enam pola mekanik umum
+        yang dapat diterapkan lintas mata pelajaran:
+      </p>
+
+      <div class="m1-tbl-wrap">
+        <table class="m1-tbl">
+          <thead>
+            <tr>
+              <th>Pola Mekanik</th>
+              <th>Aktivitas Belajar (LM)</th>
+              <th>Mekanik Permainan (GM)</th>
+              <th>Contoh Materi</th>
+              <th>Umpan Balik Edukatif</th>
+              <th>Bukti Belajar (AM)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Mengklasifikasi</td>
+              <td>Memilah elemen berdasarkan atribut esensial.</td>
+              <td><i>Drag and drop</i>, menyortir objek ke zona penampung.</td>
+              <td>
+                <b>IPA / Ekologi:</b> memilah limbah Organik vs. Anorganik.
+              </td>
+              <td>
+                Objek memantul dengan pesan sifat degradasi material jika salah
+                wadah.
+              </td>
+              <td>Akurasi pemilahan &ge; 85% tanpa bantuan visual.</td>
+            </tr>
+            <tr>
+              <td>2. Mengurutkan</td>
+              <td>Menyusun tahapan kronologis, algoritma, atau hierarki.</td>
+              <td>
+                <i>Path-building</i>, menghubungkan simpul, kartu bertingkat.
+              </td>
+              <td>
+                <b>Sejarah / Bahasa:</b> kronologi Rengasdengklok atau alur
+                narasi.
+              </td>
+              <td>
+                Garis waktu terkunci dan beranimasi runtut saat urutan logis.
+              </td>
+              <td>Menyusun rantai sebab-akibat dengan langkah minimal.</td>
+            </tr>
+            <tr>
+              <td>3. Memasangkan</td>
+              <td>Menemukan analogi, nilai ekuivalen, atau definisi konsep.</td>
+              <td>
+                <i>Tile-matching</i>, kartu memori, penarikan garis relasi.
+              </td>
+              <td>
+                <b>Matematika / Seni:</b> pecahan&ndash;desimal atau notasi
+                musik.
+              </td>
+              <td>Kartu menyatu dan mengeluarkan harmoni suara bila cocok.</td>
+              <td>
+                Menuntaskan pasangan dalam batas waktu tanpa menebak acak.
+              </td>
+            </tr>
+            <tr>
+              <td>4. Teka-Teki</td>
+              <td>Menganalisis batasan sumber daya dan deduksi logis.</td>
+              <td>Manipulasi spasial, memotong balok, penyeimbangan beban.</td>
+              <td>
+                <b>Fisika / Matematika:</b> memotong balok es pada
+                <i>Slice Fractions</i>.
+              </td>
+              <td>
+                Es mencairkan rintangan secara proporsional sesuai nilai
+                pecahan.
+              </td>
+              <td>Menyelesaikan teka-teki tanpa pemicu tombol bantuan.</td>
+            </tr>
+            <tr>
+              <td>5. Simulasi</td>
+              <td>Memanipulasi variabel untuk mengamati dampak dinamis.</td>
+              <td>
+                <i>Parameter sliders</i>, saklar, penempatan elemen sistem.
+              </td>
+              <td>
+                <b>Ekonomi / Geografi:</b> mengatur suku bunga dan pajak kota.
+              </td>
+              <td>
+                Grafik indikator kesejahteraan dan harga berfluktuasi langsung.
+              </td>
+              <td>
+                Menjaga stabilitas simulasi selama minimal 5 siklus waktu.
+              </td>
+            </tr>
+            <tr>
+              <td>6. Pengambilan Keputusan</td>
+              <td>Mengevaluasi sudut pandang, etika, dan risiko.</td>
+              <td>Dialog bercabang, alokasi sumber daya darurat.</td>
+              <td>
+                <b>Sosiologi / Kesehatan:</b> prioritas logistik medis saat
+                wabah.
+              </td>
+              <td>
+                Respons dialog karakter non-pemain dan perubahan kondisi
+                wilayah.
+              </td>
+              <td>
+                Catatan keputusan menunjukkan pertimbangan prinsip keadilan.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. STRUKTUR LEVEL, FLOW, SCAFFOLDING, GRACEFUL FAILURE -->
+    <section class="m1-sec">
+      <div class="m1-sec-h">
+        <span class="m1-num">04</span>
+        <h2>Struktur Level, Progresi Kesulitan, &amp; Skema Kontrol</h2>
+      </div>
+
+      <div class="m1-subblock">
+        <h3>A. Menjaga Kondisi Aliran (<i>Flow State</i>)</h3>
+        <p class="m1-p">
+          Menurut Csikszentmihalyi, kondisi <i>Flow</i> terjadi saat tingkat
+          tantangan seimbang dengan kemampuan siswa. Tantangan terlalu tinggi
+          memicu kecemasan (<i>anxiety</i>), sedangkan tantangan terlalu rendah
+          memicu kebosanan (<i>boredom</i>). <i>Flow Channel</i> bergerak naik
+          secara dinamis seiring meningkatnya kemahiran siswa, selaras dengan
+          <i>Hukum Yerkes-Dodson</i> tentang ketegangan positif yang terukur.
+        </p>
+      </div>
+
+      <div class="m1-subblock">
+        <h3>B. Penataan Progresi Kesulitan &amp; <i>Pacing</i></h3>
+        <ol class="m1-list">
+          <li>
+            <b>Pembatasan Pilihan di Awal (<i>Limiting Choices</i>)</b> &mdash;
+            Mulai dengan pilihan sederhana lalu tambah variasi secara bertahap
+            agar siswa tidak kewalahan.
+          </li>
+          <li>
+            <b>Frekuensi Imbalan pada Titik Terjal (<i>Reward Frequency</i>)</b>
+            &mdash; Berikan penguatan positif lebih sering pada fase materi
+            tersulit agar ketekunan belajar terjaga.
+          </li>
+          <li>
+            <b>Jeda Ritme (<i>Pacing</i>)</b> &mdash; Selingi momen tantangan
+            intensif dengan momen eksplorasi santai untuk mencegah kelelahan
+            mental (<i>cognitive overload</i>).
+          </li>
+        </ol>
+      </div>
+
+      <div class="m1-subblock">
+        <h3>C. <i>Scaffolding</i> Bertahap &amp; <i>Fading</i></h3>
+        <ul class="m1-list">
+          <li>
+            <b>Tingkat 1 (Pengenalan / Tutorial):</b> panduan visual eksplisit
+            dan ruang aman kesalahan untuk mengenalkan aturan dasar.
+          </li>
+          <li>
+            <b>Tingkat 2 (Praktik Terbimbing / <i>Adaptive Hints</i>):</b> siswa
+            mencoba mandiri; petunjuk konseptual (<i>just-in-time feedback</i>)
+            muncul hanya saat menemui kebuntuan.
+          </li>
+          <li>
+            <b>Tingkat 3 (Kemandirian Penuh / <i>Fading</i>):</b> bantuan
+            ditarik seluruhnya untuk menguji penguasaan utuh siswa.
+          </li>
+        </ul>
+      </div>
+
+      <div class="m1-subblock">
+        <h3>
+          D. Prinsip <i>Graceful Failure</i> &amp; Skema Kontrol Rendah Beban
+          Kognitif
+        </h3>
+        <ul class="m1-list">
+          <li>
+            <b><i>Graceful Failure</i> (Kegagalan yang Mendidik)</b> &mdash;
+            Turunkan dampak negatif dengan opsi mencoba lagi secara instan
+            (<i>retry</i>), sediakan ruang aman bereksplorasi, dan tampilkan
+            umpan balik korektif yang menjelaskan <i>mengapa</i> suatu tindakan
+            keliru.
+          </li>
+          <li>
+            <b>Skema Kontrol Transparan</b> &mdash; Sesuai
+            <i>Cognitive Load Theory</i>, buat kendali sederhana dan intuitif
+            (misalnya sentuhan tunggal atau seret-lepas) agar perhatian siswa
+            tercurah pada materi (<i>germane load</i>), bukan bingung menekan
+            tombol (<i>extraneous load</i>).
+          </li>
+        </ul>
+      </div>
+
+      <div class="m1-callout">
+        <b>Intisari Unit 1.3:</b> Alur permainan edukatif yang kuat selalu
+        dimulai dari profil dan miskonsepsi siswa, menyatukan aksi bermain
+        dengan operasi kognitif di dalam <i>Core Loop</i>, serta menjaga
+        kenyamanan belajar melalui <i>Flow</i>, <i>scaffolding</i>, dan kontrol
+        yang sederhana.
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="m1-foot">
+      <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+      <span
+        >Modul 1 &middot; Unit 1.3: Metodologi Perancangan Alur Permainan</span
+      >
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .m1-doc ============ -->

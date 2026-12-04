@@ -1,0 +1,951 @@
+<!-- ============================================================= -->
+<!-- MATERI UNIT 2.2: OBJEK GAMBAR UNTUK ARENA ECOSORT            -->
+<!-- Berdasarkan materi_modul2.md (Bagian B), revisi 3 Des 2026:  -->
+<!-- cakupan dipusatkan pada dasar merakit EcoSort.               -->
+<!-- Tema minimalis-lucu selaras Modul 1, font px !important,     -->
+<!-- murni ASCII + entitas HTML, tanpa script.                    -->
+<!-- ============================================================= -->
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap");
+
+  .m2-doc {
+    --bg-a: #e5dcff;
+    --bg-b: #d2edf4;
+    --bg-c: #ffe4d4;
+    --bg-d: #d4f3e2;
+    --surface: rgba(255, 255, 255, 0.95);
+    --surface-soft: #f6f2fd;
+    --ink: #3d3d3d;
+    --ink-head: #4b3f9e;
+    --ink-soft: #4b485a;
+    --ink-muted: #716a84;
+    --accent: #7c6bbf;
+    --accent-dark: #5a4fa3;
+    --accent-soft: #eee8fa;
+    --hero-1: #6e5bc2;
+    --hero-2: #53429e;
+    --tip-bg: #fff6e5;
+    --tip-bd: #ffe2ae;
+    --border: #e9e3f8;
+    --border-strong: #d8cef0;
+    --font-disp: "Fredoka", "Nunito", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-mono:
+      "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+    background: linear-gradient(
+      135deg,
+      var(--bg-a) 0%,
+      var(--bg-b) 35%,
+      var(--bg-c) 70%,
+      var(--bg-d) 100%
+    ) !important;
+    color: var(--ink) !important;
+    font-family: var(--font-body) !important;
+    font-size: 16px !important;
+    line-height: 1.74 !important;
+    font-weight: 600 !important;
+    font-style: normal !important;
+    text-transform: none !important;
+    text-align: left !important;
+    letter-spacing: normal !important;
+    padding: 34px 20px 52px !important;
+    margin: 0 auto !important;
+    border-radius: 24px !important;
+    box-sizing: border-box !important;
+    -webkit-font-smoothing: antialiased;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  .m2-doc * {
+    box-sizing: border-box !important;
+  }
+  .m2-doc .m2-wrap {
+    max-width: 780px !important;
+    margin: 0 auto !important;
+  }
+  .m2-doc p,
+  .m2-doc h1,
+  .m2-doc h2,
+  .m2-doc h3,
+  .m2-doc h4 {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-style: normal !important;
+    text-transform: none !important;
+  }
+  .m2-doc b,
+  .m2-doc strong {
+    font-weight: 800 !important;
+    color: #2d2d2d !important;
+    font-size: inherit !important;
+  }
+  .m2-doc i,
+  .m2-doc em {
+    font-style: italic !important;
+    font-weight: inherit !important;
+    font-size: inherit !important;
+  }
+  .m2-doc code {
+    font-family: var(--font-mono) !important;
+    font-size: 13px !important;
+    background: var(--accent-soft) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 7px !important;
+    padding: 1px 6px !important;
+    color: var(--ink-head) !important;
+    font-weight: 700 !important;
+  }
+  .m2-doc a {
+    color: var(--accent-dark) !important;
+    font-weight: 800 !important;
+    text-decoration: underline !important;
+  }
+
+  .m2-doc .m2-head {
+    display: flex !important;
+    align-items: center !important;
+    gap: 26px !important;
+    background: linear-gradient(
+      135deg,
+      var(--hero-1),
+      var(--hero-2)
+    ) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 28px !important;
+    padding: 30px 34px !important;
+    box-shadow: 0 10px 28px rgba(90, 70, 160, 0.26) !important;
+  }
+  .m2-doc .m2-head-art {
+    flex: none !important;
+    width: 128px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .m2-doc .m2-head-body {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+  .m2-doc .m2-kicker {
+    display: inline-block !important;
+    background: rgba(255, 255, 255, 0.94) !important;
+    color: var(--hero-2) !important;
+    font-family: var(--font-body) !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    padding: 4px 14px !important;
+    border-radius: 999px !important;
+    margin-bottom: 12px !important;
+  }
+  .m2-doc .m2-head h1 {
+    font-family: var(--font-disp) !important;
+    font-size: 30px !important;
+    line-height: 1.18 !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.12) !important;
+  }
+  .m2-doc .m2-sub {
+    font-family: var(--font-body) !important;
+    font-size: 15.5px !important;
+    line-height: 1.62 !important;
+    font-weight: 700 !important;
+    color: rgba(255, 255, 255, 0.94) !important;
+    margin-top: 10px !important;
+  }
+  .m2-doc .m2-head b {
+    color: #ffe8b8 !important;
+  }
+  .m2-doc .m2-lead {
+    margin-top: 20px !important;
+    padding: 20px 26px !important;
+    background: var(--surface) !important;
+    border: none !important;
+    border-radius: 22px !important;
+    box-shadow: 0 6px 20px rgba(90, 70, 140, 0.07) !important;
+    font-size: 15.5px !important;
+    line-height: 1.75 !important;
+    color: var(--ink) !important;
+  }
+
+  .m2-doc .m2-sec {
+    margin-top: 24px !important;
+    background: var(--surface) !important;
+    border: none !important;
+    border-radius: 28px !important;
+    padding: 30px 32px !important;
+    box-shadow: 0 6px 24px rgba(90, 70, 140, 0.08) !important;
+  }
+  .m2-doc .m2-sec-h {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding-bottom: 14px !important;
+    border-bottom: 1.5px dashed rgba(90, 70, 140, 0.18) !important;
+    margin-bottom: 20px !important;
+  }
+  .m2-doc .m2-num {
+    font-family: var(--font-body) !important;
+    font-size: 12.5px !important;
+    font-weight: 900 !important;
+    color: var(--accent-dark) !important;
+    background: var(--accent-soft) !important;
+    padding: 4px 12px !important;
+    border-radius: 999px !important;
+    flex: none !important;
+  }
+  .m2-doc .m2-sec-h h2 {
+    font-family: var(--font-disp) !important;
+    font-size: 22px !important;
+    line-height: 1.28 !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+  }
+  .m2-doc .m2-p {
+    font-size: 16px !important;
+    line-height: 1.75 !important;
+    color: var(--ink) !important;
+  }
+  .m2-doc .m2-p + .m2-p {
+    margin-top: 16px !important;
+  }
+
+  .m2-doc .m2-subblock {
+    margin-top: 24px !important;
+    padding-top: 22px !important;
+    border-top: 1.5px dashed rgba(90, 70, 140, 0.15) !important;
+  }
+  .m2-doc .m2-subblock:first-of-type {
+    margin-top: 20px !important;
+    padding-top: 0 !important;
+    border-top: none !important;
+  }
+  .m2-doc .m2-subblock h3 {
+    font-family: var(--font-disp) !important;
+    font-size: 18.5px !important;
+    line-height: 1.35 !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+    margin-bottom: 10px !important;
+  }
+
+  .m2-doc .m2-subblock h4 {
+    font-family: var(--font-disp) !important;
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+    font-weight: 700 !important;
+    color: var(--accent-dark) !important;
+    margin-top: 16px !important;
+    margin-bottom: 8px !important;
+  }
+  .m2-doc .m2-lab-box {
+    margin-top: 18px !important;
+    background: var(--surface-soft) !important;
+    border: none !important;
+    border-radius: 20px !important;
+    padding: 20px 22px !important;
+  }
+  .m2-doc .m2-lab-tag {
+    display: inline-block !important;
+    font-family: var(--font-body) !important;
+    font-size: 11.5px !important;
+    font-weight: 900 !important;
+    color: var(--accent-dark) !important;
+    background: var(--accent-soft) !important;
+    padding: 3px 11px !important;
+    border-radius: 999px !important;
+    margin-bottom: 8px !important;
+  }
+  .m2-doc .m2-lab-box h3 {
+    font-family: var(--font-disp) !important;
+    font-size: 17.5px !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+    margin-bottom: 10px !important;
+  }
+  .m2-doc .m2-check {
+    margin-top: 18px !important;
+    padding: 18px 22px !important;
+    background: #eaf7ee !important;
+    border: none !important;
+    box-shadow: inset 0 0 0 1.5px #bfe5c9 !important;
+    border-radius: 20px !important;
+    font-size: 15px !important;
+    line-height: 1.72 !important;
+    color: #234a2f !important;
+  }
+  .m2-doc .m2-check b {
+    color: #1b3d25 !important;
+  }
+
+  .m2-doc ul.m2-list,
+  .m2-doc ol.m2-list {
+    margin: 14px 0 0 !important;
+    padding: 0 0 0 22px !important;
+  }
+  .m2-doc ul.m2-list {
+    list-style: disc !important;
+  }
+  .m2-doc ol.m2-list {
+    list-style: decimal !important;
+  }
+  .m2-doc ul.m2-list li,
+  .m2-doc ol.m2-list li {
+    font-size: 15.5px !important;
+    line-height: 1.74 !important;
+    color: var(--ink) !important;
+    margin: 12px 0 !important;
+    padding-left: 4px !important;
+    list-style: inherit !important;
+  }
+
+  .m2-doc .m2-grid-2 {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 14px !important;
+    margin-top: 18px !important;
+  }
+  .m2-doc .m2-card {
+    background: var(--surface-soft) !important;
+    border: none !important;
+    border-radius: 20px !important;
+    padding: 18px 20px !important;
+  }
+  .m2-doc .m2-card-k {
+    display: inline-block !important;
+    font-family: var(--font-body) !important;
+    font-size: 11.5px !important;
+    font-weight: 900 !important;
+    color: var(--accent-dark) !important;
+    background: var(--accent-soft) !important;
+    padding: 3px 10px !important;
+    border-radius: 999px !important;
+    margin-bottom: 8px !important;
+  }
+  .m2-doc .m2-card-title {
+    font-family: var(--font-disp) !important;
+    font-size: 16.5px !important;
+    font-weight: 700 !important;
+    color: var(--ink-head) !important;
+    margin-bottom: 6px !important;
+    display: block !important;
+  }
+  .m2-doc .m2-card p {
+    font-size: 14.5px !important;
+    line-height: 1.66 !important;
+    color: var(--ink-soft) !important;
+  }
+
+  .m2-doc .m2-callout {
+    margin-top: 20px !important;
+    padding: 18px 22px !important;
+    background: var(--tip-bg) !important;
+    border: none !important;
+    box-shadow: inset 0 0 0 1.5px var(--tip-bd) !important;
+    border-radius: 20px !important;
+    font-size: 15px !important;
+    line-height: 1.72 !important;
+    color: #5c4626 !important;
+  }
+  .m2-doc .m2-callout b {
+    color: #5c3500 !important;
+  }
+  .m2-doc .m2-pre {
+    margin: 16px 0 0 !important;
+    padding: 16px 18px !important;
+    background: var(--surface-soft) !important;
+    border: 1.5px dashed rgba(124, 107, 191, 0.34) !important;
+    border-radius: 18px !important;
+    font-family: var(--font-mono) !important;
+    font-size: 12.5px !important;
+    line-height: 1.6 !important;
+    color: #2d2a3e !important;
+    overflow-x: auto !important;
+    white-space: pre !important;
+  }
+
+  .m2-doc .m2-tbl-wrap {
+    margin-top: 18px !important;
+    overflow-x: auto !important;
+    border: 1.5px solid var(--border) !important;
+    border-radius: 18px !important;
+  }
+  .m2-doc table.m2-tbl {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    background: #ffffff !important;
+    font-size: 14px !important;
+    line-height: 1.66 !important;
+  }
+  .m2-doc table.m2-tbl th {
+    background: var(--surface-soft) !important;
+    color: var(--ink-head) !important;
+    font-family: var(--font-disp) !important;
+    font-weight: 700 !important;
+    text-align: left !important;
+    padding: 13px 14px !important;
+    border-bottom: 1.5px solid var(--border-strong) !important;
+    vertical-align: top !important;
+  }
+  .m2-doc table.m2-tbl td {
+    color: var(--ink) !important;
+    padding: 13px 14px !important;
+    border-bottom: 1px solid var(--border) !important;
+    vertical-align: top !important;
+  }
+  .m2-doc table.m2-tbl tbody tr:last-child td {
+    border-bottom: none !important;
+  }
+  .m2-doc table.m2-tbl td:first-child {
+    font-weight: 800 !important;
+    color: var(--ink-head) !important;
+  }
+
+  .m2-doc .m2-meta-note {
+    margin-top: 22px !important;
+    padding: 16px 20px !important;
+    background: var(--surface-soft) !important;
+    border: 1.5px dashed rgba(124, 107, 191, 0.28) !important;
+    border-radius: 18px !important;
+    font-size: 14px !important;
+    line-height: 1.68 !important;
+    color: var(--ink-muted) !important;
+  }
+
+  .m2-doc .m2-fig {
+    margin: 16px 0 0 !important;
+    padding: 12px !important;
+    background: var(--surface-soft) !important;
+    border: 1.5px solid var(--border-strong) !important;
+    border-radius: 20px !important;
+  }
+  .m2-doc .m2-fig img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border) !important;
+  }
+  .m2-doc .m2-figcap {
+    margin-top: 9px !important;
+    font-size: 12.5px !important;
+    line-height: 1.55 !important;
+    color: var(--ink-muted) !important;
+    text-align: center !important;
+  }
+  .m2-doc .m2-fig-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 14px !important;
+    margin-top: 16px !important;
+  }
+  .m2-doc .m2-fig-grid .m2-fig {
+    margin: 0 !important;
+  }
+
+  .m2-doc .m2-foot {
+    margin-top: 26px !important;
+    padding: 16px 22px !important;
+    background: var(--surface) !important;
+    border-top: none !important;
+    border-radius: 999px !important;
+    box-shadow: 0 4px 14px rgba(90, 70, 140, 0.06) !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px 16px !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    color: var(--ink-muted) !important;
+  }
+
+  @media (max-width: 720px) {
+    .m2-doc {
+      padding: 20px 14px 36px !important;
+      border-radius: 18px !important;
+    }
+    .m2-doc .m2-head {
+      flex-direction: column !important;
+      text-align: center !important;
+      padding: 26px 20px !important;
+      gap: 16px !important;
+    }
+    .m2-doc .m2-sec {
+      padding: 24px 20px !important;
+      border-radius: 22px !important;
+    }
+    .m2-doc .m2-head h1 {
+      font-size: 25px !important;
+    }
+    .m2-doc .m2-grid-2,
+    .m2-doc .m2-fig-grid {
+      grid-template-columns: 1fr !important;
+    }
+    .m2-doc .m2-foot {
+      border-radius: 20px !important;
+      justify-content: center !important;
+      text-align: center !important;
+    }
+  }
+  @media print {
+    .m2-doc {
+      background: #ffffff !important;
+      padding: 0 !important;
+    }
+    .m2-doc .m2-head,
+    .m2-doc .m2-sec,
+    .m2-doc .m2-card,
+    .m2-doc .m2-lab-box {
+      break-inside: avoid;
+    }
+  }
+</style>
+
+<div class="m2-doc">
+  <div class="m2-wrap">
+    <!-- HEADER -->
+    <div class="m2-head">
+      <div class="m2-head-art" aria-hidden="true">
+        <svg width="122" height="114" viewBox="0 0 122 114" fill="none">
+          <circle cx="22" cy="24" r="5" fill="#FFE07D" />
+          <circle cx="100" cy="24" r="4" fill="#9EE6FF" />
+          <!-- Cute Smiling 2D Sprite Mascot + Particle Stars -->
+          <rect x="28" y="28" width="66" height="58" rx="22" fill="#52D17A" />
+          <circle cx="50" cy="54" r="4" fill="#164A29" />
+          <circle cx="72" cy="54" r="4" fill="#164A29" />
+          <path
+            d="M53 66C57 71 65 71 69 66"
+            stroke="#164A29"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+          <!-- Tiled ground tiles -->
+          <rect x="18" y="92" width="26" height="10" rx="5" fill="#FFB938" />
+          <rect x="48" y="92" width="26" height="10" rx="5" fill="#FFD36E" />
+          <rect x="78" y="92" width="26" height="10" rx="5" fill="#FFB938" />
+          <path
+            d="M98 44L100.5 49L106 49.8L102 53.6L103 59L98 56.4L93 59L94 53.6L90 49.8L95.5 49L98 44Z"
+            fill="#FFE07D"
+          />
+        </svg>
+      </div>
+      <div class="m2-head-body">
+        <span class="m2-kicker">Modul 2 &middot; Unit 2.2</span>
+        <h1>Objek Gambar untuk Arena EcoSort</h1>
+        <p class="m2-sub">
+          Tiga jenis objek yang benar-benar dipakai <i>EcoSort</i>:
+          <b><i>Sprite</i></b> untuk tong, sampah, dan latar;
+          <b><i>Tiled Sprite</i></b> untuk lantai; serta
+          <b><i>Particle Emitter</i></b> untuk efek kilau saat jawaban benar.
+        </p>
+      </div>
+    </div>
+
+    <div class="m2-lead">
+      Panggung sudah siap pada Unit 2.1. Sekarang kita mengisi
+      <code>BaseLayer</code> dan <code>BackgroundLayer</code> dengan objek
+      bergambar. Fokusnya hanya pada pengaturan yang nanti dibutuhkan
+      Modul 3&ndash;4: nama animasi, area sentuh (<i>collision mask</i>), dan
+      lantai yang rapi.
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 01. SPRITE                                                -->
+    <!-- ========================================================= -->
+    <section class="m2-sec">
+      <div class="m2-sec-h">
+        <span class="m2-num">01</span>
+        <h2>Objek <i>Sprite</i>: Gambar yang Bisa Berganti Tampilan</h2>
+      </div>
+      <p class="m2-p">
+        <b><i>Sprite</i></b> adalah objek gambar serbaguna. Satu
+        <i>Sprite</i> boleh berisi beberapa <b>animasi</b> (tampilan). Di
+        <i>EcoSort</i>, <code>TongOrganik</code> punya tampilan
+        <code>Idle</code> (tertutup) dan <code>Terbuka</code> (tutup
+        terangkat), sedangkan <code>ItemSampah</code> punya tampilan
+        <code>Apel</code>, <code>Daun</code>, dan <code>BotolPlastik</code>
+        (ditambah tujuh tampilan opsional dari folder
+        <code>assets/Sampah/</code>). Cukup <b>satu
+        objek</b> untuk semua jenis sampah; tampilannya diganti sesuai
+        kebutuhan pada Modul 3&ndash;4.
+      </p>
+
+      <div class="m2-subblock">
+        <h3>1.1 Langkah Membuat <i>Sprite</i></h3>
+        <ol class="m2-list">
+          <li>
+            Di <i>Objects Panel</i>, klik <b>+ Add a new object</b> &rarr;
+            pilih <b>Sprite</b> (tab <i>New object from scratch</i>).
+          </li>
+          <li>
+            Ganti <b>Object name</b> sesuai tabel nama (misalnya
+            <code>TongOrganik</code>).
+          </li>
+          <li>
+            Klik <b>+ Add a sprite</b> lalu pilih gambar dari folder
+            <code>assets/Tempat Sampah/</code> (tong) atau
+            <code>assets/Sampah/</code> (sampah), misalnya
+            <code>assets/Tempat Sampah/tong_hijau_tutup.png</code>. Gambar ini
+            menjadi animasi pertama.
+          </li>
+          <li>
+            Isi kolom <b>animation name</b> di samping animasi tersebut
+            (misalnya <code>Idle</code>). Untuk tampilan berikutnya, klik
+            <b>+ Add an animation</b>, tambahkan gambarnya, lalu beri nama
+            (misalnya <code>Terbuka</code> dengan dua gambar:
+            <code>tong_hijau_buka_1.png</code> lalu
+            <code>tong_hijau_buka_2.png</code>).
+          </li>
+          <li>
+            Klik <b>Apply</b>, lalu <b>seret</b> objek dari <i>Objects
+            Panel</i> ke kanvas.
+          </li>
+        </ol>
+
+        <div class="m2-fig-grid">
+          <figure class="m2-fig">
+            <img
+              src="https://wiki.gdevelop.io/gdevelop5/objects/sprite/add_an_object.png"
+              alt="Tombol Add a new object pada Objects Panel GDevelop 5"
+              loading="lazy"
+            />
+            <figcaption class="m2-figcap">
+              <b>Langkah 1:</b> klik <b>+ Add a new object</b>.
+            </figcaption>
+          </figure>
+          <figure class="m2-fig">
+            <img
+              src="https://wiki.gdevelop.io/gdevelop5/objects/sprite/creating_a_sprite_object.png"
+              alt="Memilih tipe objek Sprite pada tab New object from scratch"
+              loading="lazy"
+            />
+            <figcaption class="m2-figcap">
+              <b>Langkah 1:</b> pilih <b>Sprite</b>.
+            </figcaption>
+          </figure>
+          <figure class="m2-fig">
+            <img
+              src="https://wiki.gdevelop.io/gdevelop5/objects/sprite/adding_an_image_to_the_animation.png"
+              alt="Tombol Add a sprite untuk mengimpor gambar ke animasi"
+              loading="lazy"
+            />
+            <figcaption class="m2-figcap">
+              <b>Langkah 3:</b> klik <b>+ Add a sprite</b> untuk memilih gambar.
+            </figcaption>
+          </figure>
+          <figure class="m2-fig">
+            <img
+              src="https://wiki.gdevelop.io/gdevelop5/objects/sprite/animation_name.png"
+              alt="Kolom nama animasi di samping Animation 0 pada editor Sprite"
+              loading="lazy"
+            />
+            <figcaption class="m2-figcap">
+              <b>Langkah 4:</b> beri nama animasi.
+            </figcaption>
+          </figure>
+        </div>
+        <figure class="m2-fig">
+          <img
+            src="https://wiki.gdevelop.io/gdevelop5/objects/addspritetoscene.gif"
+            alt="Animasi cara menyeret objek Sprite dari Objects Panel ke kanvas"
+            loading="lazy"
+          />
+          <figcaption class="m2-figcap">
+            <b>Langkah 5:</b> seret objek ke kanvas. Sumber gambar:
+            <a
+              href="https://wiki.gdevelop.io/gdevelop5/objects/sprite/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GDevelop 5 Sprite Wiki</a
+            >.
+          </figcaption>
+        </figure>
+
+        <div class="m2-callout">
+          <b>Nama animasi harus persis.</b> Pada Modul 3 kita memberi perintah
+          seperti &ldquo;ganti animasi <code>TongOrganik</code> menjadi
+          <code>"Terbuka"</code>&rdquo;. Jika di sini tertulis
+          <code>terbuka</code> atau <code>Terbuka </code> (ada spasi), perintah
+          itu tidak berjalan.
+        </div>
+      </div>
+
+      <div class="m2-subblock">
+        <h3>1.2 Animasi Berulang atau Sekali (<i>Loop</i>)</h3>
+        <p class="m2-p">
+          Setiap animasi punya kotak centang <b>Loop</b>. Animasi satu gambar
+          (seperti <code>Idle</code> dan tampilan sampah) tidak terpengaruh,
+          tetapi animasi <code>Terbuka</code> pada tong <i>EcoSort</i> berisi
+          dua gambar, jadi pengaturan ini berlaku:
+        </p>
+        <ul class="m2-list">
+          <li>
+            <b>Loop dicentang:</b> animasi diputar terus, cocok untuk gerakan
+            berulang seperti maskot bernapas atau air beriak.
+          </li>
+          <li>
+            <b>Loop tidak dicentang:</b> animasi diputar sekali lalu berhenti
+            di gambar terakhir, cocok untuk reaksi sekali seperti tutup tong
+            membuka atau selebrasi jawaban benar. <b>Pilihan ini yang dipakai
+            untuk animasi <code>Terbuka</code></b>: tutup terangkat setengah,
+            lalu terbuka penuh dan berhenti.
+          </li>
+        </ul>
+        <p class="m2-p" style="margin-top: 12px !important">
+          Kecepatan animasi bergambar banyak diatur di kolom berikon jam
+          (bawaan 0,08 detik per gambar). Untuk <i>EcoSort</i> biarkan
+          nilai bawaan.
+        </p>
+      </div>
+
+      <div class="m2-subblock">
+        <h3>1.3 Area Sentuh (<i>Collision Mask</i>)</h3>
+        <p class="m2-p">
+          Pada Modul 3 game akan memeriksa &ldquo;apakah sampah
+          <b>menyentuh</b> tong?&rdquo;. Yang dihitung bukan gambar yang
+          terlihat, melainkan <b>kotak area sentuh</b> di sekeliling gambar.
+          Secara bawaan, kotak ini sebesar seluruh berkas gambar, termasuk
+          bagian transparan yang kosong.
+        </p>
+        <figure class="m2-fig">
+          <img
+            src="https://wiki.gdevelop.io/gdevelop5/objects/sprite/edit_points_and_collisions.png"
+            alt="Tombol Edit collision masks dan Edit points di bagian bawah editor Sprite"
+            loading="lazy"
+          />
+          <figcaption class="m2-figcap">
+            Tombol <b>Edit collision masks</b> ada di bagian bawah editor
+            <i>Sprite</i>. Sumber:
+            <a
+              href="https://wiki.gdevelop.io/gdevelop5/objects/sprite/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GDevelop 5 Sprite Wiki</a
+            >.
+          </figcaption>
+        </figure>
+        <p class="m2-p" style="margin-top: 14px !important">
+          <b>Kapan perlu dirapikan?</b> Gambar tong <i>EcoSort</i> menyisakan
+          ruang kosong di atas tutup (tempat tutup saat terbuka). Akibatnya
+          sampah bisa dianggap &ldquo;masuk&rdquo; padahal belum menyentuh
+          tong. Cara merapikannya:
+        </p>
+        <ol class="m2-list">
+          <li>Buka objek &rarr; klik <b>Edit collision masks</b>.</li>
+          <li>
+            Centang <b>Use a custom collision mask</b>. Jika belum muncul kotak,
+            klik tombol <b>+</b> untuk menambah satu kotak.
+          </li>
+          <li>
+            Seret titik-titik merah di sudut kotak sampai pas membungkus badan
+            tong, lalu klik <b>Apply</b>.
+          </li>
+        </ol>
+        <div class="m2-callout">
+          <b>Cukup kotak sederhana 4 titik.</b> Jangan membentuk lekukan ke
+          dalam (seperti huruf U); bentuk berlekuk tidak didukung untuk area
+          sentuh. Untuk sampah berukuran kecil, kotak bawaan biasanya sudah
+          cukup.
+        </div>
+      </div>
+
+      <div class="m2-subblock">
+        <h3>1.4 Titik Putar (<i>Center</i>)</h3>
+        <p class="m2-p">
+          Di Modul 3 sampah akan berputar pelan saat jatuh. Putaran berporos
+          pada titik <b><i>Center</i></b> yang secara otomatis berada di
+          tengah gambar. <b>Biarkan bawaan</b>; tidak ada yang perlu diubah.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 02. TILED SPRITE                                          -->
+    <!-- ========================================================= -->
+    <section class="m2-sec">
+      <div class="m2-sec-h">
+        <span class="m2-num">02</span>
+        <h2>Objek <i>Tiled Sprite</i>: Lantai yang Tidak Melar</h2>
+      </div>
+      <p class="m2-p">
+        Jika gambar tanah kecil ditarik selebar 1280 piksel memakai
+        <i>Sprite</i> biasa, hasilnya kabur dan melar. <b><i>Tiled
+        Sprite</i></b> justru <b>mengulang</b> gambar kecil itu seperti ubin
+        keramik, sehingga lantai tetap tajam dan ringan dimuat.
+      </p>
+      <ol class="m2-list">
+        <li>
+          <b>+ Add a new object</b> &rarr; pilih <b>Tiled Sprite</b> &rarr; beri
+          nama <code>LantaiTanah</code>.
+        </li>
+        <li>
+          Pilih gambar ubin <code>assets/Background/tile_tanah.png</code>
+          (64 &times; 128 piksel, tanah oranye bergelombang) &rarr;
+          <b>Apply</b>.
+        </li>
+        <li>
+          Seret ke kanvas, lalu atur lebar dan tingginya di <i>Properties
+          Panel</i>. Gambar otomatis berulang memenuhi kotak.
+        </li>
+      </ol>
+      <div class="m2-callout">
+        <b>Syarat gambar ubin:</b> tepi kiri menyambung dengan tepi kanan, dan
+        tepi atas menyambung dengan tepi bawah (disebut <i>seamless</i>), agar
+        sambungan antarubin tidak terlihat. Ubin tanah <i>EcoSort</i>
+        menyambung ke kiri-kanan; karena lantai hanya setinggi 100 px, ubin
+        tidak perlu berulang ke bawah.
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 03. PARTICLE EMITTER                                      -->
+    <!-- ========================================================= -->
+    <section class="m2-sec">
+      <div class="m2-sec-h">
+        <span class="m2-num">03</span>
+        <h2>Efek Kilau <code>EfekBenar</code> (<i>Particle Emitter</i>)</h2>
+      </div>
+      <p class="m2-p">
+        <b><i>Particle Emitter</i></b> menyemburkan banyak titik atau gambar
+        kecil sekaligus. Di <i>EcoSort</i> efek ini menjadi <b>umpan balik
+        positif</b>: letusan kilau kuning saat sampah masuk tong yang benar
+        (dipicu pada Modul 3). Banyak pengaturannya, tetapi cukup ubah empat
+        hal berikut dan biarkan sisanya bawaan:
+      </p>
+      <div class="m2-tbl-wrap">
+        <table class="m2-tbl">
+          <thead>
+            <tr>
+              <th>Pengaturan</th>
+              <th>Isi</th>
+              <th>Artinya</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Jenis partikel</td>
+              <td>Bentuk lingkaran (bukan gambar), warna kuning</td>
+              <td>Tidak perlu berkas gambar; paket aset memang tidak memuat gambar bintang.</td>
+            </tr>
+            <tr>
+              <td><i>Tank</i></td>
+              <td><code>30</code></td>
+              <td>Jumlah total partikel; berhenti setelah 30 partikel keluar.</td>
+            </tr>
+            <tr>
+              <td><i>Flow</i></td>
+              <td><code>-1</code></td>
+              <td>Semua partikel disemburkan sekaligus (satu letusan).</td>
+            </tr>
+            <tr>
+              <td>Masa hidup partikel</td>
+              <td>Sekitar <code>0.7</code> detik</td>
+              <td>Kilau cepat menghilang sehingga game tetap ringan.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="m2-callout">
+        <b>Letusan saat Preview itu wajar.</b> Salinan <code>EfekBenar</code>
+        yang Anda taruh di kanvas akan meletus sekali begitu game dibuka. Itu
+        hanya untuk uji coba. Setelah tampilannya sesuai, salinan di kanvas
+        <b>boleh dihapus</b>; objeknya tetap tersimpan di <i>Objects
+        Panel</i> dan dimunculkan lewat aturan pada Modul 3.
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 04. RINGKASAN & PENGAYAAN                                 -->
+    <!-- ========================================================= -->
+    <section class="m2-sec">
+      <div class="m2-sec-h">
+        <span class="m2-num">04</span>
+        <h2>Ringkasan Pilihan Objek &amp; Bahan Pengayaan</h2>
+      </div>
+      <div class="m2-tbl-wrap">
+        <table class="m2-tbl">
+          <thead>
+            <tr>
+              <th>Jenis Objek</th>
+              <th>Pakai Untuk</th>
+              <th>Objek <i>EcoSort</i></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><i>Sprite</i></td>
+              <td>Gambar tunggal atau bertampilan ganti; perlu area sentuh</td>
+              <td>
+                <code>LatarTaman</code>, <code>TongOrganik</code>,
+                <code>TongAnorganik</code>, <code>ItemSampah</code>
+              </td>
+            </tr>
+            <tr>
+              <td><i>Tiled Sprite</i></td>
+              <td>Permukaan panjang berpola berulang</td>
+              <td><code>LantaiTanah</code></td>
+            </tr>
+            <tr>
+              <td><i>Particle Emitter</i></td>
+              <td>Efek semburan singkat sebagai umpan balik</td>
+              <td><code>EfekBenar</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="m2-meta-note">
+        <b>Pengayaan (boleh dilewati):</b> GDevelop juga punya objek
+        <i>Tilemap</i> (peta berpetak untuk labirin atau peta jelajah), objek
+        cahaya <i>2D Light</i> (simulasi terang-gelap), serta pengaturan
+        <i>Sprite</i> lanjutan seperti titik kustom (<i>custom points</i>),
+        pewarnaan, dan <i>blend mode</i>. Fitur-fitur ini tidak dipakai
+        <i>EcoSort</i> dan tidak diujikan. Pelajari dari
+        <a
+          href="https://wiki.gdevelop.io/gdevelop5/objects/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >daftar objek GDevelop</a
+        >
+        bila game Anda kelak membutuhkannya.
+      </div>
+
+      <div class="m2-check">
+        <b>Ceklis Unit 2.2:</b> nama animasi ditulis persis (<code>Idle</code>,
+        <code>Terbuka</code>, <code>Apel</code>, <code>Daun</code>,
+        <code>BotolPlastik</code>) &bull; area sentuh tong tidak menyisakan
+        ruang kosong lebar &bull; lantai memakai <i>Tiled Sprite</i> &bull;
+        <code>EfekBenar</code> meletus sekali saat <i>Preview</i>.
+      </div>
+
+      <div class="m2-meta-note">
+        <b>Catatan Sumber:</b> langkah membuat <i>Sprite</i>, animasi,
+        <i>Loop</i>, <i>collision mask</i>, <i>Tiled Sprite</i>, serta arti
+        <i>Tank</i> dan <i>Flow</i> (nilai <code>-1</code> = semua partikel
+        sekaligus) merujuk pada dokumentasi resmi GDevelop 5
+        (<a
+          href="https://wiki.gdevelop.io/gdevelop5/objects/sprite/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Sprite</a
+        >,
+        <a
+          href="https://wiki.gdevelop.io/gdevelop5/objects/particles_emitter/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Particles Emitter</a
+        >). Nilai efek kilau dan contoh <i>EcoSort</i> adalah adaptasi
+        instruksional. Nama isian dapat sedikit berbeda antarversi GDevelop.
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="m2-foot">
+      <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+      <span>Modul 2 &middot; Unit 2.2</span>
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .m2-doc ============ -->

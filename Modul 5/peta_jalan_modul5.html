@@ -1,0 +1,170 @@
+<!-- ============================================================= -->
+<!-- MODUL 5 - BAGIAN 3/3: PETA JALAN & ALUR BELAJAR               -->
+<!-- Desain Minimalis & Lucu selaras Modul 1-4 (TinyHandsPlay).    -->
+<!-- Font px !important, murni ASCII + entitas HTML, tanpa script. -->
+<!-- ============================================================= -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  .m5-doc{
+    --bg-a:#E5DCFF; --bg-b:#D2EDF4; --bg-c:#FFE4D4; --bg-d:#D4F3E2;
+    --surface:rgba(255,255,255,0.95); --tile:#F6F2FD;
+    --tip-bg:#FFF6E5; --tip-bd:#FFE2AE;
+    --ink:#3D3D3D; --ink-head:#4B3F9E; --purple-soft:#EEE8FA;
+    --hero-1:#D96B27; --hero-2:#B85318;
+    --font-disp:'Fredoka','Nunito','Segoe UI',system-ui,sans-serif;
+    --font-body:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif;
+    background:linear-gradient(135deg,var(--bg-a) 0%,var(--bg-b) 35%,var(--bg-c) 70%,var(--bg-d) 100%) !important;
+    color:var(--ink) !important; font-family:var(--font-body) !important;
+    font-size:16px !important; line-height:1.72 !important; font-weight:600 !important;
+    font-style:normal !important; text-transform:none !important; text-align:left !important;
+    padding:32px 20px 48px !important; margin:0 auto !important; border-radius:24px !important;
+    box-sizing:border-box !important; word-wrap:break-word; overflow-wrap:break-word;
+  }
+  .m5-doc *{ box-sizing:border-box !important; }
+  .m5-doc .m5-wrap{ max-width:780px !important; margin:0 auto !important; }
+  .m5-doc p,.m5-doc h1,.m5-doc h2,.m5-doc h3{ margin:0 !important; padding:0 !important; font-style:normal !important; text-transform:none !important; }
+  .m5-doc b,.m5-doc strong{ font-weight:800 !important; color:#2D2D2D !important; font-size:inherit !important; }
+  .m5-doc i,.m5-doc em{ font-style:italic !important; font-weight:inherit !important; font-size:inherit !important; }
+
+  .m5-doc .m5-hero{ display:flex !important; align-items:center !important; gap:26px !important; background:linear-gradient(135deg,var(--hero-1),var(--hero-2)) !important; color:#FFFFFF !important; border-radius:28px !important; padding:28px 34px !important; box-shadow:0 10px 28px rgba(184,83,24,0.25) !important; }
+  .m5-doc .m5-hero-art{ flex:none !important; width:116px !important; display:flex !important; align-items:center !important; justify-content:center !important; }
+  .m5-doc .m5-hero-body{ flex:1 !important; min-width:0 !important; }
+  .m5-doc .m5-pill-top{ display:inline-block !important; background:rgba(255,255,255,0.94) !important; color:var(--hero-2) !important; font-size:13px !important; font-weight:900 !important; padding:4px 14px !important; border-radius:999px !important; margin-bottom:10px !important; }
+  .m5-doc .m5-hero h1{ font-family:var(--font-disp) !important; font-size:29px !important; line-height:1.18 !important; font-weight:700 !important; color:#FFFFFF !important; }
+  .m5-doc .m5-hero-sub{ font-size:15px !important; line-height:1.6 !important; font-weight:700 !important; color:rgba(255,255,255,0.94) !important; margin-top:8px !important; }
+
+  .m5-doc .m5-card{ margin-top:22px !important; background:var(--surface) !important; border-radius:28px !important; padding:30px 32px !important; box-shadow:0 6px 24px rgba(90,70,140,0.08) !important; }
+  .m5-doc .m5-card h2{ font-family:var(--font-disp) !important; font-size:21px !important; font-weight:700 !important; color:var(--ink-head) !important; margin-bottom:16px !important; }
+
+  .m5-doc .m5-flow{ display:flex !important; flex-wrap:wrap !important; align-items:center !important; justify-content:center !important; gap:10px !important; }
+  .m5-doc .m5-node{ flex:1 1 130px !important; text-align:center !important; padding:12px 10px !important; border-radius:18px !important; font-family:var(--font-disp) !important; font-size:14px !important; font-weight:700 !important; color:#FFFFFF !important; }
+  .m5-doc .m5-node span{ display:block !important; font-family:var(--font-body) !important; font-size:11.5px !important; font-weight:700 !important; opacity:0.92 !important; margin-top:3px !important; }
+  .m5-doc .m5-n1{ background:#2678B8 !important; }
+  .m5-doc .m5-n2{ background:#1D8A8A !important; }
+  .m5-doc .m5-n3{ background:#6E4FB8 !important; }
+  .m5-doc .m5-n4{ background:#2B8445 !important; }
+  .m5-doc .m5-arr{ font-size:18px !important; font-weight:900 !important; color:#D96B27 !important; }
+  .m5-doc .m5-divider{ height:0 !important; border-top:1.5px dashed rgba(90,70,140,0.2) !important; margin:24px 0 !important; }
+
+  .m5-doc .m5-units{ display:flex !important; flex-direction:column !important; gap:12px !important; }
+  .m5-doc .m5-unit{ display:flex !important; align-items:flex-start !important; gap:14px !important; background:var(--tile) !important; border-radius:20px !important; padding:16px 18px !important; }
+  .m5-doc .m5-unit-pill{ flex:none !important; font-size:12px !important; font-weight:900 !important; color:#FFFFFF !important; padding:4px 12px !important; border-radius:999px !important; margin-top:2px !important; }
+  .m5-doc .m5-u1{ background:#2678B8 !important; }
+  .m5-doc .m5-u2{ background:#1D8A8A !important; }
+  .m5-doc .m5-u3{ background:#6E4FB8 !important; }
+  .m5-doc .m5-u4{ background:#2B8445 !important; }
+  .m5-doc .m5-u5{ background:#D96B27 !important; }
+  .m5-doc .m5-unit-body h3{ font-family:var(--font-disp) !important; font-size:16.5px !important; font-weight:700 !important; color:var(--ink-head) !important; margin-bottom:5px !important; }
+  .m5-doc .m5-unit-body p{ font-size:14.5px !important; line-height:1.66 !important; color:#4B485A !important; }
+
+  .m5-doc .m5-foot{ margin-top:24px !important; padding-top:16px !important; border-top:1.5px dashed rgba(90,70,140,0.18) !important; display:flex !important; flex-wrap:wrap !important; justify-content:space-between !important; align-items:center !important; gap:8px !important; font-size:13px !important; font-weight:800 !important; color:#716A84 !important; }
+  .m5-doc .m5-foot-tag{ background:var(--purple-soft) !important; color:var(--ink-head) !important; padding:4px 12px !important; border-radius:999px !important; }
+
+  @media (max-width:720px){
+    .m5-doc{ padding:20px 14px 36px !important; border-radius:18px !important; }
+    .m5-doc .m5-hero{ flex-direction:column !important; text-align:center !important; padding:24px 18px !important; }
+    .m5-doc .m5-card{ padding:24px 18px !important; border-radius:22px !important; }
+    .m5-doc .m5-arr{ display:none !important; }
+    .m5-doc .m5-unit{ flex-direction:column !important; gap:8px !important; }
+  }
+</style>
+
+<div class="m5-doc">
+  <div class="m5-wrap">
+    <div class="m5-hero">
+      <div class="m5-hero-art" aria-hidden="true">
+        <svg width="108" height="98" viewBox="0 0 108 98" fill="none">
+          <path d="M16 74L44 46L66 60L92 24" stroke="rgba(255,255,255,0.6)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="16" cy="74" r="9" fill="#FFE07D"/>
+          <circle cx="44" cy="46" r="9" fill="#9EE6FF"/>
+          <circle cx="66" cy="60" r="9" fill="#C4B5FD"/>
+          <circle cx="92" cy="24" r="10" fill="#7DE89D"/>
+        </svg>
+      </div>
+      <div class="m5-hero-body">
+        <span class="m5-pill-top">Modul 5 &middot; Peta Jalan</span>
+        <h1>Peta Jalan &amp; Alur Penuntasan Modul 5</h1>
+        <p class="m5-hero-sub">
+          Tiga unit praktis menuju pengunggahan <b>Proyek Akhir</b> siap main
+          di <b>gd.games</b>.
+        </p>
+      </div>
+    </div>
+
+    <div class="m5-card">
+      <h2>Alur Perjalanan Modul 5</h2>
+      <div class="m5-flow">
+        <div class="m5-node m5-n1">1. Playtesting<span>Uji &amp; Balancing</span></div>
+        <span class="m5-arr" aria-hidden="true">&rarr;</span>
+        <div class="m5-node m5-n2">2. Publikasi Web<span>Akun &amp; gd.games</span></div>
+        <span class="m5-arr" aria-hidden="true">&rarr;</span>
+        <div class="m5-node m5-n3">3. Lab EcoSort<span>Rilis &amp; Adaptasi</span></div>
+        <span class="m5-arr" aria-hidden="true">&rarr;</span>
+        <div class="m5-node m5-n4">Proyek Akhir<span>Tautan &amp; Evaluasi</span></div>
+      </div>
+
+      <div class="m5-divider"></div>
+
+      <h2>Rincian Unit &amp; Proyek Akhir</h2>
+      <div class="m5-units">
+        <div class="m5-unit">
+          <span class="m5-unit-pill m5-u1">Unit 5.1</span>
+          <div class="m5-unit-body">
+            <h3><i>Playtesting</i> &amp; <i>Balancing</i> Ringan</h3>
+            <p>
+              Siklus <i>Design &rarr; Prototype &rarr; Playtest</i>, 4 indikator
+              pengamatan saat uji main 3 menit bersama rekan/siswa, dan cara
+              menyeimbangkan kecepatan permainan.
+            </p>
+          </div>
+        </div>
+
+        <div class="m5-unit">
+          <span class="m5-unit-pill m5-u2">Unit 5.2</span>
+          <div class="m5-unit-body">
+            <h3>Konfigurasi Pra-Publikasi &amp; Publikasi Web Instan</h3>
+            <p>
+              Menyiapkan akun GDevelop gratis, mengatur judul, orientasi
+              <i>landscape</i>, dan ikon, lalu menerbitkan serta memperbarui
+              game di <b>gd.games</b>. Ekspor ke folder dan Android hanya
+              diperkenalkan (opsional).
+            </p>
+          </div>
+        </div>
+
+        <div class="m5-unit">
+          <span class="m5-unit-pill m5-u3">Unit 5.3</span>
+          <div class="m5-unit-body">
+            <h3>Praktikum Finalisasi &amp; Publikasi <i>EcoSort 2D</i></h3>
+            <p>
+              Empat langkah: uji main, lengkapi identitas, terbitkan ke
+              <b>gd.games</b> dan cek di ponsel, lalu adaptasi tema
+              <i>EcoSort</i> ke mata pelajaran Anda dengan tabel
+              &ldquo;apa diganti di mana&rdquo;.
+            </p>
+          </div>
+        </div>
+
+        <div class="m5-unit">
+          <span class="m5-unit-pill m5-u5">Capstone</span>
+          <div class="m5-unit-body">
+            <h3>Proyek Akhir Microcredential</h3>
+            <p>
+              Mengumpulkan <b>1 tautan game aktif di GD.games</b> (Jalur
+              Adaptasi <i>EcoSort</i> atau Jalur Mandiri) + <b>1 lembar
+              evaluasi kelas</b> (panduan penyusunannya ada di halaman Proyek
+              Akhir) sesuai rubrik skala 100.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="m5-foot">
+        <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+        <span class="m5-foot-tag">Modul 5 &middot; 3/3 Peta Jalan</span>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .m5-doc ============ -->

@@ -1,0 +1,394 @@
+<!-- ============================================================= -->
+<!-- MODUL 3 - BAGIAN 3/3: PETA JALAN & ALUR BELAJAR               -->
+<!-- Desain Minimalis & Lucu selaras Modul 1 & 2 (TinyHandsPlay).  -->
+<!-- Tempel MULAI dari <style> hingga akhir <div class="m3-doc">   -->
+<!-- ke editor Raw HTML Open edX Studio.                           -->
+<!-- Font px !important, murni ASCII + entitas HTML, tanpa script. -->
+<!-- ============================================================= -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  .m3-doc{
+    --bg-a:#E5DCFF;
+    --bg-b:#D2EDF4;
+    --bg-c:#FFE4D4;
+    --bg-d:#D4F3E2;
+    --surface:rgba(255,255,255,0.95);
+    --tile:#F6F2FD;
+    --tip-bg:#FFF6E5;
+    --tip-bd:#FFE2AE;
+    --ink:#3D3D3D;
+    --ink-head:#4B3F9E;
+    --purple:#7C6BBF;
+    --purple-soft:#EEE8FA;
+    --purple-dark:#5A4FA3;
+    --teal-1:#1E8A7A;
+    --teal-2:#166C60;
+    --font-disp:'Fredoka','Nunito','Segoe UI',system-ui,sans-serif;
+    --font-body:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Consolas,monospace;
+    background:linear-gradient(135deg,var(--bg-a) 0%,var(--bg-b) 35%,var(--bg-c) 70%,var(--bg-d) 100%) !important;
+    color:var(--ink) !important;
+    font-family:var(--font-body) !important;
+    font-size:16px !important;
+    line-height:1.72 !important;
+    font-weight:600 !important;
+    font-style:normal !important;
+    text-transform:none !important;
+    text-align:left !important;
+    letter-spacing:normal !important;
+    padding:32px 20px 48px !important;
+    margin:0 auto !important;
+    border-radius:24px !important;
+    box-sizing:border-box !important;
+    -webkit-font-smoothing:antialiased;
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+  }
+  .m3-doc *{ box-sizing:border-box !important; }
+  .m3-doc .m3-wrap{ max-width:780px !important; margin:0 auto !important; }
+  .m3-doc p,.m3-doc h1,.m3-doc h2,.m3-doc h3{ margin:0 !important; padding:0 !important; font-style:normal !important; text-transform:none !important; }
+  .m3-doc b,.m3-doc strong{ font-weight:800 !important; color:#2D2D2D !important; font-size:inherit !important; }
+  .m3-doc i,.m3-doc em{ font-style:italic !important; font-weight:inherit !important; font-size:inherit !important; }
+  .m3-doc code{ font-family:var(--font-mono) !important; font-size:13px !important; background:var(--purple-soft) !important; border:1px solid #D8CEF0 !important; border-radius:7px !important; padding:1px 6px !important; color:var(--ink-head) !important; font-weight:700 !important; }
+
+  /* Hero Card (Playful Teal) */
+  .m3-doc .m3-hero{
+    display:flex !important;
+    align-items:center !important;
+    gap:26px !important;
+    background:linear-gradient(135deg,var(--teal-1),var(--teal-2)) !important;
+    color:#FFFFFF !important;
+    border-radius:28px !important;
+    padding:30px 34px !important;
+    box-shadow:0 10px 28px rgba(22,108,96,0.24) !important;
+  }
+  .m3-doc .m3-hero-art{
+    flex:none !important;
+    width:136px !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+  }
+  .m3-doc .m3-hero-body{ flex:1 !important; min-width:0 !important; }
+  .m3-doc .m3-pill-top{
+    display:inline-block !important;
+    background:rgba(255,255,255,0.94) !important;
+    color:var(--teal-2) !important;
+    font-family:var(--font-body) !important;
+    font-size:13px !important;
+    font-weight:900 !important;
+    padding:4px 14px !important;
+    border-radius:999px !important;
+    margin-bottom:12px !important;
+  }
+  .m3-doc .m3-hero h1{
+    font-family:var(--font-disp) !important;
+    font-size:31px !important;
+    line-height:1.16 !important;
+    font-weight:700 !important;
+    color:#FFFFFF !important;
+    text-shadow:0 1px 2px rgba(0,0,0,0.12) !important;
+  }
+  .m3-doc .m3-hero-sub{
+    font-family:var(--font-body) !important;
+    font-size:15.5px !important;
+    line-height:1.58 !important;
+    font-weight:700 !important;
+    color:rgba(255,255,255,0.94) !important;
+    margin-top:10px !important;
+  }
+
+  /* Main White Card */
+  .m3-doc .m3-card{
+    margin-top:22px !important;
+    background:var(--surface) !important;
+    border-radius:28px !important;
+    padding:30px 32px !important;
+    box-shadow:0 6px 24px rgba(90,70,140,0.08) !important;
+  }
+  .m3-doc .m3-card h2{
+    font-family:var(--font-disp) !important;
+    font-size:22px !important;
+    line-height:1.25 !important;
+    font-weight:700 !important;
+    color:var(--ink-head) !important;
+    margin-bottom:10px !important;
+  }
+  .m3-doc .m3-p{
+    font-family:var(--font-body) !important;
+    font-size:15.5px !important;
+    line-height:1.72 !important;
+    font-weight:600 !important;
+    color:var(--ink) !important;
+  }
+
+  /* Visual Roadmap Flow Strip (6 Nodes) */
+  .m3-doc .m3-map{
+    margin-top:18px !important;
+    padding:20px 18px !important;
+    background:#FAF8FF !important;
+    border:1.5px dashed rgba(124,107,191,0.32) !important;
+    border-radius:22px !important;
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:10px !important;
+  }
+  .m3-doc .m3-node{
+    padding:10px 14px !important;
+    border-radius:16px !important;
+    font-family:var(--font-disp) !important;
+    font-size:14px !important;
+    line-height:1.25 !important;
+    font-weight:700 !important;
+    text-align:center !important;
+    box-shadow:0 3px 10px rgba(90,70,140,0.08) !important;
+  }
+  .m3-doc .m3-node span{
+    display:block !important;
+    font-family:var(--font-body) !important;
+    font-size:11.5px !important;
+    font-weight:800 !important;
+    opacity:0.86 !important;
+    margin-top:2px !important;
+  }
+  .m3-doc .m3-n1{ background:#D4EEF8 !important; color:#1A6582 !important; }
+  .m3-doc .m3-n2{ background:#EFE9FF !important; color:#4B3F9E !important; }
+  .m3-doc .m3-n3{ background:#FFE7DF !important; color:#9E3A1C !important; }
+  .m3-doc .m3-n4{ background:#E6F7EC !important; color:#1E6B3A !important; }
+  .m3-doc .m3-arr{
+    font-family:var(--font-disp) !important;
+    font-size:18px !important;
+    font-weight:700 !important;
+    color:var(--purple) !important;
+    flex:none !important;
+  }
+
+  /* Stepping-Stone Unit List */
+  .m3-doc .m3-divider{
+    margin:26px 0 22px !important;
+    border-top:1.5px dashed rgba(90,70,140,0.18) !important;
+  }
+  .m3-doc .m3-units{
+    display:flex !important;
+    flex-direction:column !important;
+    gap:12px !important;
+    margin-top:16px !important;
+  }
+  .m3-doc .m3-unit{
+    display:flex !important;
+    align-items:flex-start !important;
+    gap:14px !important;
+    background:var(--tile) !important;
+    border-radius:20px !important;
+    padding:16px 20px !important;
+  }
+  .m3-doc .m3-unit-pill{
+    font-family:var(--font-body) !important;
+    font-size:12.5px !important;
+    font-weight:900 !important;
+    padding:5px 12px !important;
+    border-radius:999px !important;
+    flex:none !important;
+    margin-top:2px !important;
+  }
+  .m3-doc .m3-u1{ background:#D4EEF8 !important; color:#1A6582 !important; }
+  .m3-doc .m3-u2{ background:#E6DCFF !important; color:#4B3F9E !important; }
+  .m3-doc .m3-u3{ background:#FFD9CC !important; color:#9E3A1C !important; }
+  .m3-doc .m3-u4{ background:#D8F3E1 !important; color:#1E6B3A !important; }
+
+  .m3-doc .m3-unit-body h3{
+    font-family:var(--font-disp) !important;
+    font-size:17px !important;
+    line-height:1.3 !important;
+    font-weight:700 !important;
+    color:var(--ink-head) !important;
+    margin-bottom:4px !important;
+  }
+  .m3-doc .m3-unit-body p{
+    font-family:var(--font-body) !important;
+    font-size:14.5px !important;
+    line-height:1.64 !important;
+    font-weight:600 !important;
+    color:#4B485A !important;
+  }
+
+  /* Warm Cream Callout */
+  .m3-doc .m3-tip{
+    margin-top:22px !important;
+    background:var(--tip-bg) !important;
+    box-shadow:inset 0 0 0 1.5px var(--tip-bd) !important;
+    border-radius:20px !important;
+    padding:18px 22px !important;
+    font-size:15px !important;
+    line-height:1.7 !important;
+    color:#5C4626 !important;
+  }
+  .m3-doc .m3-tip b{ color:#5C3500 !important; }
+
+  /* Footer */
+  .m3-doc .m3-foot{
+    margin-top:22px !important;
+    padding-top:16px !important;
+    border-top:1.5px dashed rgba(90,70,140,0.18) !important;
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:8px 14px !important;
+    font-size:13px !important;
+    font-weight:700 !important;
+    color:#716A84 !important;
+  }
+  .m3-doc .m3-foot-tag{
+    background:var(--purple-soft) !important;
+    color:var(--purple-dark) !important;
+    padding:4px 12px !important;
+    border-radius:999px !important;
+    font-size:12.5px !important;
+    font-weight:800 !important;
+  }
+
+  @media (max-width:680px){
+    .m3-doc{ padding:20px 14px 32px !important; border-radius:18px !important; }
+    .m3-doc .m3-hero{ flex-direction:column !important; text-align:center !important; padding:26px 22px !important; gap:18px !important; }
+    .m3-doc .m3-card{ padding:24px 20px !important; border-radius:22px !important; }
+    .m3-doc .m3-hero h1{ font-size:26px !important; }
+    .m3-doc .m3-unit{ flex-direction:column !important; gap:8px !important; }
+    .m3-doc .m3-arr{ display:none !important; }
+  }
+  @media print{
+    .m3-doc{ background:#FFFFFF !important; padding:0 !important; }
+    .m3-doc .m3-hero,.m3-doc .m3-card,.m3-doc .m3-unit,.m3-doc .m3-tip{ break-inside:avoid; }
+  }
+</style>
+
+<div class="m3-doc">
+  <div class="m3-wrap">
+    <!-- HERO FEATURE CARD -->
+    <div class="m3-hero">
+      <div class="m3-hero-art" aria-hidden="true">
+        <svg width="130" height="118" viewBox="0 0 130 118" fill="none">
+          <!-- Cute folded pastel roadmap -->
+          <path d="M16 30L46 20L84 32L114 22V90L84 100L46 88L16 98V30Z" fill="#FFF8E7"/>
+          <path d="M46 20L84 32V100L46 88V20Z" fill="#F4ECDA"/>
+          <path d="M29 76C38 62 52 68 64 56C74 46 88 58 99 42" stroke="#1E8A7A" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="5 6"/>
+          <circle cx="29" cy="76" r="6" fill="#4BA3F7"/>
+          <circle cx="64" cy="56" r="5" fill="#7C6BBF"/>
+          <circle cx="99" cy="42" r="8" fill="#FFB938"/>
+          <path d="M99 37L100.6 40.3L104.2 40.8L101.6 43.3L102.2 46.9L99 45.2L95.8 46.9L96.4 43.3L93.8 40.8L97.4 40.3L99 37Z" fill="#FFFFFF"/>
+          <circle cx="22" cy="18" r="4" fill="#FFE07D"/>
+          <circle cx="112" cy="14" r="3.5" fill="#A7F3B5"/>
+        </svg>
+      </div>
+      <div class="m3-hero-body">
+        <span class="m3-pill-top">Modul 3 &middot; Peta Jalan Belajar</span>
+        <h1>Peta Jalan &amp; Alur Belajar Modul 3</h1>
+        <p class="m3-hero-sub">
+          Empat tahapan bertingkat yang ramah bagi peserta non-IT&mdash;dari
+          dasar aturan <i>JIKA&ndash;MAKA</i> hingga menghidupkan prototipe
+          <i>EcoSort 2D</i>.
+        </p>
+      </div>
+    </div>
+
+    <!-- MAIN WHITE CARD -->
+    <div class="m3-card">
+      <h2>Alur Perjalanan Modul 3</h2>
+      <p class="m3-p">
+        Materi Modul 3 dipadatkan ke dalam empat unit berurutan yang selaras
+        dengan ritme Modul 2:
+      </p>
+
+      <!-- VISUAL ROADMAP NODES -->
+      <div class="m3-map">
+        <div class="m3-node m3-n1">1. Dasar Event<span>JIKA&ndash;MAKA &amp; Interaksi</span></div>
+        <span class="m3-arr" aria-hidden="true">&rarr;</span>
+        <div class="m3-node m3-n2">2. Alur Bertingkat<span>Sub-Events &amp; Perulangan</span></div>
+        <span class="m3-arr" aria-hidden="true">&rarr;</span>
+        <div class="m3-node m3-n3">3. Gerak &amp; Rapi<span>Forces, Kamera &amp; Groups</span></div>
+        <span class="m3-arr" aria-hidden="true">&rarr;</span>
+        <div class="m3-node m3-n4">4. Lab EcoSort 2D<span>Praktikum Mandiri</span></div>
+      </div>
+
+      <div class="m3-divider"></div>
+
+      <h2>Rincian 4 Unit Bacaan &amp; Praktikum</h2>
+      <div class="m3-units">
+        <div class="m3-unit">
+          <span class="m3-unit-pill m3-u1">Unit 3.1</span>
+          <div class="m3-unit-body">
+            <h3>Dasar <i>Event System</i> &amp; Pemicu Interaksi Utama</h3>
+            <p>
+              Logika <i>Conditions</i> (JIKA) &amp; <i>Actions</i> (MAKA),
+              siklus 60 FPS, <i>Object Picking</i>, dua penjaga wajib
+              (<code>At the beginning of the scene</code> &amp;
+              <code>Trigger once while true</code>), input <i>Keyboard</i> &amp;
+              <i>Mouse/Touch</i>, <code>Collision</code>, dan perpindahan
+              adegan (<code>Change the scene</code>).
+            </p>
+          </div>
+        </div>
+
+        <div class="m3-unit">
+          <span class="m3-unit-pill m3-u2">Unit 3.2</span>
+          <div class="m3-unit-body">
+            <h3>Alur Logika Bertingkat &amp; Perulangan</h3>
+            <p>
+              Event tanpa kondisi, <i>Sub-events</i> dengan analogi rubrik
+              berjenjang, pola <i>IF&ndash;ELSE</i> memakai <i>Invert
+              condition</i> untuk umpan balik benar vs. <i>graceful failure</i>,
+              serta dua perulangan praktis: <code>For each object</code> dan
+              <code>Repeat</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="m3-unit">
+          <span class="m3-unit-pill m3-u3">Unit 3.3</span>
+          <div class="m3-unit-body">
+            <h3>Gerak Objek, Kamera Dasar, &amp; Kerapian <i>Event Sheet</i></h3>
+            <p>
+              Perbedaan <i>Instant Force</i> vs. <i>Permanent Force</i>, arah
+              sudut &amp; rotasi dasar, kamera pada <code>BaseLayer</code> agar
+              <code>UILayer</code> tetap diam, serta penataan rapi memakai
+              <i>Event Groups</i>, <i>Comments</i>, dan <i>External Events</i>
+              + <i>Link</i>.
+            </p>
+          </div>
+        </div>
+
+        <div class="m3-unit">
+          <span class="m3-unit-pill m3-u4">Unit 3.4</span>
+          <div class="m3-unit-body">
+            <h3>Praktikum <i>EcoSort 2D</i>: Menghidupkan Permainan</h3>
+            <p>
+              Panduan bertahap 4 langkah merakit <i>Event Sheet</i> modular pada
+              <code>GameplayScene</code>, menghubungkan
+              <code>LogikaPemilahanEcoSort</code> via <i>Link</i>, serta ceklis
+              uji <i>Preview</i> secara mandiri (<i>self-check</i>).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="m3-tip">
+        <b>Jembatan Lintas Modul:</b> Modul 3 menghidupkan panggung visual
+        <b>Modul 2</b> dengan logika interaksi <i>no-code</i>. Setelah seluruh
+        unit selesai dan Anda menuntaskan <b>Kuis Modul 3</b>, proyek
+        <i>EcoSort 2D</i> Anda siap dilengkapi <b>3 cakupan variabel inti</b>,
+        <b><i>Behaviors</i> siap pakai</b> (<i>Draggable</i> &amp; <i>Tween</i>),
+        audio/timer, serta sistem kuis &amp; <i>Game Over</i> pada <b>Modul 4</b>.
+      </div>
+
+      <!-- FOOTER -->
+      <div class="m3-foot">
+        <span>Microcredential &middot; Pengembangan Game Edukatif</span>
+        <span class="m3-foot-tag">Modul 3 &middot; 3/3 Peta Jalan</span>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ============ akhir blok .m3-doc ============ -->
